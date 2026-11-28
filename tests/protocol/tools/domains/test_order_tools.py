@@ -19,7 +19,8 @@ from gandi_mcp.confirmation.confirmation_service import ConfirmationService
 from gandi_mcp.confirmation.pending_confirmations import PendingConfirmations
 from gandi_mcp.content.long_text_filter import LongTextFilter
 from gandi_mcp.domains.contacts.contact_redactor import ContactRedactor
-from gandi_mcp.domains.quotes.gandi.gandi_quote_provider import GandiQuoteProvider
+from gandi_mcp.domains.quotes.domain_quote_request import DomainQuoteRequest
+from gandi_mcp.domains.quotes.gandi.gandi_domain_quote_provider import GandiDomainQuoteProvider
 from gandi_mcp.gandi.gandi_response import GandiResponse, JsonValue
 from gandi_mcp.interaction.link_presenter import LinkPresenter
 from gandi_mcp.operations.order_executor import OrderExecutor
@@ -28,6 +29,7 @@ from gandi_mcp.protocol.server_factory import create_server
 from gandi_mcp.protocol.tools.accounts_tools import AccountsTools
 from gandi_mcp.protocol.tools.domains.domain_order_runner import DomainOrderRunner
 from gandi_mcp.protocol.tools.domains.order_tools import OrderTools
+from gandi_mcp.quotes.composite.composite_quote_provider import CompositeQuoteProvider
 from gandi_mcp.secrets.personal_access_token import PersonalAccessToken
 from gandi_mcp.secrets.secret_value import SecretValue
 from gandi_mcp.token_entry.token_entry_service import TokenEntryService
@@ -109,7 +111,7 @@ async def setup() -> Setup:
         secrets,
         gandi,
         confirmation,
-        quotes=GandiQuoteProvider(gandi),
+        quotes=CompositeQuoteProvider({DomainQuoteRequest: GandiDomainQuoteProvider(gandi)}),
         translator=translator,
     )
     runner = DomainOrderRunner(orders, tools, [ContactRedactor(), LongTextFilter(280)])

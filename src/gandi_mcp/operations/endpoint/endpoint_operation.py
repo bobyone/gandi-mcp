@@ -6,6 +6,7 @@ import hashlib
 from collections.abc import Mapping
 
 from gandi_mcp.accounts.environment import Environment
+from gandi_mcp.confirmation.confirmation_input import ConfirmationInput
 from gandi_mcp.confirmation.secret_input import SecretInput
 from gandi_mcp.gandi.gandi_client import GandiClient, QueryValue
 from gandi_mcp.gandi.gandi_response import GandiResponse, JsonValue
@@ -92,9 +93,9 @@ class EndpointOperation(Operation):
         message = self._endpoint.description or Message(self._endpoint.name)
         return LocalizedText(message, self._description_params)
 
-    def secret_input(self) -> SecretInput | None:
+    def inputs(self) -> tuple[ConfirmationInput, ...]:
         label = self._endpoint.secret_label
-        return SecretInput(label, MAX_SECRET_LENGTH) if label is not None else None
+        return (SecretInput(label, MAX_SECRET_LENGTH),) if label is not None else ()
 
     def segments(self) -> tuple[str, ...]:
         """The path with its placeholders filled."""

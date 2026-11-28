@@ -5,21 +5,21 @@
 from decimal import Decimal, InvalidOperation
 
 from gandi_mcp.accounts.environment import Environment
-from gandi_mcp.domains.exceptions import InvalidDomainInputError
-from gandi_mcp.domains.money import Money
 from gandi_mcp.domains.quotes.domain_process import DomainProcess
-from gandi_mcp.domains.quotes.exceptions import (
-    AmbiguousPriceError,
-    NoPriceForDurationError,
-    NotAvailableError,
-    QuoteUnavailableError,
-)
-from gandi_mcp.domains.quotes.quote import Quote
-from gandi_mcp.domains.quotes.quote_provider import QuoteProvider
-from gandi_mcp.domains.quotes.quote_request import QuoteRequest
+from gandi_mcp.domains.quotes.domain_quote_request import DomainQuoteRequest
+from gandi_mcp.domains.quotes.exceptions import NotAvailableError
 from gandi_mcp.gandi.exceptions import GandiUnexpectedResponseError
 from gandi_mcp.gandi.gandi_client import GandiClient, QueryValue
 from gandi_mcp.gandi.gandi_response import JsonValue
+from gandi_mcp.quotes.exceptions import (
+    AmbiguousPriceError,
+    InvalidMoneyError,
+    NoPriceForDurationError,
+    QuoteUnavailableError,
+)
+from gandi_mcp.quotes.money import Money
+from gandi_mcp.quotes.quote import Quote
+from gandi_mcp.quotes.quote_provider import QuoteProvider
 from gandi_mcp.secrets.personal_access_token import PersonalAccessToken
 
 CHECK_PATH = ("domain", "check")
@@ -77,7 +77,7 @@ def _band(product: dict[str, JsonValue], years: int) -> dict[str, JsonValue]:
     return matching[0]
 
 
-class GandiQuoteProvider(QuoteProvider):
+class GandiDomainQuoteProvider(QuoteProvider[DomainQuoteRequest]):
     """Price with ``GET /domain/check`` for one process and the paying organization.
 
     The availability status is only checked for a registration (Gandi says to ignore
@@ -89,7 +89,7 @@ class GandiQuoteProvider(QuoteProvider):
         self._client = client
 
     async def quote(
-        self, environment: Environment, token: PersonalAccessToken, request: QuoteRequest
+        self, environment: Environment, token: PersonalAccessToken, request: DomainQuoteRequest
     ) -> Quote:
         query: dict[str, QueryValue] = {
             "name": request.name.value,
@@ -113,7 +113,7 @@ class GandiQuoteProvider(QuoteProvider):
         try:
             price = Money(_amount(band.get("price_after_taxes")) * years, currency)
             before = Money(_amount(band.get("price_before_taxes")) * years, currency)
-        except InvalidDomainInputError as error:
+        except InvalidMoneyError as error:
             raise GandiUnexpectedResponseError("Gandi returned an invalid price") from error
         return Quote(
             request,

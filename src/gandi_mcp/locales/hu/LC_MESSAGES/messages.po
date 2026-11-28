@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-28 01:06+0100\n"
+"POT-Creation-Date: 2026-11-29 00:13+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hu\n"
@@ -25,6 +25,14 @@ msgstr "Egy kapcsolattartói mező hiányzik vagy hibás: javítsa ki a kapcsola
 # needs-review
 msgid "A value is out of its allowed range or format: correct it."
 msgstr "Egy érték kívül esik a megengedett tartományon vagy formátumon: javítsa ki."
+
+# needs-review
+msgid ""
+"A value typed on the confirmation page does not suit the operation: nothing was changed. Ask for "
+"the operation again."
+msgstr ""
+"A megerősítő oldalon beírt érték nem megfelelő a művelethez: semmi sem változott. Kérje újra a "
+"műveletet."
 
 # needs-review
 msgid "An account already has this name: choose another name."
@@ -636,6 +644,16 @@ msgstr "a(z) {domain} zárolásának feloldása: ezután átvihető egy másik r
 #, python-brace-format
 msgid "update the authorization code of the pending transfer of {domain}"
 msgstr "a(z) {domain} folyamatban lévő átvitelének engedélyezési kódjának frissítése"
+
+# needs-review
+#, python-brace-format
+msgid "{label}: enter a value to confirm, or refuse the operation."
+msgstr "{label}: adjon meg egy értéket a megerősítéshez, vagy utasítsa el a műveletet."
+
+# needs-review
+#, python-brace-format
+msgid "{label}: enter at most {max_length} characters, without control characters."
+msgstr "{label}: legfeljebb {max_length} karaktert adjon meg, vezérlőkarakterek nélkül."
 
 # needs-review
 #, python-brace-format

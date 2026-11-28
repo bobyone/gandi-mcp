@@ -25,3 +25,15 @@ class ConfirmationMismatchError(ConfirmationError):
 
 class SecretInputMissingError(ConfirmationError):
     """A confirmation asking for a secret was accepted without a valid secret."""
+
+
+class PrivateInputMissingError(ConfirmationError):
+    """A confirmation asking for a private input was accepted without it (ADR 18)."""
+
+
+class InvalidPrivateInputError(ConfirmationError):
+    """A value typed with a confirmation does not suit the operation (ADR 18)."""
+
+
+class InvalidPrivateValueError(ConfirmationError):
+    """A typed value is blank, too long or has control characters."""

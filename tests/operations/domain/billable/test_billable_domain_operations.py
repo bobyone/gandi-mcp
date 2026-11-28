@@ -10,16 +10,17 @@ from gandi_mcp.accounts.environment import Environment
 from gandi_mcp.accounts.organization_id import OrganizationId
 from gandi_mcp.domains.contacts.domain_contact import ContactType, DomainContact
 from gandi_mcp.domains.domain_name import DomainName
-from gandi_mcp.domains.money import Money
 from gandi_mcp.domains.quotes.domain_process import DomainProcess
-from gandi_mcp.domains.quotes.quote import Quote
 from gandi_mcp.domains.registration_duration import RegistrationDuration
+from gandi_mcp.operations.confirmation_answer import ConfirmationAnswer
 from gandi_mcp.operations.domain.billable.domain_contacts import DomainContacts
 from gandi_mcp.operations.domain.billable.register_domain import RegisterDomain
 from gandi_mcp.operations.domain.billable.renew_domain import RenewDomain
 from gandi_mcp.operations.domain.billable.restore_domain import RestoreDomain
 from gandi_mcp.operations.domain.billable.transfer_in_domain import TransferInDomain
 from gandi_mcp.operations.operation_category import OperationCategory
+from gandi_mcp.quotes.money import Money
+from gandi_mcp.quotes.quote import Quote
 from gandi_mcp.secrets.personal_access_token import PersonalAccessToken
 from gandi_mcp.secrets.secret_value import SecretValue
 from tests.doubles.fake_gandi_client import FakeGandiClient
@@ -81,7 +82,7 @@ async def test_registration() -> None:
     assert operation.follow_up == "domain_creation_status"
     assert operation.quote_request(None).process is DomainProcess.CREATE
     assert operation.describe().params == {"domain": "bücher.fr", "count": 2}
-    assert operation.secret_input() is None
+    assert operation.inputs() == ()
 
 
 async def test_renewal_and_restore() -> None:
@@ -106,7 +107,11 @@ async def test_transfer_carries_the_typed_code_only() -> None:
     client = FakeGandiClient()
 
     await operation.order(
-        client, Environment.SANDBOX, TOKEN, quote(operation), secret=SecretValue("Auth-123")
+        client,
+        Environment.SANDBOX,
+        TOKEN,
+        quote(operation),
+        answer=ConfirmationAnswer(SecretValue("Auth-123")),
     )
 
     body = client.calls[0].body
@@ -114,7 +119,7 @@ async def test_transfer_carries_the_typed_code_only() -> None:
     assert body["authinfo"] == "Auth-123"
     assert client.calls[0].path == ("domain", "transferin")
     assert "Auth-123" not in operation.subject()
-    assert operation.secret_input().max_length == 128
+    assert [item.max_length for item in operation.inputs()] == [128]
     assert not operation.supports_dry_run
     assert operation.with_secret(["x"], SecretValue("a")) == ["x"]
 

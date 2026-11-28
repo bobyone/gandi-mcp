@@ -7,13 +7,13 @@ from collections.abc import Mapping
 
 from gandi_mcp.accounts.environment import Environment
 from gandi_mcp.accounts.organization_id import OrganizationId
-from gandi_mcp.domains.quotes.quote import Quote
-from gandi_mcp.domains.quotes.quote_request import QuoteRequest
 from gandi_mcp.gandi.gandi_client import GandiClient
 from gandi_mcp.gandi.gandi_response import GandiResponse, JsonValue
 from gandi_mcp.operations.confirmation_answer import ConfirmationAnswer
 from gandi_mcp.operations.operation import Operation
 from gandi_mcp.operations.operation_category import OperationCategory
+from gandi_mcp.quotes.quote import Quote
+from gandi_mcp.quotes.quote_request import QuoteRequest
 from gandi_mcp.secrets.personal_access_token import PersonalAccessToken
 from gandi_mcp.secrets.secret_value import SecretValue
 
@@ -63,9 +63,11 @@ class BillableOperation(Operation):
         quote: Quote,
         *,
         dry_run: bool = False,
-        secret: SecretValue | None = None,
+        answer: ConfirmationAnswer | None = None,
     ) -> GandiResponse:
         """Send the order (or check it, with ``dry_run``) at the quoted price.
+
+        ``answer`` carries what the user typed with the confirmation, if anything.
 
         Raises:
             GandiError: if Gandi refuses or cannot be reached.
@@ -77,7 +79,9 @@ class BillableOperation(Operation):
             "POST",
             self.order_path,
             query={"sharing_id": str(organization)} if organization is not None else None,
-            body=self.with_secret(self.order_body(quote), secret),
+            body=self.with_secret(
+                self.order_body(quote), answer.secret if answer is not None else None
+            ),
             dry_run=dry_run,
         )
 

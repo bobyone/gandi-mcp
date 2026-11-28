@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-28 01:06+0100\n"
+"POT-Creation-Date: 2026-11-29 00:13+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ca\n"
@@ -25,6 +25,14 @@ msgstr "Falta un camp del contacte o és incorrecte: corregiu el contacte."
 # needs-review
 msgid "A value is out of its allowed range or format: correct it."
 msgstr "Un valor és fora del seu interval o format permès: corregiu-lo."
+
+# needs-review
+msgid ""
+"A value typed on the confirmation page does not suit the operation: nothing was changed. Ask for "
+"the operation again."
+msgstr ""
+"Un valor escrit a la pàgina de confirmació no és adequat per a l’operació: no s’ha canviat res. "
+"Torneu a demanar l’operació."
 
 # needs-review
 msgid "An account already has this name: choose another name."
@@ -645,6 +653,16 @@ msgstr "desbloquejar {domain}: llavors es podrà transferir a un altre registrad
 #, python-brace-format
 msgid "update the authorization code of the pending transfer of {domain}"
 msgstr "actualitzar el codi d'autorització de la transferència pendent de {domain}"
+
+# needs-review
+#, python-brace-format
+msgid "{label}: enter a value to confirm, or refuse the operation."
+msgstr "{label}: introduïu un valor per confirmar o refuseu l’operació."
+
+# needs-review
+#, python-brace-format
+msgid "{label}: enter at most {max_length} characters, without control characters."
+msgstr "{label}: introduïu com a màxim {max_length} caràcters, sense caràcters de control."
 
 # needs-review
 #, python-brace-format

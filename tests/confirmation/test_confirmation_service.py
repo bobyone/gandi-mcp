@@ -20,6 +20,8 @@ from gandi_mcp.confirmation.exceptions import (
     ConfirmationUnavailableError,
 )
 from gandi_mcp.confirmation.pending_confirmations import PendingConfirmations
+from gandi_mcp.confirmation.private.private_text_input import PrivateTextInput
+from gandi_mcp.confirmation.private.private_value import PrivateValue
 from gandi_mcp.confirmation.secret_input import SecretInput
 from gandi_mcp.i18n.localized_text import LocalizedText
 from gandi_mcp.i18n.message import Message
@@ -43,7 +45,7 @@ def request(
         LocalizedText(Message("delete {domain}"), {"domain": "example.com"}),
         AccountName("Pro"),
         environment,
-        secret_input,
+        (secret_input,) if secret_input is not None else (),
     )
 
 
@@ -234,3 +236,33 @@ async def test_the_option_chosen_on_a_local_page_comes_back_on_resume(chain: Cha
 
     assert decision.accepted
     assert decision.option_chosen
+
+
+ADDRESS = PrivateTextInput(label=Message("Address"), max_length=254, key="address")
+
+
+async def test_private_inputs_skip_channels_that_cannot_collect_them(chain: Chain) -> None:
+    interaction = ScriptedInteraction()
+    asks_address = replace(request(), inputs=(ADDRESS,))
+
+    decision = await chain.service.confirm(asks_address, ConfirmationContext(interaction))
+
+    assert interaction.questions == ["Open this page to confirm or refuse the operation."]
+    assert decision.confirmation_id is not None
+    assert not ElicitationChannel(chain.translator).collects_private_inputs
+
+
+async def test_the_private_inputs_typed_on_the_page_come_back_once(chain: Chain) -> None:
+    asks_address = replace(request(), inputs=(ADDRESS,))
+    decision = await chain.service.confirm(asks_address, ConfirmationContext())
+    assert decision.confirmation_id is not None
+    value = PrivateValue("ada@example.com", 254)
+
+    chain.pending.answer(decision.confirmation_id, True, private_values={"address": value})
+    resumed = await chain.service.confirm(
+        asks_address, ConfirmationContext(), decision.confirmation_id
+    )
+
+    assert resumed.accepted
+    assert resumed.private_values == {"address": value}
+    assert "ada" not in repr(resumed)

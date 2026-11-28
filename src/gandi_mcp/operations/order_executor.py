@@ -14,9 +14,6 @@ from gandi_mcp.confirmation.confirmation_context import ConfirmationContext
 from gandi_mcp.confirmation.confirmation_decision import ConfirmationDecision
 from gandi_mcp.confirmation.confirmation_request import ConfirmationRequest
 from gandi_mcp.confirmation.confirmation_service import ConfirmationService
-from gandi_mcp.confirmation.exceptions import SecretInputMissingError
-from gandi_mcp.domains.quotes.quote import Quote
-from gandi_mcp.domains.quotes.quote_provider import QuoteProvider
 from gandi_mcp.gandi.exceptions import GandiError
 from gandi_mcp.gandi.gandi_client import GandiClient
 from gandi_mcp.i18n.localized_text import LocalizedText
@@ -26,8 +23,12 @@ from gandi_mcp.operations.billable_operation import BillableOperation
 from gandi_mcp.operations.dry_run import dry_run_details
 from gandi_mcp.operations.exceptions import DryRunRejectedError, PriceChangedError
 from gandi_mcp.operations.secret_echo import scrubbed, without_details
+from gandi_mcp.operations.typed_answer import typed_answer
 from gandi_mcp.operations.untrusted_result import UntrustedResult
 from gandi_mcp.operations.write_access import still_writable
+from gandi_mcp.quotes.quote import Quote
+from gandi_mcp.quotes.quote_provider import QuoteProvider
+from gandi_mcp.quotes.quote_request import QuoteRequest
 from gandi_mcp.secrets.secret_store import SecretStore
 
 PRICE_FOR_ORGANIZATION = N_("{price}, paid by the organization {organization}")
@@ -55,7 +56,7 @@ class OrderExecutor:
         client: GandiClient,
         confirmation: ConfirmationService,
         *,
-        quotes: QuoteProvider,
+        quotes: QuoteProvider[QuoteRequest],
         translator: Translator,
     ) -> None:
         self._accounts = accounts
@@ -95,7 +96,6 @@ class OrderExecutor:
             details = dry_run_details(checked)
             if details is not None:
                 raise DryRunRejectedError("Gandi refused the order when checking it", details)
-        secret_input = operation.secret_input()
         # Pending confirmations live in memory, so the key only needs to live
         # as long as this executor. The subject never contains the token itself.
         token_fingerprint = hmac.digest(
@@ -117,15 +117,15 @@ class OrderExecutor:
                 self._described(operation, quote, context),
                 account.name,
                 account.environment,
-                secret_input,
+                operation.inputs(),
+                validator=operation.validate_inputs,
             ),
             context,
             confirmation_id,
         )
         if not decision.accepted:
             return decision
-        if secret_input is not None and decision.secret is None:
-            raise SecretInputMissingError(f"{operation.name} needs a secret")
+        answer = typed_answer(operation, decision)
         current = await self._quotes.quote(account.environment, token, request)
         if current.price != quote.price:
             raise PriceChangedError("the price changed since the confirmation")
@@ -135,17 +135,17 @@ class OrderExecutor:
         if await self._secrets.get(account.secret_key) != token:
             raise AccountChangedError(f"the token of {account.name} changed meanwhile")
         account = await still_writable(self._accounts, account)
-        secret = decision.secret
+        typed = answer.typed_texts()
         try:
             response = await operation.order(
-                self._client, account.environment, token, quote, secret=secret
+                self._client, account.environment, token, quote, answer=answer
             )
         except GandiError as error:
-            if secret is not None:
+            if typed:
                 raise without_details(error) from None
             raise
         logger.info("order %s done (%s)", operation.name, account.environment.value)
-        data = scrubbed(response.data, secret) if secret is not None else response.data
+        data = scrubbed(response.data, typed) if typed else response.data
         return UntrustedResult(data, response.total_count, response.filtered_count)
 
     def _described(

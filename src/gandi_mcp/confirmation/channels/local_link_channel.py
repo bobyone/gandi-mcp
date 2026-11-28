@@ -37,6 +37,10 @@ class LocalLinkChannel(ConfirmationChannel):
     def collects_secrets(self) -> bool:
         return True
 
+    @property
+    def collects_private_inputs(self) -> bool:
+        return True
+
     def available(self, context: ConfirmationContext) -> bool:
         return True
 

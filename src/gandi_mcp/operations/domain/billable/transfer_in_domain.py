@@ -5,11 +5,11 @@
 from collections.abc import Mapping
 
 from gandi_mcp.accounts.organization_id import OrganizationId
+from gandi_mcp.confirmation.confirmation_input import ConfirmationInput
 from gandi_mcp.confirmation.secret_input import SecretInput
 from gandi_mcp.domains.domain_name import DomainName
 from gandi_mcp.domains.quotes.domain_process import DomainProcess
-from gandi_mcp.domains.quotes.quote import Quote
-from gandi_mcp.domains.quotes.quote_request import QuoteRequest
+from gandi_mcp.domains.quotes.domain_quote_request import DomainQuoteRequest
 from gandi_mcp.domains.registration_duration import RegistrationDuration
 from gandi_mcp.gandi.gandi_response import JsonValue
 from gandi_mcp.i18n.localized_text import LocalizedText
@@ -17,6 +17,7 @@ from gandi_mcp.operations.billable_operation import BillableOperation
 from gandi_mcp.operations.domain.billable.domain_contacts import DomainContacts
 from gandi_mcp.operations.domain.billable.messages import AUTHORIZATION_CODE, TRANSFER_IN
 from gandi_mcp.operations.domain.billable.priced_body import price_fields
+from gandi_mcp.quotes.quote import Quote
 from gandi_mcp.secrets.secret_value import SecretValue
 
 MAX_AUTHORIZATION_CODE_LENGTH = 128
@@ -48,8 +49,8 @@ class TransferInDomain(BillableOperation):
     def order_path(self) -> tuple[str, ...]:
         return ("domain", "transferin")
 
-    def secret_input(self) -> SecretInput:
-        return SecretInput(AUTHORIZATION_CODE, MAX_AUTHORIZATION_CODE_LENGTH)
+    def inputs(self) -> tuple[ConfirmationInput, ...]:
+        return (SecretInput(AUTHORIZATION_CODE, MAX_AUTHORIZATION_CODE_LENGTH),)
 
     def parameters(self) -> Mapping[str, JsonValue]:
         return {
@@ -63,8 +64,10 @@ class TransferInDomain(BillableOperation):
             TRANSFER_IN, {"domain": self._name.unicode, "count": self._duration.years}
         )
 
-    def quote_request(self, paying_organization: OrganizationId | None) -> QuoteRequest:
-        return QuoteRequest(self._name, DomainProcess.TRANSFER, self._duration, paying_organization)
+    def quote_request(self, paying_organization: OrganizationId | None) -> DomainQuoteRequest:
+        return DomainQuoteRequest(
+            self._name, DomainProcess.TRANSFER, self._duration, paying_organization
+        )
 
     def order_body(self, quote: Quote) -> JsonValue:
         return {

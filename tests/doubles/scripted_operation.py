@@ -2,11 +2,14 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Operation of a chosen category calling a fixed Gandi path."""
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 
 from gandi_mcp.accounts.environment import Environment
+from gandi_mcp.confirmation.confirmation_input import ConfirmationInput
 from gandi_mcp.confirmation.confirmation_option import ConfirmationOption
+from gandi_mcp.confirmation.private.private_input import PrivateInput
+from gandi_mcp.confirmation.private.private_value import PrivateValue
 from gandi_mcp.confirmation.secret_input import SecretInput
 from gandi_mcp.gandi.gandi_client import GandiClient
 from gandi_mcp.gandi.gandi_response import GandiResponse, JsonValue
@@ -32,6 +35,8 @@ class ScriptedOperation(Operation):
     answers: list[ConfirmationAnswer | None] = field(default_factory=list)
     option: ConfirmationOption | None = None
     prepared: int = 0
+    private: tuple[PrivateInput, ...] = ()
+    refused_value: str | None = None
 
     @property
     def name(self) -> str:
@@ -52,8 +57,17 @@ class ScriptedOperation(Operation):
     ) -> None:
         self.prepared += 1
 
-    def secret_input(self) -> SecretInput | None:
-        return SecretInput(self.secret_label, 64) if self.secret_label is not None else None
+    def inputs(self) -> tuple[ConfirmationInput, ...]:
+        secret = (SecretInput(self.secret_label, 64),) if self.secret_label is not None else ()
+        return (*self.private, *secret)
+
+    def validate_inputs(
+        self, secret: SecretValue | None, private_values: Mapping[str, PrivateValue]
+    ) -> Sequence[LocalizedText]:
+        typed = [value.reveal() for value in private_values.values()]
+        if self.refused_value is not None and self.refused_value in typed:
+            return (LocalizedText(Message("refused value")),)
+        return ()
 
     def describe(self) -> LocalizedText:
         return LocalizedText(Message("delete {target}"), {"target": self.target})

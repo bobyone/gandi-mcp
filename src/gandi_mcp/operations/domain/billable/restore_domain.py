@@ -7,13 +7,13 @@ from collections.abc import Mapping
 from gandi_mcp.accounts.organization_id import OrganizationId
 from gandi_mcp.domains.domain_name import DomainName
 from gandi_mcp.domains.quotes.domain_process import DomainProcess
-from gandi_mcp.domains.quotes.quote import Quote
-from gandi_mcp.domains.quotes.quote_request import QuoteRequest
+from gandi_mcp.domains.quotes.domain_quote_request import DomainQuoteRequest
 from gandi_mcp.domains.registration_duration import RegistrationDuration
 from gandi_mcp.gandi.gandi_response import JsonValue
 from gandi_mcp.i18n.localized_text import LocalizedText
 from gandi_mcp.operations.billable_operation import BillableOperation
 from gandi_mcp.operations.domain.billable.messages import RESTORE
+from gandi_mcp.quotes.quote import Quote
 
 
 class RestoreDomain(BillableOperation):
@@ -36,8 +36,8 @@ class RestoreDomain(BillableOperation):
     def describe(self) -> LocalizedText:
         return LocalizedText(RESTORE, {"domain": self._name.unicode})
 
-    def quote_request(self, paying_organization: OrganizationId | None) -> QuoteRequest:
-        return QuoteRequest(
+    def quote_request(self, paying_organization: OrganizationId | None) -> DomainQuoteRequest:
+        return DomainQuoteRequest(
             self._name, DomainProcess.RESTORE, RegistrationDuration(1), paying_organization
         )
 

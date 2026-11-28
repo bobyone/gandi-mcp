@@ -12,7 +12,9 @@ STYLE = (
     "line-height:1.5;color:#1b1b1b;background:#fff}"
     "@media (prefers-color-scheme:dark){body{color:#eee;background:#161616}a{color:#8ab4f8}}"
     "label{display:block;font-weight:600;margin:1rem 0 .25rem}"
-    "input[type=password]{width:100%;box-sizing:border-box;padding:.5rem;font:inherit}"
+    "input[type=password],input[type=text],textarea{width:100%;box-sizing:border-box;"
+    "padding:.5rem;font:inherit}"
+    "textarea{min-height:6rem;resize:vertical}"
     "button{margin:1rem .5rem 0 0;padding:.5rem 1.25rem;font:inherit;cursor:pointer}"
     ".alert{padding:.75rem 1rem;border-left:.25rem solid #b00020;background:#fdecee;color:#5f0010}"
     ".ok{border-left-color:#1e7e34;background:#e8f5ea;color:#0b3d17}"
@@ -40,6 +42,17 @@ class TokenForm:
 
 
 @dataclass(frozen=True)
+class PrivateField:
+    """A private input of the confirmation form (ADR 18), its label translated."""
+
+    name: str
+    label: str
+    max_length: int
+    multiline: bool
+    required: bool
+
+
+@dataclass(frozen=True)
 class ConfirmationForm:
     """Texts and fields of the confirmation form, already translated."""
 
@@ -50,9 +63,10 @@ class ConfirmationForm:
     code: str
     secret_label: str | None = None
     secret_max_length: int = 0
-    error: str | None = None
+    errors: tuple[str, ...] = ()
     option_label: str | None = None
     option_default: bool = False
+    fields: tuple[PrivateField, ...] = ()
 
 
 def _document(language: str, title: str, body: str) -> str:
@@ -89,22 +103,42 @@ def token_page(language: str, form: TokenForm) -> str:
     return _document(language, form.title, body)
 
 
-def confirmation_page(language: str, form: ConfirmationForm) -> str:
-    """Render the confirmation form with its two buttons, its secret field and its
-    option checkbox, if any.
+def _private_field(field: PrivateField, focused: bool) -> str:
+    attributes = (
+        f'id="{escape(field.name)}" name="{escape(field.name)}" maxlength="{field.max_length}" '
+        'autocomplete="off" spellcheck="false" autocapitalize="off"'
+        + (" required" if field.required else "")
+        + (" autofocus" if focused else "")
+    )
+    control = (
+        f"<textarea {attributes}></textarea>"
+        if field.multiline
+        else f'<input type="text" {attributes}>'
+    )
+    return f'<label for="{escape(field.name)}">{escape(field.label)}</label>{control}'
 
-    The secret is never written back into the page, even after an error.
+
+def confirmation_page(language: str, form: ConfirmationForm) -> str:
+    """Render the confirmation form with its two buttons, its private fields, its
+    secret field and its option checkbox, if any.
+
+    Nothing typed is ever written back into the page, even after an error.
     """
     error = (
-        f'<p class="alert" role="alert">{escape(form.error)}</p>' if form.error is not None else ""
+        '<div class="alert" role="alert">'
+        + "".join(f"<p>{escape(item)}</p>" for item in form.errors)
+        + "</div>"
+        if form.errors
+        else ""
     )
+    fields = "".join(_private_field(field, index == 0) for index, field in enumerate(form.fields))
     secret = ""
     if form.secret_label is not None:
         secret = (
             f'<label for="secret">{escape(form.secret_label)}</label>'
             '<input type="password" id="secret" name="secret" required '
             f'maxlength="{form.secret_max_length}" autocomplete="off" spellcheck="false" '
-            'autocapitalize="off" autofocus>'
+            'autocapitalize="off"' + ("" if form.fields else " autofocus") + ">"
         )
     option = ""
     if form.option_label is not None:
@@ -117,7 +151,7 @@ def confirmation_page(language: str, form: ConfirmationForm) -> str:
         f"{error}<p>{escape(form.question)}</p>"
         '<form method="post" autocomplete="off">'
         f'<input type="hidden" name="code" value="{escape(form.code)}">'
-        f"{secret}{option}"
+        f"{fields}{secret}{option}"
         f'<button type="submit" name="decision" value="confirm">{escape(form.confirm)}</button>'
         '<button type="submit" name="decision" value="refuse" formnovalidate>'
         f"{escape(form.refuse)}</button>"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-28 01:06+0100\n"
+"POT-Creation-Date: 2026-11-29 00:13+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fi\n"
@@ -25,6 +25,14 @@ msgstr "Yhteystiedon kenttä puuttuu tai on virheellinen: korjaa yhteystieto."
 # needs-review
 msgid "A value is out of its allowed range or format: correct it."
 msgstr "Arvo on sallitun alueen tai muodon ulkopuolella: korjaa se."
+
+# needs-review
+msgid ""
+"A value typed on the confirmation page does not suit the operation: nothing was changed. Ask for "
+"the operation again."
+msgstr ""
+"Vahvistussivulla kirjoitettu arvo ei sovi toimintoon: mitään ei muutettu. Pyydä toimintoa "
+"uudelleen."
 
 # needs-review
 msgid "An account already has this name: choose another name."
@@ -634,6 +642,16 @@ msgstr "avaa verkkotunnuksen {domain} lukitus: sen voi sitten siirtää toiselle
 #, python-brace-format
 msgid "update the authorization code of the pending transfer of {domain}"
 msgstr "päivitä verkkotunnuksen {domain} keskeneräisen siirron valtuutuskoodi"
+
+# needs-review
+#, python-brace-format
+msgid "{label}: enter a value to confirm, or refuse the operation."
+msgstr "{label}: kirjoita arvo vahvistaaksesi tai hylkää toiminto."
+
+# needs-review
+#, python-brace-format
+msgid "{label}: enter at most {max_length} characters, without control characters."
+msgstr "{label}: kirjoita enintään {max_length} merkkiä ilman ohjausmerkkejä."
 
 # needs-review
 #, python-brace-format

@@ -44,5 +44,7 @@ SECRET_REQUIRED = N_(
     "Enter the value asked for (at most {max_length} characters, no control character) "
     "to confirm, or refuse the operation."
 )
+INPUT_REQUIRED = N_("{label}: enter a value to confirm, or refuse the operation.")
+INPUT_INVALID = N_("{label}: enter at most {max_length} characters, without control characters.")
 PAGE_EXPIRED = N_("This page has expired or was already used. Nothing was changed.")
 REQUEST_REFUSED = N_("This request was refused. Nothing was changed.")

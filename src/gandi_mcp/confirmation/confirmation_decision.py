@@ -2,8 +2,10 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Value object of the outcome of a confirmation request."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 
+from gandi_mcp.confirmation.private.private_value import PrivateValue
 from gandi_mcp.secrets.secret_value import SecretValue
 
 
@@ -20,19 +22,30 @@ class ConfirmationDecision:
         secret: The secret typed with an accepted confirmation, when one was asked.
         option_chosen: Whether the user checked the option of an accepted
             confirmation; ``False`` when none was offered.
+        private_values: The private inputs typed with an accepted confirmation, by
+            key; an optional input left empty is absent (ADR 18).
     """
 
     accepted: bool
     confirmation_id: str | None = None
     secret: SecretValue | None = field(default=None, repr=False)
     option_chosen: bool = False
+    private_values: Mapping[str, PrivateValue] = field(default_factory=dict, repr=False)
 
     @classmethod
     def accept(
-        cls, secret: SecretValue | None = None, option_chosen: bool = False
+        cls,
+        secret: SecretValue | None = None,
+        option_chosen: bool = False,
+        private_values: Mapping[str, PrivateValue] | None = None,
     ) -> "ConfirmationDecision":
-        """The operation may run now, with the user's secret and option choice if any."""
-        return cls(accepted=True, secret=secret, option_chosen=option_chosen)
+        """The operation may run now, with what the user typed and chose, if anything."""
+        return cls(
+            accepted=True,
+            secret=secret,
+            option_chosen=option_chosen,
+            private_values=dict(private_values or {}),
+        )
 
     @classmethod
     def pending(cls, confirmation_id: str) -> "ConfirmationDecision":
