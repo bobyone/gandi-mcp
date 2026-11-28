@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-28 01:06+0100\n"
+"POT-Creation-Date: 2026-11-29 00:13+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: lt\n"
@@ -26,6 +26,14 @@ msgstr "Trūksta kontakto lauko arba jis neteisingas: pataisykite kontaktą."
 # needs-review
 msgid "A value is out of its allowed range or format: correct it."
 msgstr "Reikšmė nepatenka į leistiną intervalą arba formatą: ją pataisykite."
+
+# needs-review
+msgid ""
+"A value typed on the confirmation page does not suit the operation: nothing was changed. Ask for "
+"the operation again."
+msgstr ""
+"Patvirtinimo puslapyje įvesta reikšmė netinka operacijai: niekas nepakeista. Paprašykite "
+"operacijos iš naujo."
 
 # needs-review
 msgid "An account already has this name: choose another name."
@@ -634,6 +642,16 @@ msgstr "atrakinti {domain}: tada jį bus galima perkelti kitam registratoriui"
 #, python-brace-format
 msgid "update the authorization code of the pending transfer of {domain}"
 msgstr "atnaujinti vykdomo {domain} perkėlimo autorizacijos kodą"
+
+# needs-review
+#, python-brace-format
+msgid "{label}: enter a value to confirm, or refuse the operation."
+msgstr "{label}: įveskite reikšmę, kad patvirtintumėte, arba atsisakykite operacijos."
+
+# needs-review
+#, python-brace-format
+msgid "{label}: enter at most {max_length} characters, without control characters."
+msgstr "{label}: įveskite ne daugiau kaip {max_length} simbolių, be valdymo simbolių."
 
 # needs-review
 #, python-brace-format

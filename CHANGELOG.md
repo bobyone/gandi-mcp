@@ -98,6 +98,10 @@ All notable changes are documented here. The format follows
 - The declarative endpoint catalogue is shared by the Gandi APIs (`Endpoint`,
   `EndpointToolRunner` with injected result filters, ADR 13); no change of
   tools nor results. (#14)
+- Confirmations can ask for private inputs (an address, a list of addresses,
+  a message), typed on the local page and never returned to the model
+  (ADR 17); quotes cover any kind of product, not only domains (ADR 18). No
+  change of tools nor results. (#19)
 
 ### Fixed
 

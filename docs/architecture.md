@@ -27,8 +27,9 @@ flowchart LR
 - **Business core**: `accounts` (account rules), `operations` (Gandi calls and
   their common rules), `confirmation` (chain of confirmation channels),
   `token_entry` (token entry sessions), `interaction` (elicitation, browser),
-  `i18n` (translation), `domains` and `livedns` (values and rules of each
-  Gandi API), `content` (filters of the results shown to the model), `files`
+  `i18n` (translation), `quotes` (prices of billable operations, whatever the
+  product), `domains` and `livedns` (values and rules of each Gandi API),
+  `content` (filters of the results shown to the model), `files`
   (work directory).
 - **Technical implementations**: `secrets/keyring`, `preferences/json`,
   `gandi/http`, `local_pages/starlette`, `interaction/system`, `i18n/babel`,
@@ -116,11 +117,12 @@ A command: one Gandi call on behalf of an account (ADR 4).
 | `category` | `OperationCategory`: `read`, `write`, `destructive` or `billable`; the last two are writes and need a confirmation. |
 | `parameters()` | Parameters defining what the operation does; with `name`, they form its `subject()`. The executor binds a confirmation to this subject, the account identity and its environment. |
 | `describe()` | `LocalizedText` shown when asking for a confirmation. |
-| `secret_input()` | `SecretInput` the user types with the confirmation, or `None` (default); an operation needing one is always confirmed (ADR 11). |
+| `inputs()` | The `ConfirmationInput`s the user types with the confirmation, none by default: one `SecretInput` at most (ADR 11) and `PrivateInput`s with distinct keys (ADR 17); an operation asking for any is always confirmed. |
+| `validate_inputs(secret, private_values)` | The problems of the typed values (`LocalizedText`), none by default; the local page asks again while there are some, and the executor checks once more (ADR 17). |
 | `confirmation_option()` | `ConfirmationOption` offered with the confirmation, or `None` (default) (ADR 14). |
 | `prepare(client, environment, token)` | Reads what `describe()` needs (the effect of a change), before a confirmation is asked; never on resume, never a change. Does nothing by default; a Gandi error stops before any confirmation (ADR 14). |
 | `check(client, environment, token)` | Gandi dry run of the operation, or `None` (default) when Gandi offers none. |
-| `execute(client, environment, token, answer=None)` | Calls Gandi; `answer` (`ConfirmationAnswer`: `secret`, `option_chosen`) carries what the user gave with an accepted confirmation; raises `GandiError`. |
+| `execute(client, environment, token, answer=None)` | Calls Gandi; `answer` (`ConfirmationAnswer`: `secret`, `option_chosen`, `private_values`) carries what the user gave with an accepted confirmation; raises `GandiError`. |
 
 `OperationExecutor.run(operation, account_name, context, confirmation_id=None)`
 resolves the account, refuses a write on a read-only account
@@ -162,7 +164,7 @@ An `Operation` of category `billable` that only runs through the
 | `supports_dry_run` | Whether Gandi accepts `Dry-Run: 1` (default `False`). |
 | `follow_up` | Tool following the resulting asynchronous operation, if any. |
 | `with_secret(body, secret)` | Adds the secret typed with the confirmation (default: nothing). |
-| `order(client, environment, token, quote, *, dry_run=False, secret=None)` | Sends the order with `sharing_id` when the quote has a paying organization. |
+| `order(client, environment, token, quote, *, dry_run=False, answer=None)` | Sends the order with `sharing_id` when the quote has a paying organization; `answer` is the `ConfirmationAnswer` of the accepted confirmation. |
 | `describe()` | Its message takes a `price` parameter, filled by the executor. |
 
 `OrderExecutor(accounts, secrets, client, confirmation, *, quotes, translator)`
@@ -175,7 +177,8 @@ fingerprint of the token. If a resumed call uses a different token, it raises
 `ConfirmationMismatchError` even if the price is the same. The user must start
 the order again for a new quote and confirmation. Errors: `OrderError` >
 `DryRunRejectedError` (also a `GandiValidationError`, with the untrusted
-details of the dry run), `PriceChangedError`; quote, confirmation, account,
+details of the dry run), `PriceChangedError`; quote (the `quotes` strategy is
+the `CompositeQuoteProvider`, ADR 18), confirmation, account,
 secret store and Gandi errors pass through.
 
 ### Confirmation channel: `gandi_mcp.confirmation.confirmation_channel.ConfirmationChannel`
@@ -183,15 +186,21 @@ secret store and Gandi errors pass through.
 | Operation | Contract |
 | --- | --- |
 | `collects_secrets` | Whether the user can type a secret on this channel, outside the model; `False` by default. |
+| `collects_private_inputs` | Whether the user can type private inputs on this channel, outside the model; `False` by default, `True` for the local page only (ADR 17). |
 | `available(context)` | Whether the channel can reach the user during this call (`ConfirmationContext`: user interaction, locale). |
 | `confirm(request, context)` | Returns an accepted or pending `ConfirmationDecision`; raises `ConfirmationRefusedError` or `ConfirmationUnavailableError`. |
 
 `ConfirmationService` tries its channels in order, skipping those that do not
-collect secrets when the request has a `secret_input` (ADR 11). Given a
-confirmation identifier, it resumes the pending confirmation instead
+collect secrets when the request asks for one (ADR 11), and those that do not
+collect private inputs when it asks for some (ADR 17). Given a confirmation
+identifier, it resumes the pending confirmation instead
 (`PendingConfirmations`: accepted once, for the same subject, before its
 deadline, which also applies once it is accepted); the accepted decision
-carries the typed `SecretValue`, if any, and `option_chosen`.
+carries the typed `SecretValue`, if any, the typed `PrivateValue`s by key and
+`option_chosen`.
+A `ConfirmationRequest` holds its `inputs` (eight at most) and an optional
+`validator`; `problems(secret, private_values)` gives what the validator finds
+wrong.
 A request may offer an `option` (`ConfirmationOption`: translatable `label`,
 `default`), a yes or no choice made with the confirmation, outside the model
 (ADR 14): `ElicitationChannel` asks it with the confirmation in one form
@@ -201,7 +210,10 @@ acceptance of a request offering an option.
 Exceptions derive from `ConfirmationError`: `ConfirmationRefusedError`,
 `ConfirmationExpiredError`, `ConfirmationUnavailableError`,
 `ConfirmationMismatchError`, `SecretInputMissingError` (an acceptance without
-the secret asked for).
+the secret asked for), `PrivateInputMissingError` (without a required private
+input), `InvalidPrivateInputError` (values the operation refuses) and
+`InvalidPrivateValueError` (a blank value, too long or with control
+characters).
 
 `ConfirmationPage` is the port of the local page where a pending confirmation is
 answered: `open_confirmation(pending, locale)` returns its URL, which is never
@@ -603,6 +615,34 @@ asked with a confirmation. On the local confirmation page, the field is required
 to confirm, not to refuse; an empty or invalid value shows the page again (422)
 without writing the value back (ADR 11).
 
+### Private inputs: `gandi_mcp.confirmation.private`
+
+`PrivateInput(label, max_length, *, key, required=True)` is a value that is not
+a secret but never reaches the model (ADR 17), with three implementations:
+
+| Implementation | `multiline` | Shown as | Read with |
+| --- | --- | --- | --- |
+| `PrivateTextInput` | no | text field | `PrivateValue.reveal()` |
+| `PrivateListInput` | yes | text area, one item per line | `PrivateValue.lines()` |
+| `PrivateLongTextInput` | yes | text area | `PrivateValue.reveal()` |
+
+| Parameter | Type | Default | Required | Description |
+| --- | --- | --- | --- | --- |
+| `label` | `Message` | none | yes | Translatable label of the field. |
+| `max_length` | integer | none | yes | Longest accepted value, 1 to 16384 characters. |
+| `key` | string | none | yes | Identifier among the inputs of a confirmation: a lower-case letter, then up to 31 lower-case letters, digits or `_`. |
+| `required` | boolean | `True` | no | Whether a value is needed to confirm; an optional input left empty is absent from the answer. |
+
+`PrivateValue(value, max_length, *, multiline=False)` refuses a blank value, a
+longer one, and control characters (line ends are allowed in a multiline value
+and normalized to `\n`), with `InvalidPrivateValueError`; `repr` and `str` are
+masked and it cannot be serialized. On the local page, the fields are named
+`input_<key>`; an acceptance with a missing, invalid or refused value shows the
+page again (422) with the translated problems and every field empty. The
+executors hide from the result the keys and texts containing a typed text (a
+secret whatever its length; a private text shorter than four characters only
+hides an equal text) and drop the Gandi error details.
+
 ### Domain contacts: `gandi_mcp.domains.contacts.domain_contact.DomainContact`
 
 A contact given by the user: `type` (`individual`, `company`, `association`,
@@ -614,18 +654,27 @@ trimmed, NFC-normalized, at most 280 characters, without control characters;
 `InvalidContactError` otherwise. `repr` only shows the type and country.
 `DomainContacts(owner, admin=None, tech=None, bill=None)` groups them by role.
 
-### Quotes: `gandi_mcp.domains.quotes`
+### Quotes: `gandi_mcp.quotes`
 
-`QuoteRequest(name, process, duration, paying_organization=None)` asks the
-price of a `DomainProcess` (`create`, `renew`, `transfer`, `restore`);
-`Quote(request, price, price_before_taxes, premium, discount)` gives the total
-for the whole duration. `QuoteProvider.quote(environment, token, request)` is
-the strategy; it raises `NotAvailableError` (a domain to register is taken,
-reserved or forbidden; carries the Gandi `status`), `NoPriceForDurationError`,
-`QuoteUnavailableError` (no price yet, pending status: try again later), all
-`QuoteError` (a `DomainError`).
+`QuoteRequest` is the abstraction of what to price: its `paying_organization`
+(ADR 18). `Quote(request, price, price_before_taxes, premium, discount)` gives
+the total for the whole duration, in `Money`.
+`QuoteProvider[R].quote(environment, token, request)` is the strategy pricing
+one kind of request; it raises a `QuoteError`: `NoPriceForDurationError`,
+`AmbiguousPriceError`, `QuoteUnavailableError` (no price yet, pending status:
+try again later), or a product-specific one. `CompositeQuoteProvider(providers)`
+prices any request with the provider registered for its kind (checked in order)
+and raises `UnsupportedQuoteRequestError` otherwise; the container gives it to
+the `OrderExecutor`.
 
-`GandiQuoteProvider(client)` calls `GET domain/check?name=…&processes=…`
+### Domain quotes: `gandi_mcp.domains.quotes`
+
+`DomainQuoteRequest(name, process, duration, paying_organization=None)` asks the
+price of a `DomainProcess` (`create`, `renew`, `transfer`, `restore`).
+`NotAvailableError` (a `QuoteError`) says that a domain to register is taken,
+reserved or forbidden, and carries the Gandi `status`.
+
+`GandiDomainQuoteProvider(client)` calls `GET domain/check?name=…&processes=…`
 (with `sharing_id`, the paying organization, when given). It takes the product
 of the requested `process` (or the only product without one), checks the
 availability status for `create` only (Gandi says to ignore it for the other

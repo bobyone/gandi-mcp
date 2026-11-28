@@ -16,7 +16,8 @@ from gandi_mcp.confirmation.pending_confirmations import PendingConfirmations
 from gandi_mcp.content.long_text_filter import LongTextFilter
 from gandi_mcp.content.secret_field_filter import SecretFieldFilter
 from gandi_mcp.domains.contacts.contact_redactor import ContactRedactor
-from gandi_mcp.domains.quotes.gandi.gandi_quote_provider import GandiQuoteProvider
+from gandi_mcp.domains.quotes.domain_quote_request import DomainQuoteRequest
+from gandi_mcp.domains.quotes.gandi.gandi_domain_quote_provider import GandiDomainQuoteProvider
 from gandi_mcp.files.local.local_work_directory import LocalWorkDirectory
 from gandi_mcp.gandi.http.http_gandi_client import HttpGandiClient
 from gandi_mcp.i18n.babel.babel_translator import BabelTranslator, default_locales_directory
@@ -59,6 +60,7 @@ from gandi_mcp.protocol.tools.livedns.verification_tools import VerificationTool
 from gandi_mcp.protocol.tools.livedns.zone_tools import ZoneTools
 from gandi_mcp.protocol.tools.livedns.zone_transfer_tools import ZoneTransferTools
 from gandi_mcp.protocol.tools.organization_tools import OrganizationTools
+from gandi_mcp.quotes.composite.composite_quote_provider import CompositeQuoteProvider
 from gandi_mcp.secrets.keyring.keyring_secret_store import KeyringSecretStore
 from gandi_mcp.token_entry.token_entry_service import TokenEntryService
 from gandi_mcp.token_entry.token_entry_sessions import TokenEntrySessions
@@ -162,7 +164,12 @@ class ApplicationContainer(containers.DeclarativeContainer):
         secret_store,
         gandi_client,
         confirmation,
-        quotes=providers.Singleton(GandiQuoteProvider, gandi_client),
+        quotes=providers.Singleton(
+            CompositeQuoteProvider,
+            providers.Dict(
+                {DomainQuoteRequest: providers.Singleton(GandiDomainQuoteProvider, gandi_client)}
+            ),
+        ),
         translator=translator,
     )
     domain_order_runner = providers.Singleton(

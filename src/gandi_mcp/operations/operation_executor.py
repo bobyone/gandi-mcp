@@ -12,15 +12,14 @@ from gandi_mcp.confirmation.confirmation_context import ConfirmationContext
 from gandi_mcp.confirmation.confirmation_decision import ConfirmationDecision
 from gandi_mcp.confirmation.confirmation_request import ConfirmationRequest
 from gandi_mcp.confirmation.confirmation_service import ConfirmationService
-from gandi_mcp.confirmation.exceptions import SecretInputMissingError
 from gandi_mcp.gandi.exceptions import GandiError
 from gandi_mcp.gandi.gandi_client import GandiClient
 from gandi_mcp.gandi.gandi_response import SEE_OTHER
-from gandi_mcp.operations.confirmation_answer import ConfirmationAnswer
 from gandi_mcp.operations.dry_run import dry_run_details
 from gandi_mcp.operations.exceptions import DryRunRejectedError
 from gandi_mcp.operations.operation import Operation
 from gandi_mcp.operations.secret_echo import scrubbed, without_details
+from gandi_mcp.operations.typed_answer import typed_answer
 from gandi_mcp.operations.untrusted_result import UntrustedResult
 from gandi_mcp.operations.write_access import still_writable
 from gandi_mcp.secrets.secret_store import SecretStore
@@ -34,7 +33,7 @@ class OperationExecutor:
     1. Resolve the account (named, otherwise the default one).
     2. Refuse a write operation on a read-only account.
     3. Ask for a confirmation before a destructive or billable operation, or one
-       needing a secret typed by the user, bound to the operation, its parameters,
+       needing values typed by the user (ADR 11, ADR 17), bound to the operation, its parameters,
        the account identity and its environment. On a first call, a confirmed
        operation first reads what its description needs (``prepare``), then is
        checked with a Gandi dry run when it offers one; its option, if any, is
@@ -71,9 +70,9 @@ class OperationExecutor:
         account = await self._accounts.resolve(account_name)
         if operation.category.is_write and account.read_only:
             raise ReadOnlyAccountError(f"the account {account.name} is read-only")
-        secret_input = operation.secret_input()
+        inputs = operation.inputs()
         answer = None
-        if operation.category.needs_confirmation or secret_input is not None:
+        if operation.category.needs_confirmation or inputs:
             if confirmation_id is None:
                 await self._prepare(operation, account.environment, account.secret_key)
             request = ConfirmationRequest(
@@ -82,16 +81,17 @@ class OperationExecutor:
                 operation.describe(),
                 account.name,
                 account.environment,
-                secret_input,
+                inputs,
                 operation.confirmation_option(),
+                operation.validate_inputs,
             )
             decision = await self._confirmation.confirm(request, context, confirmation_id)
             if not decision.accepted:
                 return decision
-            if secret_input is not None and decision.secret is None:
-                raise SecretInputMissingError(f"{operation.name} needs a secret")
-            answer = ConfirmationAnswer(decision.secret, decision.option_chosen)
-        secret = answer.secret if answer is not None else None
+            answer = typed_answer(operation, decision)
+        secrets = answer.secret_texts() if answer is not None else ()
+        private = answer.private_texts() if answer is not None else ()
+        typed = bool(secrets or private)
         if operation.category.is_write:
             account = await still_writable(self._accounts, account)
         token = await self._secrets.get(account.secret_key)
@@ -101,10 +101,10 @@ class OperationExecutor:
         try:
             response = await operation.execute(self._client, account.environment, token, answer)
         except GandiError as error:
-            if secret is not None:
+            if typed:
                 raise without_details(error) from None
             raise
-        data = scrubbed(response.data, secret) if secret is not None else response.data
+        data = scrubbed(response.data, private, secrets) if typed else response.data
         logger.info("operation %s done (%s)", operation.name, account.environment.value)
         return UntrustedResult(
             data,

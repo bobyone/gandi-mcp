@@ -5,7 +5,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 
-from gandi_mcp.domains.exceptions import InvalidDomainInputError
+from gandi_mcp.quotes.exceptions import InvalidMoneyError
 
 
 @dataclass(frozen=True)
@@ -18,7 +18,7 @@ class Money:
     def __post_init__(self) -> None:
         currency = self.currency.strip().upper()
         if len(currency) != 3 or not currency.isascii() or not currency.isalpha():  # noqa: PLR2004
-            raise InvalidDomainInputError("a currency is a three-letter ISO 4217 code")
+            raise InvalidMoneyError("a currency is a three-letter ISO 4217 code")
         if not self.amount.is_finite() or self.amount < 0:
-            raise InvalidDomainInputError("an amount is a finite non-negative number")
+            raise InvalidMoneyError("an amount is a finite non-negative number")
         object.__setattr__(self, "currency", currency)

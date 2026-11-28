@@ -4,8 +4,8 @@
 
 from dataclasses import dataclass
 
-from gandi_mcp.domains.money import Money
-from gandi_mcp.domains.quotes.quote_request import QuoteRequest
+from gandi_mcp.quotes.money import Money
+from gandi_mcp.quotes.quote_request import QuoteRequest
 
 
 @dataclass(frozen=True)
@@ -16,7 +16,7 @@ class Quote:
         request: What was priced.
         price: Total price including taxes, for the whole duration.
         price_before_taxes: Total price excluding taxes.
-        premium: Whether the domain has a premium price.
+        premium: Whether the product has a premium price (some domains).
         discount: Whether a discount applies.
     """
 

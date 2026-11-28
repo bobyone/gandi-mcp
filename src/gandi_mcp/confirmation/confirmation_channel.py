@@ -21,6 +21,15 @@ class ConfirmationChannel(ABC):
         """
         return False
 
+    @property
+    def collects_private_inputs(self) -> bool:
+        """Whether the user can type private inputs on this channel, outside the model.
+
+        Nothing guarantees that an MCP client keeps an elicitation answer from the
+        model, so channels do not by default (ADR 17).
+        """
+        return False
+
     @abstractmethod
     def available(self, context: ConfirmationContext) -> bool:
         """Whether this channel can reach the user for this call."""

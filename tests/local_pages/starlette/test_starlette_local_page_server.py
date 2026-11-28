@@ -3,7 +3,7 @@
 """Integration tests of the local page server, over real HTTP on 127.0.0.1."""
 
 import re
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Mapping, Sequence
 from dataclasses import dataclass
 
 import httpx2
@@ -13,10 +13,15 @@ from gandi_mcp.accounts.account_draft import AccountDraft
 from gandi_mcp.accounts.account_name import AccountName
 from gandi_mcp.accounts.account_service import AccountService
 from gandi_mcp.accounts.environment import Environment
+from gandi_mcp.confirmation.confirmation_input import ConfirmationInput
 from gandi_mcp.confirmation.confirmation_option import ConfirmationOption
-from gandi_mcp.confirmation.confirmation_request import ConfirmationRequest
+from gandi_mcp.confirmation.confirmation_request import ConfirmationRequest, InputValidator
 from gandi_mcp.confirmation.pending_confirmation import PendingConfirmation
 from gandi_mcp.confirmation.pending_confirmations import PendingConfirmations
+from gandi_mcp.confirmation.private.private_list_input import PrivateListInput
+from gandi_mcp.confirmation.private.private_long_text_input import PrivateLongTextInput
+from gandi_mcp.confirmation.private.private_text_input import PrivateTextInput
+from gandi_mcp.confirmation.private.private_value import PrivateValue
 from gandi_mcp.confirmation.secret_input import SecretInput
 from gandi_mcp.gandi.exceptions import GandiUnavailableError
 from gandi_mcp.i18n.babel.babel_translator import BabelTranslator, default_locales_directory
@@ -76,8 +81,23 @@ class Pages:
             LocalizedText(Message("delete {domain}"), {"domain": "<b>example.com</b>"}),
             AccountName("Pro"),
             Environment.PRODUCTION,
-            secret_input,
+            (secret_input,) if secret_input is not None else (),
             option,
+        )
+        pending = self.pending.create(request)
+        return pending, await self.server.open_confirmation(pending, "en")
+
+    async def private_page(
+        self, *inputs: ConfirmationInput, validator: InputValidator | None = None
+    ) -> tuple[PendingConfirmation, str]:
+        request = ConfirmationRequest(
+            "mail.create:example.com",
+            OperationCategory.WRITE,
+            LocalizedText(Message("create a mailbox on {domain}"), {"domain": "example.com"}),
+            AccountName("Pro"),
+            Environment.PRODUCTION,
+            inputs,
+            validator=validator,
         )
         pending = self.pending.create(request)
         return pending, await self.server.open_confirmation(pending, "en")
@@ -472,3 +492,136 @@ async def test_a_page_without_option_ignores_a_posted_option(pages: Pages) -> No
     used = pages.pending.consume(pending.confirmation_id, pending.request.subject)
     assert used is not None
     assert not used.option_chosen
+
+
+ADDRESS = PrivateTextInput(label=Message("Address"), max_length=254, key="address")
+ALIASES = PrivateListInput(
+    label=Message("Aliases, one per line"), max_length=4096, key="aliases", required=False
+)
+MESSAGE = PrivateLongTextInput(label=Message("Message"), max_length=2000, key="message")
+
+
+async def test_confirmation_page_shows_the_private_fields_empty(pages: Pages) -> None:
+    _pending, url = await pages.private_page(ADDRESS, ALIASES, SECRET)
+
+    page = (await pages.http.get(url)).text
+
+    assert '<input type="text" id="input_address" name="input_address" maxlength="254"' in page
+    assert "required autofocus>" in page
+    assert '<textarea id="input_aliases" name="input_aliases" maxlength="4096"' in page
+    assert (
+        'name="input_aliases" maxlength="4096" autocomplete="off" spellcheck="false" '
+        'autocapitalize="off"></textarea>'
+    ) in page
+    assert (
+        'name="secret" required maxlength="64" autocomplete="off" spellcheck="false" '
+        'autocapitalize="off">'
+    ) in page
+
+
+async def test_the_private_inputs_are_recorded_with_the_confirmation(pages: Pages) -> None:
+    pending, url = await pages.private_page(ADDRESS, ALIASES, MESSAGE)
+
+    response = await pages.http.post(
+        url,
+        data={
+            "code": code_of(url),
+            "decision": "confirm",
+            "input_address": "ada@example.com",
+            "input_aliases": "",
+            "input_message": "Away\r\nBack on Monday",
+        },
+    )
+
+    assert response.status_code == 200
+    assert "ada@example.com" not in response.text
+    used = pages.pending.consume(pending.confirmation_id, pending.request.subject)
+    assert used is not None
+    assert used.private_values == {
+        "address": PrivateValue("ada@example.com", 254),
+        "message": PrivateValue("Away\nBack on Monday", 2000, multiline=True),
+    }
+
+
+@pytest.mark.parametrize(
+    ("address", "expected"),
+    [
+        ("", "Address: enter a value to confirm, or refuse the operation."),
+        ("a" * 255, "Address: enter at most 254 characters, without control characters."),
+        ("ada\u0007@example.com", "without control characters"),
+    ],
+)
+async def test_a_missing_or_invalid_private_input_shows_the_page_again(
+    pages: Pages, address: str, expected: str
+) -> None:
+    pending, url = await pages.private_page(ADDRESS, MESSAGE)
+
+    response = await pages.http.post(
+        url,
+        data={
+            "code": code_of(url),
+            "decision": "confirm",
+            "input_address": address,
+            "input_message": "Typed text kept out of the page",
+        },
+    )
+
+    assert response.status_code == 422
+    assert expected in response.text
+    assert "Typed text kept out of the page" not in response.text
+    assert pages.pending.get(pending.confirmation_id).state.value == "pending"
+
+
+async def test_the_validator_problems_are_shown_translated(pages: Pages) -> None:
+    seen: list[tuple[SecretValue | None, dict[str, PrivateValue]]] = []
+
+    def validator(
+        secret: SecretValue | None, values: Mapping[str, PrivateValue]
+    ) -> Sequence[LocalizedText]:
+        seen.append((secret, dict(values)))
+        if values["address"].reveal().endswith("@example.com"):
+            return ()
+        return (LocalizedText(Message("Use an address of {domain}."), {"domain": "example.com"}),)
+
+    pending, url = await pages.private_page(ADDRESS, SECRET, validator=validator)
+    code = code_of(url)
+
+    wrong = await pages.http.post(
+        url,
+        data={
+            "code": code,
+            "decision": "confirm",
+            "input_address": "ada@other.org",
+            "secret": "Pass-123",
+        },
+    )
+    right = await pages.http.post(
+        url,
+        data={
+            "code": code,
+            "decision": "confirm",
+            "input_address": "ada@example.com",
+            "secret": "Pass-123",
+        },
+    )
+
+    assert wrong.status_code == 422
+    assert "Use an address of example.com." in wrong.text
+    assert "ada@other.org" not in wrong.text
+    assert "Pass-123" not in wrong.text
+    assert right.status_code == 200
+    assert seen[0][0] == SecretValue("Pass-123")
+    used = pages.pending.consume(pending.confirmation_id, pending.request.subject)
+    assert used is not None
+    assert used.secret == SecretValue("Pass-123")
+    assert used.private_values == {"address": PrivateValue("ada@example.com", 254)}
+
+
+async def test_refusing_needs_no_private_input(pages: Pages) -> None:
+    pending, url = await pages.private_page(ADDRESS)
+
+    response = await pages.http.post(url, data={"code": code_of(url), "decision": "refuse"})
+
+    assert response.status_code == 200
+    with pytest.raises(Exception, match="refused"):
+        pages.pending.consume(pending.confirmation_id, pending.request.subject)

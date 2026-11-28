@@ -9,19 +9,19 @@ import pytest
 from gandi_mcp.accounts.environment import Environment
 from gandi_mcp.accounts.organization_id import OrganizationId
 from gandi_mcp.domains.domain_name import DomainName
-from gandi_mcp.domains.money import Money
 from gandi_mcp.domains.quotes.domain_process import DomainProcess
-from gandi_mcp.domains.quotes.exceptions import (
-    AmbiguousPriceError,
-    NoPriceForDurationError,
-    NotAvailableError,
-    QuoteUnavailableError,
-)
-from gandi_mcp.domains.quotes.gandi.gandi_quote_provider import GandiQuoteProvider
-from gandi_mcp.domains.quotes.quote_request import QuoteRequest
+from gandi_mcp.domains.quotes.domain_quote_request import DomainQuoteRequest
+from gandi_mcp.domains.quotes.exceptions import NotAvailableError
+from gandi_mcp.domains.quotes.gandi.gandi_domain_quote_provider import GandiDomainQuoteProvider
 from gandi_mcp.domains.registration_duration import RegistrationDuration
 from gandi_mcp.gandi.exceptions import GandiUnexpectedResponseError
 from gandi_mcp.gandi.gandi_response import GandiResponse, JsonValue
+from gandi_mcp.quotes.exceptions import (
+    AmbiguousPriceError,
+    NoPriceForDurationError,
+    QuoteUnavailableError,
+)
+from gandi_mcp.quotes.money import Money
 from gandi_mcp.secrets.personal_access_token import PersonalAccessToken
 from tests.doubles.fake_gandi_client import FakeGandiClient
 
@@ -80,15 +80,15 @@ def request(
     process: DomainProcess = DomainProcess.CREATE,
     years: int = 1,
     organization: OrganizationId | None = None,
-) -> QuoteRequest:
-    return QuoteRequest(
+) -> DomainQuoteRequest:
+    return DomainQuoteRequest(
         DomainName("example.com"), process, RegistrationDuration(years), organization
     )
 
 
-async def quote(data: JsonValue, wanted: QuoteRequest) -> tuple[object, FakeGandiClient]:
+async def quote(data: JsonValue, wanted: DomainQuoteRequest) -> tuple[object, FakeGandiClient]:
     client = FakeGandiClient([GandiResponse(200, data)])
-    result = await GandiQuoteProvider(client).quote(Environment.SANDBOX, TOKEN, wanted)
+    result = await GandiDomainQuoteProvider(client).quote(Environment.SANDBOX, TOKEN, wanted)
     return result, client
 
 

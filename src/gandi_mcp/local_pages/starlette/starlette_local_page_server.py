@@ -28,10 +28,12 @@ from gandi_mcp.accounts.exceptions import (
     NoAccountError,
     TokenRejectedError,
 )
-from gandi_mcp.confirmation.exceptions import ConfirmationError
+from gandi_mcp.confirmation.confirmation_request import MAX_INPUTS, ConfirmationRequest
+from gandi_mcp.confirmation.exceptions import ConfirmationError, InvalidPrivateValueError
 from gandi_mcp.confirmation.messages import confirmation_prompt
 from gandi_mcp.confirmation.pending_confirmation import PendingConfirmation
 from gandi_mcp.confirmation.pending_confirmations import PendingConfirmations
+from gandi_mcp.confirmation.private.private_value import PrivateValue
 from gandi_mcp.gandi.exceptions import GandiError
 from gandi_mcp.i18n.message import Message
 from gandi_mcp.i18n.translator import Translator
@@ -40,6 +42,7 @@ from gandi_mcp.local_pages.local_page_server import LocalPageServer
 from gandi_mcp.local_pages.starlette.page_renderer import (
     CONTENT_SECURITY_POLICY,
     ConfirmationForm,
+    PrivateField,
     TokenForm,
     confirmation_page,
     html_language,
@@ -60,8 +63,10 @@ from gandi_mcp.token_entry.token_entry_sessions import TokenEntrySessions
 from gandi_mcp.token_entry.token_submission import TokenSubmission
 
 HOST = "127.0.0.1"
-MAX_BODY = 8192
+MAX_BODY = 262_144
 STARTUP_TIMEOUT = 10.0
+MAX_FIELDS = 4 + MAX_INPUTS
+PRIVATE_FIELD_PREFIX = "input_"
 ADMIN_URLS = {
     Environment.PRODUCTION: "https://admin.gandi.net/",
     Environment.SANDBOX: "https://admin.sandbox.gandi.net/",
@@ -292,7 +297,9 @@ class StarletteLocalPageServer(LocalPageServer):
             if len(body) > MAX_BODY:
                 return None
         try:
-            fields = parse_qs(body.decode("utf-8"), keep_blank_values=True, max_num_fields=4)
+            fields = parse_qs(
+                body.decode("utf-8"), keep_blank_values=True, max_num_fields=MAX_FIELDS
+            )
         except (UnicodeDecodeError, ValueError):
             return None
         return {key: values[0] for key, values in fields.items() if len(values) == 1}
@@ -432,25 +439,48 @@ class StarletteLocalPageServer(LocalPageServer):
     def _answer(
         self, pending: PendingConfirmation, code: str, locale: str, form: dict[str, str]
     ) -> Response:
-        """Record the decision posted on the confirmation page, with its secret if any."""
+        """Record the decision posted on the confirmation page, with what was typed.
+
+        An acceptance with a missing or unsuitable value shows the form again, empty,
+        with the problems (ADR 11, ADR 17).
+        """
         decision = form.get("decision")
         if decision not in {"confirm", "refuse"}:
             return self._outcome(
                 locale, PageKind.CONFIRMATION, messages.REQUEST_REFUSED, False, 400
             )
         accepted = decision == "confirm"
-        secret_input = pending.request.secret_input
+        request = pending.request
         secret = None
-        if accepted and secret_input is not None:
-            try:
-                secret = SecretValue(form.get("secret", ""), secret_input.max_length)
-            except InvalidSecretValueError:
-                return self._confirmation_form(pending, code, locale, invalid_secret=True)
-        option_chosen = pending.request.option is not None and form.get("option") == "yes"
+        values: dict[str, PrivateValue] = {}
+        if accepted:
+            problems = self._typed(request, form, locale, values)
+            secret_input = request.secret_input
+            if secret_input is not None:
+                try:
+                    secret = SecretValue(form.get("secret", ""), secret_input.max_length)
+                except InvalidSecretValueError:
+                    problems.append(
+                        self._text(
+                            locale, messages.SECRET_REQUIRED, max_length=secret_input.max_length
+                        )
+                    )
+            if not problems:
+                problems = [
+                    self._translator.translate(item.message, locale, **item.params)
+                    for item in request.problems(secret, values)
+                ]
+            if problems:
+                return self._confirmation_form(pending, code, locale, errors=tuple(problems))
+        option_chosen = request.option is not None and form.get("option") == "yes"
         self._pages.pop(code, None)
         try:
             self._pending.answer(
-                pending.confirmation_id, accepted, secret, option_chosen=option_chosen
+                pending.confirmation_id,
+                accepted,
+                secret,
+                option_chosen=option_chosen,
+                private_values=values,
             )
         except ConfirmationError:
             return self._outcome(locale, PageKind.CONFIRMATION, messages.PAGE_EXPIRED, False, 410)
@@ -461,15 +491,42 @@ class StarletteLocalPageServer(LocalPageServer):
             accepted,
         )
 
+    def _typed(
+        self,
+        request: ConfirmationRequest,
+        form: dict[str, str],
+        locale: str,
+        values: dict[str, PrivateValue],
+    ) -> list[str]:
+        """Read the private inputs of the form into ``values``; return the problems."""
+        problems: list[str] = []
+        for item in request.private_inputs:
+            raw = form.get(PRIVATE_FIELD_PREFIX + item.key, "")
+            label = self._text(locale, item.label)
+            if not raw.strip():
+                if item.required:
+                    problems.append(self._text(locale, messages.INPUT_REQUIRED, label=label))
+                continue
+            try:
+                values[item.key] = PrivateValue(raw, item.max_length, multiline=item.multiline)
+            except InvalidPrivateValueError:
+                problems.append(
+                    self._text(
+                        locale, messages.INPUT_INVALID, label=label, max_length=item.max_length
+                    )
+                )
+        return problems
+
     def _confirmation_form(
         self,
         pending: PendingConfirmation,
         code: str,
         locale: str,
         *,
-        invalid_secret: bool = False,
+        errors: tuple[str, ...] = (),
     ) -> Response:
-        """Show the confirmation, with the secret field when one is asked (ADR 11)."""
+        """Show the confirmation, with its private fields and its secret field (ADR 11,
+        ADR 17)."""
         secret_input = pending.request.secret_input
         max_length = secret_input.max_length if secret_input is not None else 0
         option = pending.request.option
@@ -483,13 +540,19 @@ class StarletteLocalPageServer(LocalPageServer):
                 self._text(locale, secret_input.label) if secret_input is not None else None
             ),
             secret_max_length=max_length,
-            error=(
-                self._text(locale, messages.SECRET_REQUIRED, max_length=max_length)
-                if invalid_secret
-                else None
-            ),
+            errors=errors,
             option_label=self._text(locale, option.label) if option is not None else None,
             option_default=option.default if option is not None else False,
+            fields=tuple(
+                PrivateField(
+                    PRIVATE_FIELD_PREFIX + item.key,
+                    self._text(locale, item.label),
+                    item.max_length,
+                    item.multiline,
+                    item.required,
+                )
+                for item in pending.request.private_inputs
+            ),
         )
-        status = 422 if invalid_secret else 200
+        status = 422 if errors else 200
         return self._respond(confirmation_page(html_language(locale), form), status)

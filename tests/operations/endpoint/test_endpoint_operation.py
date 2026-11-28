@@ -119,8 +119,8 @@ async def test_dry_run_and_secret_of_an_endpoint() -> None:
     assert client.calls[0].body == {"owner": {}}
     assert client.calls[1].body == {"authinfo": "Auth-123"}
     assert client.calls[2].body is None
-    assert plain.secret_input() is None
-    assert code.secret_input() is not None
+    assert plain.inputs() == ()
+    assert len(code.inputs()) == 1
     assert "Auth-123" not in code.subject()
 
 

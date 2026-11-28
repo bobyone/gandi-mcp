@@ -17,9 +17,16 @@ from gandi_mcp.confirmation.confirmation_context import ConfirmationContext
 from gandi_mcp.confirmation.confirmation_decision import ConfirmationDecision
 from gandi_mcp.confirmation.confirmation_option import ConfirmationOption
 from gandi_mcp.confirmation.confirmation_service import ConfirmationService
-from gandi_mcp.confirmation.exceptions import ConfirmationMismatchError, ConfirmationRefusedError
+from gandi_mcp.confirmation.exceptions import (
+    ConfirmationMismatchError,
+    ConfirmationRefusedError,
+    InvalidPrivateInputError,
+)
 from gandi_mcp.confirmation.pending_confirmations import PendingConfirmations
-from gandi_mcp.gandi.exceptions import GandiNotFoundError
+from gandi_mcp.confirmation.private.private_long_text_input import PrivateLongTextInput
+from gandi_mcp.confirmation.private.private_text_input import PrivateTextInput
+from gandi_mcp.confirmation.private.private_value import PrivateValue
+from gandi_mcp.gandi.exceptions import GandiNotFoundError, GandiValidationError
 from gandi_mcp.gandi.gandi_response import GandiResponse
 from gandi_mcp.i18n.message import Message
 from gandi_mcp.interaction.link_presenter import LinkPresenter
@@ -289,3 +296,80 @@ async def test_a_read_is_never_prepared(setup: Setup) -> None:
 
     assert operation.prepared == 0
     assert operation.answers == [None]
+
+
+ADDRESS = PrivateTextInput(label=Message("Address"), max_length=254, key="address")
+NOTE = PrivateLongTextInput(label=Message("Note"), max_length=999, key="note", required=False)
+ADA = PrivateValue("ada@example.com", 254)
+
+
+async def test_private_inputs_are_typed_on_the_page_and_kept_from_the_model(
+    setup: Setup,
+) -> None:
+    interaction = ScriptedInteraction()
+    operation = ScriptedOperation(OperationCategory.WRITE, method="PUT", private=(ADDRESS, NOTE))
+    setup.client.outcomes.append(
+        GandiResponse(200, {"email": "ada@example.com", "ada@example.com": 1, "id": "m-1"})
+    )
+
+    first = await setup.executor.run(operation, None, ConfirmationContext(interaction))
+    assert isinstance(first, ConfirmationDecision)
+    assert first.confirmation_id is not None
+    setup.pending.answer(first.confirmation_id, True, private_values={"address": ADA})
+    second = await setup.executor.run(
+        operation, None, ConfirmationContext(interaction), first.confirmation_id
+    )
+
+    assert isinstance(second, UntrustedResult)
+    assert second.data == {"email": "hidden", "id": "m-1"}
+    answer = operation.answers[0]
+    assert answer is not None
+    assert answer.private_values == {"address": ADA}
+    assert "Confirm on" not in " ".join(interaction.questions)
+
+
+async def test_gandi_details_are_dropped_when_values_were_typed(setup: Setup) -> None:
+    operation = ScriptedOperation(OperationCategory.WRITE, method="PUT", private=(ADDRESS,))
+    setup.client.outcomes.append(GandiValidationError("refused", ("ada@example.com is taken",)))
+    first = await setup.executor.run(operation, None, ConfirmationContext())
+    assert isinstance(first, ConfirmationDecision)
+    assert first.confirmation_id is not None
+    setup.pending.answer(first.confirmation_id, True, private_values={"address": ADA})
+
+    with pytest.raises(GandiValidationError) as raised:
+        await setup.executor.run(operation, None, ConfirmationContext(), first.confirmation_id)
+
+    assert raised.value.details == ()
+
+
+async def test_values_refused_by_the_operation_are_checked_again_on_resume(
+    setup: Setup,
+) -> None:
+    operation = ScriptedOperation(
+        OperationCategory.WRITE, private=(ADDRESS,), refused_value="ada@example.com"
+    )
+    first = await setup.executor.run(operation, None, ConfirmationContext())
+    assert isinstance(first, ConfirmationDecision)
+    assert first.confirmation_id is not None
+    setup.pending.answer(first.confirmation_id, True, private_values={"address": ADA})
+
+    with pytest.raises(InvalidPrivateInputError):
+        await setup.executor.run(operation, None, ConfirmationContext(), first.confirmation_id)
+
+    assert setup.client.calls == []
+
+
+async def test_a_short_secret_is_hidden_inside_any_text_of_the_result(setup: Setup) -> None:
+    operation = ScriptedOperation(
+        OperationCategory.WRITE, method="PUT", secret_label=Message("Authorization code")
+    )
+    setup.client.outcomes.append(GandiResponse(200, {"msg": "code ab1 accepted", "id": "t-1"}))
+    first = await setup.executor.run(operation, None, ConfirmationContext())
+    assert isinstance(first, ConfirmationDecision)
+    assert first.confirmation_id is not None
+    setup.pending.answer(first.confirmation_id, True, SecretValue("ab1"))
+
+    result = await setup.executor.run(operation, None, ConfirmationContext(), first.confirmation_id)
+
+    assert isinstance(result, UntrustedResult)
+    assert result.data == {"msg": "hidden", "id": "t-1"}

@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Price fields of the registration and transfer in bodies."""
 
-from gandi_mcp.domains.quotes.quote import Quote
 from gandi_mcp.gandi.gandi_response import JsonValue
+from gandi_mcp.quotes.quote import Quote
 
 
 def price_fields(quote: Quote) -> dict[str, JsonValue]:

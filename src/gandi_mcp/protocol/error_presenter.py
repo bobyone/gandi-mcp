@@ -25,17 +25,14 @@ from gandi_mcp.confirmation.exceptions import (
     ConfirmationMismatchError,
     ConfirmationRefusedError,
     ConfirmationUnavailableError,
+    InvalidPrivateInputError,
+    PrivateInputMissingError,
     SecretInputMissingError,
 )
 from gandi_mcp.content.long_text_filter import LongTextFilter
 from gandi_mcp.domains.contacts.exceptions import InvalidContactError
 from gandi_mcp.domains.exceptions import InvalidDomainInputError, InvalidDomainNameError
-from gandi_mcp.domains.quotes.exceptions import (
-    AmbiguousPriceError,
-    NoPriceForDurationError,
-    NotAvailableError,
-    QuoteUnavailableError,
-)
+from gandi_mcp.domains.quotes.exceptions import NotAvailableError
 from gandi_mcp.files.exceptions import (
     FileExistsInWorkDirectoryError,
     FileTooLargeError,
@@ -60,6 +57,11 @@ from gandi_mcp.operations.endpoint.exceptions import InvalidEndpointArgumentsErr
 from gandi_mcp.operations.exceptions import DryRunRejectedError, PriceChangedError
 from gandi_mcp.operations.livedns.exceptions import SnapshotFailedError, TooManyRecordsError
 from gandi_mcp.preferences.exceptions import PreferencesError
+from gandi_mcp.quotes.exceptions import (
+    AmbiguousPriceError,
+    NoPriceForDurationError,
+    QuoteUnavailableError,
+)
 from gandi_mcp.secrets.exceptions import (
     InvalidTokenFormatError,
     SecretNotFoundError,
@@ -140,6 +142,10 @@ PRICE_CHANGED = N_(
 )
 INVALID_CONTACT = N_("A contact field is missing or badly formed: correct the contact.")
 SECRET_MISSING = N_("The value asked on the confirmation page is missing: nothing was changed.")
+INPUT_REFUSED = N_(
+    "A value typed on the confirmation page does not suit the operation: nothing was "
+    "changed. Ask for the operation again."
+)
 INVALID_RECORD = N_(
     "This record name or type is not valid: use a name relative to the zone (@, www, "
     "_dmarc) and a type such as A, MX or TXT."
@@ -174,6 +180,8 @@ MESSAGES: Mapping[type[Exception], Message] = {
     QuoteUnavailableError: QUOTE_UNAVAILABLE,
     InvalidContactError: INVALID_CONTACT,
     SecretInputMissingError: SECRET_MISSING,
+    PrivateInputMissingError: SECRET_MISSING,
+    InvalidPrivateInputError: INPUT_REFUSED,
     NoAccountError: NO_ACCOUNT,
     AccountNotFoundError: ACCOUNT_NOT_FOUND,
     DuplicateAccountError: DUPLICATE_ACCOUNT,

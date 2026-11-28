@@ -23,11 +23,7 @@ from gandi_mcp.confirmation.exceptions import ConfirmationMismatchError
 from gandi_mcp.confirmation.pending_confirmations import PendingConfirmations
 from gandi_mcp.domains.contacts.domain_contact import ContactType, DomainContact
 from gandi_mcp.domains.domain_name import DomainName
-from gandi_mcp.domains.money import Money
 from gandi_mcp.domains.quotes.exceptions import NotAvailableError
-from gandi_mcp.domains.quotes.quote import Quote
-from gandi_mcp.domains.quotes.quote_provider import QuoteProvider
-from gandi_mcp.domains.quotes.quote_request import QuoteRequest
 from gandi_mcp.domains.registration_duration import RegistrationDuration
 from gandi_mcp.gandi.exceptions import GandiUnexpectedResponseError, GandiValidationError
 from gandi_mcp.gandi.gandi_response import GandiResponse
@@ -39,6 +35,10 @@ from gandi_mcp.operations.domain.billable.transfer_in_domain import TransferInDo
 from gandi_mcp.operations.exceptions import DryRunRejectedError, PriceChangedError
 from gandi_mcp.operations.order_executor import OrderExecutor
 from gandi_mcp.operations.untrusted_result import UntrustedResult
+from gandi_mcp.quotes.money import Money
+from gandi_mcp.quotes.quote import Quote
+from gandi_mcp.quotes.quote_provider import QuoteProvider
+from gandi_mcp.quotes.quote_request import QuoteRequest
 from gandi_mcp.secrets.personal_access_token import PersonalAccessToken
 from gandi_mcp.secrets.secret_value import SecretValue
 from tests.doubles.fake_browser import FakeBrowser
@@ -61,7 +61,7 @@ OWNER = DomainContact(
 
 
 @dataclass
-class StubQuotes(QuoteProvider):
+class StubQuotes(QuoteProvider[QuoteRequest]):
     prices: list[str] = field(default_factory=lambda: ["24.96"])
     failure: Exception | None = None
     requests: list[QuoteRequest] = field(default_factory=list)

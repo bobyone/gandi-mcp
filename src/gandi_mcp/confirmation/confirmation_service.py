@@ -20,7 +20,8 @@ class ConfirmationService:
 
     A call carrying a confirmation identifier resumes a confirmation answered on a
     local page instead: it is accepted once, and only for the same subject. A request
-    asking for a secret only goes to channels collecting secrets (ADR 11).
+    asking for a secret only goes to channels collecting secrets (ADR 11), and one
+    asking for private inputs to channels collecting them (ADR 17).
     """
 
     def __init__(
@@ -45,11 +46,16 @@ class ConfirmationService:
         if confirmation_id is not None:
             answered = self._pending.consume(confirmation_id, request.subject)
             if answered is not None:
-                return ConfirmationDecision.accept(answered.secret, answered.option_chosen)
+                return ConfirmationDecision.accept(
+                    answered.secret, answered.option_chosen, answered.private_values
+                )
             return ConfirmationDecision.pending(confirmation_id)
         needs_secret = request.secret_input is not None
+        needs_private = bool(request.private_inputs)
         for channel in self._channels:
             if needs_secret and not channel.collects_secrets:
+                continue
+            if needs_private and not channel.collects_private_inputs:
                 continue
             if channel.available(context):
                 decision = await channel.confirm(request, context)

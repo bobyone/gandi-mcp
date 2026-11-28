@@ -4,17 +4,19 @@
 
 import json
 from abc import ABC, abstractmethod
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 
 from gandi_mcp.accounts.environment import Environment
+from gandi_mcp.confirmation.confirmation_input import ConfirmationInput
 from gandi_mcp.confirmation.confirmation_option import ConfirmationOption
-from gandi_mcp.confirmation.secret_input import SecretInput
+from gandi_mcp.confirmation.private.private_value import PrivateValue
 from gandi_mcp.gandi.gandi_client import GandiClient
 from gandi_mcp.gandi.gandi_response import GandiResponse, JsonValue
 from gandi_mcp.i18n.localized_text import LocalizedText
 from gandi_mcp.operations.confirmation_answer import ConfirmationAnswer
 from gandi_mcp.operations.operation_category import OperationCategory
 from gandi_mcp.secrets.personal_access_token import PersonalAccessToken
+from gandi_mcp.secrets.secret_value import SecretValue
 
 
 class Operation(ABC):
@@ -41,12 +43,23 @@ class Operation(ABC):
     def describe(self) -> LocalizedText:
         """Readable description, shown when the user is asked to confirm."""
 
-    def secret_input(self) -> SecretInput | None:
-        """The secret the user types with the confirmation, if the operation needs one.
+    def inputs(self) -> tuple[ConfirmationInput, ...]:
+        """The values the user types with the confirmation, none by default.
 
-        Such an operation is always confirmed, whatever its category (ADR 11).
+        One secret at most (ADR 11) and private inputs with distinct keys (ADR 17).
+        An operation asking for any is always confirmed, whatever its category.
         """
-        return None
+        return ()
+
+    def validate_inputs(
+        self, secret: SecretValue | None, private_values: Mapping[str, PrivateValue]
+    ) -> Sequence[LocalizedText]:
+        """Check the typed values: the problems to show, none when they suit (default).
+
+        The local page asks again while there are problems; the executor checks once
+        more before running the operation (ADR 17).
+        """
+        return ()
 
     def confirmation_option(self) -> ConfirmationOption | None:
         """A yes or no choice offered with the confirmation, or ``None`` (default).
@@ -87,7 +100,8 @@ class Operation(ABC):
     ) -> GandiResponse:
         """Call Gandi, with what the user gave with the confirmation, if any.
 
-        ``answer`` carries the typed secret and the option choice (ADR 11, ADR 14).
+        ``answer`` carries the typed secret, the private inputs and the option
+        choice (ADR 11, ADR 14, ADR 17).
 
         Raises:
             GandiError: if Gandi refuses or cannot be reached.

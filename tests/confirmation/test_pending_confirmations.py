@@ -18,10 +18,14 @@ from gandi_mcp.confirmation.exceptions import (
     ConfirmationExpiredError,
     ConfirmationMismatchError,
     ConfirmationRefusedError,
+    PrivateInputMissingError,
     SecretInputMissingError,
 )
 from gandi_mcp.confirmation.pending_confirmation import PendingState
 from gandi_mcp.confirmation.pending_confirmations import PendingConfirmations, loop_scheduler
+from gandi_mcp.confirmation.private.private_list_input import PrivateListInput
+from gandi_mcp.confirmation.private.private_text_input import PrivateTextInput
+from gandi_mcp.confirmation.private.private_value import PrivateValue
 from gandi_mcp.confirmation.secret_input import SecretInput
 from gandi_mcp.i18n.localized_text import LocalizedText
 from gandi_mcp.i18n.message import Message
@@ -176,7 +180,7 @@ class ManualScheduler:
 
 
 def secret_request() -> ConfirmationRequest:
-    return replace(request(), secret_input=SecretInput(Message("Authorization code")))
+    return replace(request(), inputs=(SecretInput(Message("Authorization code")),))
 
 
 def test_an_acceptance_needs_the_secret_asked_for() -> None:
@@ -269,3 +273,54 @@ def test_an_option_choice_is_kept_only_when_offered_and_accepted(
     plain = registry.consume(not_offered.confirmation_id, "other")
     assert plain is not None
     assert not plain.option_chosen
+
+
+ADDRESS = PrivateTextInput(label=Message("Address"), max_length=254, key="address")
+ALIASES = PrivateListInput(label=Message("Aliases"), max_length=999, key="aliases", required=False)
+ADA = PrivateValue("ada@example.com", 254)
+
+
+def private_request() -> ConfirmationRequest:
+    return replace(request("mail"), inputs=(ADDRESS, ALIASES))
+
+
+def test_an_acceptance_needs_the_required_private_inputs() -> None:
+    registry = PendingConfirmations(300)
+    pending = registry.create(private_request())
+
+    with pytest.raises(PrivateInputMissingError):
+        registry.answer(pending.confirmation_id, True, private_values={"aliases": ADA})
+    answered = registry.answer(
+        pending.confirmation_id, True, private_values={"address": ADA, "unasked": ADA}
+    )
+
+    assert answered.private_values == {"address": ADA}
+    assert "ada" not in repr(answered)
+    used = registry.consume(pending.confirmation_id, "mail")
+    assert used is not None
+    assert used.private_values == {"address": ADA}
+
+
+def test_private_inputs_are_dropped_when_refused_or_not_asked_for() -> None:
+    registry = PendingConfirmations(300)
+    refused = registry.create(private_request())
+    plain = registry.create(request())
+
+    assert registry.answer(refused.confirmation_id, False).private_values == {}
+    assert (
+        registry.answer(plain.confirmation_id, True, private_values={"address": ADA}).private_values
+        == {}
+    )
+
+
+def test_private_inputs_are_released_at_the_deadline_without_a_new_call() -> None:
+    clock, scheduler = Clock(), ManualScheduler()
+    registry = PendingConfirmations(300, clock, scheduler)
+    pending = registry.create(private_request())
+
+    registry.answer(pending.confirmation_id, True, private_values={"address": ADA})
+
+    assert len(scheduler.calls) == 1
+    scheduler.calls[0][1]()
+    with pytest.raises(ConfirmationMismatchError):
+        registry.consume(pending.confirmation_id, "mail")
