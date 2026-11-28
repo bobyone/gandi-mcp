@@ -89,7 +89,9 @@ class OperationExecutor:
             if not decision.accepted:
                 return decision
             answer = typed_answer(operation, decision)
-        typed = answer.typed_texts() if answer is not None else ()
+        secrets = answer.secret_texts() if answer is not None else ()
+        private = answer.private_texts() if answer is not None else ()
+        typed = bool(secrets or private)
         if operation.category.is_write:
             account = await still_writable(self._accounts, account)
         token = await self._secrets.get(account.secret_key)
@@ -102,7 +104,7 @@ class OperationExecutor:
             if typed:
                 raise without_details(error) from None
             raise
-        data = scrubbed(response.data, typed) if typed else response.data
+        data = scrubbed(response.data, private, secrets) if typed else response.data
         logger.info("operation %s done (%s)", operation.name, account.environment.value)
         return UntrustedResult(
             data,

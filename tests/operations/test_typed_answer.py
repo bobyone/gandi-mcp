@@ -59,17 +59,18 @@ def test_values_the_operation_refuses_are_refused() -> None:
         )
 
 
-def test_typed_texts_list_everything_once() -> None:
+def test_the_typed_texts_keep_the_secret_apart() -> None:
     aliases = PrivateValue("a@example.com\nb@example.com", 999, multiline=True)
     answer = ConfirmationAnswer(
         SecretValue("Pass-123"), private_values={"address": ADA, "aliases": aliases}
     )
 
-    assert answer.typed_texts() == (
-        "Pass-123",
+    assert answer.secret_texts() == ("Pass-123",)
+    assert answer.private_texts() == (
         "ada@example.com",
         "a@example.com\nb@example.com",
         "a@example.com",
         "b@example.com",
     )
-    assert ConfirmationAnswer().typed_texts() == ()
+    assert ConfirmationAnswer().secret_texts() == ()
+    assert ConfirmationAnswer().private_texts() == ()

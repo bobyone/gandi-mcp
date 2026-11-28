@@ -54,8 +54,9 @@ a check of what was typed before the confirmation is accepted.
   `InvalidPrivateInputError`.
 - Nothing typed goes back to the model: when anything was typed, Gandi error
   details are dropped, and the keys and texts of the result that contain a
-  typed text are hidden (a typed text shorter than four characters only hides
-  an equal text). A confirmation holding typed values is dropped at its
+  typed text are hidden. A secret is hidden inside any text, whatever its
+  length (ADR 11); a private text shorter than four characters only hides an
+  equal text, since it would hide too much otherwise. A confirmation holding typed values is dropped at its
   deadline, as a secret is.
 - The local page accepts larger bodies (256 KiB) and more fields, for a long
   responder message.

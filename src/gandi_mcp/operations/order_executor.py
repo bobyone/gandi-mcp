@@ -135,7 +135,8 @@ class OrderExecutor:
         if await self._secrets.get(account.secret_key) != token:
             raise AccountChangedError(f"the token of {account.name} changed meanwhile")
         account = await still_writable(self._accounts, account)
-        typed = answer.typed_texts()
+        secrets, private = answer.secret_texts(), answer.private_texts()
+        typed = bool(secrets or private)
         try:
             response = await operation.order(
                 self._client, account.environment, token, quote, answer=answer
@@ -145,7 +146,7 @@ class OrderExecutor:
                 raise without_details(error) from None
             raise
         logger.info("order %s done (%s)", operation.name, account.environment.value)
-        data = scrubbed(response.data, typed) if typed else response.data
+        data = scrubbed(response.data, private, secrets) if typed else response.data
         return UntrustedResult(data, response.total_count, response.filtered_count)
 
     def _described(

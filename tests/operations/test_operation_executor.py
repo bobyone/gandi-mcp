@@ -357,3 +357,19 @@ async def test_values_refused_by_the_operation_are_checked_again_on_resume(
         await setup.executor.run(operation, None, ConfirmationContext(), first.confirmation_id)
 
     assert setup.client.calls == []
+
+
+async def test_a_short_secret_is_hidden_inside_any_text_of_the_result(setup: Setup) -> None:
+    operation = ScriptedOperation(
+        OperationCategory.WRITE, method="PUT", secret_label=Message("Authorization code")
+    )
+    setup.client.outcomes.append(GandiResponse(200, {"msg": "code ab1 accepted", "id": "t-1"}))
+    first = await setup.executor.run(operation, None, ConfirmationContext())
+    assert isinstance(first, ConfirmationDecision)
+    assert first.confirmation_id is not None
+    setup.pending.answer(first.confirmation_id, True, SecretValue("ab1"))
+
+    result = await setup.executor.run(operation, None, ConfirmationContext(), first.confirmation_id)
+
+    assert isinstance(result, UntrustedResult)
+    assert result.data == {"msg": "hidden", "id": "t-1"}

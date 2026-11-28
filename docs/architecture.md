@@ -640,8 +640,8 @@ masked and it cannot be serialized. On the local page, the fields are named
 `input_<key>`; an acceptance with a missing, invalid or refused value shows the
 page again (422) with the translated problems and every field empty. The
 executors hide from the result the keys and texts containing a typed text (a
-typed text shorter than four characters only hides an equal text) and drop the
-Gandi error details.
+secret whatever its length; a private text shorter than four characters only
+hides an equal text) and drop the Gandi error details.
 
 ### Domain contacts: `gandi_mcp.domains.contacts.domain_contact.DomainContact`
 

@@ -25,9 +25,14 @@ class ConfirmationAnswer:
     option_chosen: bool = False
     private_values: Mapping[str, PrivateValue] = field(default_factory=dict, repr=False)
 
-    def typed_texts(self) -> tuple[str, ...]:
-        """Everything the user typed, to keep it out of what goes back to the model."""
-        texts = [self.secret.reveal()] if self.secret is not None else []
+    def secret_texts(self) -> tuple[str, ...]:
+        """The typed secret, if any, to keep out of what goes back to the model."""
+        return (self.secret.reveal(),) if self.secret is not None else ()
+
+    def private_texts(self) -> tuple[str, ...]:
+        """The typed private values and their lines, to keep out of what goes back
+        to the model."""
+        texts: list[str] = []
         for value in self.private_values.values():
             texts.append(value.reveal())
             texts.extend(value.lines())
