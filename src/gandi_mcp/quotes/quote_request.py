@@ -11,7 +11,7 @@ class QuoteRequest(ABC):
     """A billable operation to price, for the organization that would pay.
 
     Each kind of product (a domain process, a mail product...) specializes it, and
-    a quote provider prices the kinds it knows (ADR 20).
+    a quote provider prices the kinds it knows (ADR 18).
     """
 
     @property

@@ -43,7 +43,7 @@ class TokenForm:
 
 @dataclass(frozen=True)
 class PrivateField:
-    """A private input of the confirmation form (ADR 18), its label translated."""
+    """A private input of the confirmation form (ADR 17), its label translated."""
 
     name: str
     label: str

@@ -15,7 +15,7 @@ class PrivateValue:
     """A value typed on a local page that never reaches the model, a log or a message.
 
     ``repr`` and ``str`` are masked; :meth:`reveal` is only called to send the value
-    to Gandi or to check it (ADR 18).
+    to Gandi or to check it (ADR 17).
     """
 
     __slots__ = ("_value",)

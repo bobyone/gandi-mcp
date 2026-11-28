@@ -14,7 +14,7 @@ KEY = re.compile(r"[a-z][a-z0-9_]{0,31}")
 
 @dataclass(frozen=True, kw_only=True)
 class PrivateInput(ConfirmationInput):
-    """A value that is not a secret but never reaches the model (ADR 18).
+    """A value that is not a secret but never reaches the model (ADR 17).
 
     For example an email address, a list of addresses or a message.
 

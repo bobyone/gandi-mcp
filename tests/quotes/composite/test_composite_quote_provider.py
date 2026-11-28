@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 bobyone
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Tests of the quote provider choosing by kind of request (ADR 20)."""
+"""Tests of the quote provider choosing by kind of request (ADR 18)."""
 
 from dataclasses import dataclass, field
 from decimal import Decimal

@@ -18,7 +18,7 @@ def typed_answer(operation: Operation, decision: ConfirmationDecision) -> Confir
     """The answer to hand to the operation, once its inputs are all there and suit it.
 
     The local page already asked again for unsuitable values; they are checked once
-    more here, whatever the channel (ADR 18).
+    more here, whatever the channel (ADR 17).
 
     Raises:
         SecretInputMissingError: if the secret asked for is missing.

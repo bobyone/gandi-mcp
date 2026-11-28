@@ -10,7 +10,7 @@ from gandi_mcp.i18n.message import Message
 
 @dataclass(frozen=True)
 class ConfirmationInput(ABC):
-    """A field of a confirmation, typed by the user outside the model (ADR 11, ADR 18).
+    """A field of a confirmation, typed by the user outside the model (ADR 11, ADR 17).
 
     Attributes:
         label: Translatable label of the field.

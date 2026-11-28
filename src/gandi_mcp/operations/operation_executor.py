@@ -33,7 +33,7 @@ class OperationExecutor:
     1. Resolve the account (named, otherwise the default one).
     2. Refuse a write operation on a read-only account.
     3. Ask for a confirmation before a destructive or billable operation, or one
-       needing values typed by the user (ADR 11, ADR 18), bound to the operation, its parameters,
+       needing values typed by the user (ADR 11, ADR 17), bound to the operation, its parameters,
        the account identity and its environment. On a first call, a confirmed
        operation first reads what its description needs (``prepare``), then is
        checked with a Gandi dry run when it offers one; its option, if any, is

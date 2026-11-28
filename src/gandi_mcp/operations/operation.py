@@ -46,7 +46,7 @@ class Operation(ABC):
     def inputs(self) -> tuple[ConfirmationInput, ...]:
         """The values the user types with the confirmation, none by default.
 
-        One secret at most (ADR 11) and private inputs with distinct keys (ADR 18).
+        One secret at most (ADR 11) and private inputs with distinct keys (ADR 17).
         An operation asking for any is always confirmed, whatever its category.
         """
         return ()
@@ -57,7 +57,7 @@ class Operation(ABC):
         """Check the typed values: the problems to show, none when they suit (default).
 
         The local page asks again while there are problems; the executor checks once
-        more before running the operation (ADR 18).
+        more before running the operation (ADR 17).
         """
         return ()
 
@@ -101,7 +101,7 @@ class Operation(ABC):
         """Call Gandi, with what the user gave with the confirmation, if any.
 
         ``answer`` carries the typed secret, the private inputs and the option
-        choice (ADR 11, ADR 14, ADR 18).
+        choice (ADR 11, ADR 14, ADR 17).
 
         Raises:
             GandiError: if Gandi refuses or cannot be reached.

@@ -26,7 +26,7 @@ class ConfirmationChannel(ABC):
         """Whether the user can type private inputs on this channel, outside the model.
 
         Nothing guarantees that an MCP client keeps an elicitation answer from the
-        model, so channels do not by default (ADR 18).
+        model, so channels do not by default (ADR 17).
         """
         return False
 

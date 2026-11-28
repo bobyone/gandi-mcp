@@ -36,7 +36,7 @@ class ConfirmationRequest:
         account: Account the operation acts on.
         environment: Environment of that account.
         inputs: The values the user types to confirm: one secret at most (ADR 11)
-            and private inputs with distinct keys (ADR 18). Only channels collecting
+            and private inputs with distinct keys (ADR 17). Only channels collecting
             them outside the model can ask for them.
         option: A yes or no choice offered with the confirmation (ADR 14), if any.
         validator: Checks the typed values before the confirmation is accepted, so

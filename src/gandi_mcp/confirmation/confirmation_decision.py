@@ -23,7 +23,7 @@ class ConfirmationDecision:
         option_chosen: Whether the user checked the option of an accepted
             confirmation; ``False`` when none was offered.
         private_values: The private inputs typed with an accepted confirmation, by
-            key; an optional input left empty is absent (ADR 18).
+            key; an optional input left empty is absent (ADR 17).
     """
 
     accepted: bool

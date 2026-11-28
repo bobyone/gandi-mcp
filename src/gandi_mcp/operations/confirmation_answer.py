@@ -11,14 +11,14 @@ from gandi_mcp.secrets.secret_value import SecretValue
 
 @dataclass(frozen=True)
 class ConfirmationAnswer:
-    """Passed to :meth:`Operation.execute` once the user accepted (ADR 14, ADR 18).
+    """Passed to :meth:`Operation.execute` once the user accepted (ADR 14, ADR 17).
 
     Attributes:
         secret: The secret typed with the confirmation, when one was asked (ADR 11).
         option_chosen: Whether the user checked the confirmation option, when one
             was offered.
         private_values: The private inputs typed with the confirmation, by key; an
-            optional input left empty is absent (ADR 18).
+            optional input left empty is absent (ADR 17).
     """
 
     secret: SecretValue | None = field(default=None, repr=False)

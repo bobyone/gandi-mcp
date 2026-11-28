@@ -442,7 +442,7 @@ class StarletteLocalPageServer(LocalPageServer):
         """Record the decision posted on the confirmation page, with what was typed.
 
         An acceptance with a missing or unsuitable value shows the form again, empty,
-        with the problems (ADR 11, ADR 18).
+        with the problems (ADR 11, ADR 17).
         """
         decision = form.get("decision")
         if decision not in {"confirm", "refuse"}:
@@ -526,7 +526,7 @@ class StarletteLocalPageServer(LocalPageServer):
         errors: tuple[str, ...] = (),
     ) -> Response:
         """Show the confirmation, with its private fields and its secret field (ADR 11,
-        ADR 18)."""
+        ADR 17)."""
         secret_input = pending.request.secret_input
         max_length = secret_input.max_length if secret_input is not None else 0
         option = pending.request.option

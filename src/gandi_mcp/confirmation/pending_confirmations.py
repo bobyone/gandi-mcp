@@ -43,7 +43,7 @@ class PendingConfirmations:
     the deadline: an accepted confirmation not used in time expires too. Nothing
     survives a restart of the server. A confirmation holding a typed secret or
     private inputs is dropped at its deadline even if nobody asks for it again
-    (ADR 11, ADR 18).
+    (ADR 11, ADR 17).
     """
 
     def __init__(

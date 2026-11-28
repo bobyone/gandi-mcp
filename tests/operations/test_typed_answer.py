@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 bobyone
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Tests of the check of what the user typed with a confirmation (ADR 18)."""
+"""Tests of the check of what the user typed with a confirmation (ADR 17)."""
 
 import pytest
 

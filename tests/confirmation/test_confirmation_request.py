@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 bobyone
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Tests of the confirmation request and its inputs (ADR 11, ADR 18)."""
+"""Tests of the confirmation request and its inputs (ADR 11, ADR 17)."""
 
 from collections.abc import Mapping, Sequence
 

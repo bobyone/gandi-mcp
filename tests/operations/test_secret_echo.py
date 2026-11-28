@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 bobyone
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Tests of keeping typed values out of Gandi answers (ADR 11, ADR 18)."""
+"""Tests of keeping typed values out of Gandi answers (ADR 11, ADR 17)."""
 
 from gandi_mcp.gandi.gandi_response import JsonValue
 from gandi_mcp.operations.secret_echo import HIDDEN, scrubbed

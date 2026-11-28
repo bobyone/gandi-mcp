@@ -28,11 +28,11 @@ class SecretInputMissingError(ConfirmationError):
 
 
 class PrivateInputMissingError(ConfirmationError):
-    """A confirmation asking for a private input was accepted without it (ADR 18)."""
+    """A confirmation asking for a private input was accepted without it (ADR 17)."""
 
 
 class InvalidPrivateInputError(ConfirmationError):
-    """A value typed with a confirmation does not suit the operation (ADR 18)."""
+    """A value typed with a confirmation does not suit the operation (ADR 17)."""
 
 
 class InvalidPrivateValueError(ConfirmationError):

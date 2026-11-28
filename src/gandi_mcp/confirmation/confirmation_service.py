@@ -21,7 +21,7 @@ class ConfirmationService:
     A call carrying a confirmation identifier resumes a confirmation answered on a
     local page instead: it is accepted once, and only for the same subject. A request
     asking for a secret only goes to channels collecting secrets (ADR 11), and one
-    asking for private inputs to channels collecting them (ADR 18).
+    asking for private inputs to channels collecting them (ADR 17).
     """
 
     def __init__(
