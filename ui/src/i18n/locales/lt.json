@@ -319,5 +319,7 @@
   "certificateStep.2": "Kontakto patikra",
   "certificateStep.3": "Dokumentų patvirtinimas",
   "certificateStep.4": "Domeno kontrolės patvirtinimas",
-  "certificateStep.5": "Pristatymas"
+  "certificateStep.5": "Pristatymas",
+  "certificates.validationNames": "Įrodytini vardai: {names}",
+  "certificates.validationInConversation": "Dėl būdo {method} paklauskite asistento, ką daryti (certificate_dcv_details)."
 }

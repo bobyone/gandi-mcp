@@ -319,5 +319,7 @@
   "certificateStep.2": "Ověření kontaktu",
   "certificateStep.3": "Ověření dokumentů",
   "certificateStep.4": "Ověření kontroly domény",
-  "certificateStep.5": "Doručení"
+  "certificateStep.5": "Doručení",
+  "certificates.validationNames": "Názvy k prokázání: {names}",
+  "certificates.validationInConversation": "U metody {method} se zeptejte asistenta, co dělat (certificate_dcv_details)."
 }

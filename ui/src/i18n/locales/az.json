@@ -319,5 +319,7 @@
   "certificateStep.2": "Kontaktın yoxlanışı",
   "certificateStep.3": "Sənədlərin təsdiqi",
   "certificateStep.4": "Domen nəzarətinin təsdiqi",
-  "certificateStep.5": "Təhvil"
+  "certificateStep.5": "Təhvil",
+  "certificates.validationNames": "Sübut ediləcək adlar: {names}",
+  "certificates.validationInConversation": "{method} üsulu üçün nə etməli olduğunuzu köməkçidən soruşun (certificate_dcv_details)."
 }

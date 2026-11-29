@@ -319,5 +319,7 @@
   "certificateStep.2": "Verificación del contacto",
   "certificateStep.3": "Validación de documentos",
   "certificateStep.4": "Validación del control del dominio",
-  "certificateStep.5": "Entrega"
+  "certificateStep.5": "Entrega",
+  "certificates.validationNames": "Nombres que demostrar: {names}",
+  "certificates.validationInConversation": "Para el método {method}, pregunte al asistente qué hacer (certificate_dcv_details)."
 }

@@ -41,8 +41,10 @@ export interface DcvParameters {
   readonly method: string | null;
   /** The names to prove. */
   readonly names: readonly string[];
-  /** DNS records, files or messages to publish, as Gandi words them. */
+  /** The DNS records to publish (DNS method). */
   readonly records: readonly string[];
+  /** What Gandi says to do, as it words it (other methods), when it says it. */
+  readonly messages: readonly string[];
 }
 
 export class CertificatesError extends Error {

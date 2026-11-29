@@ -319,5 +319,7 @@
   "certificateStep.2": "Overenie kontaktu",
   "certificateStep.3": "Overenie dokumentov",
   "certificateStep.4": "Overenie kontroly domény",
-  "certificateStep.5": "Doručenie"
+  "certificateStep.5": "Doručenie",
+  "certificates.validationNames": "Názvy na preukázanie: {names}",
+  "certificates.validationInConversation": "Pri metóde {method} sa opýtajte asistenta, čo robiť (certificate_dcv_details)."
 }

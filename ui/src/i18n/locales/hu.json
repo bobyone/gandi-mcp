@@ -319,5 +319,7 @@
   "certificateStep.2": "Kapcsolattartó ellenőrzése",
   "certificateStep.3": "Dokumentumok ellenőrzése",
   "certificateStep.4": "Domainellenőrzés",
-  "certificateStep.5": "Kiadás"
+  "certificateStep.5": "Kiadás",
+  "certificates.validationNames": "Igazolandó nevek: {names}",
+  "certificates.validationInConversation": "A(z) {method} módszernél kérdezze meg az asszisztenst, mit kell tenni (certificate_dcv_details)."
 }

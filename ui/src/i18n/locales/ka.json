@@ -319,5 +319,7 @@
   "certificateStep.2": "კონტაქტის შემოწმება",
   "certificateStep.3": "დოკუმენტების დადასტურება",
   "certificateStep.4": "დომენის კონტროლის დადასტურება",
-  "certificateStep.5": "მიწოდება"
+  "certificateStep.5": "მიწოდება",
+  "certificates.validationNames": "დასამტკიცებელი სახელები: {names}",
+  "certificates.validationInConversation": "{method} მეთოდისთვის ჰკითხეთ ასისტენტს, რა უნდა გააკეთოთ (certificate_dcv_details)."
 }

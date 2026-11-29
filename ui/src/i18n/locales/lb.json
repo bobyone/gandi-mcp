@@ -319,5 +319,7 @@
   "certificateStep.2": "Iwwerpréiwung vum Kontakt",
   "certificateStep.3": "Validéierung vun den Dokumenter",
   "certificateStep.4": "Validéierung vun der Domainkontroll",
-  "certificateStep.5": "Liwwerung"
+  "certificateStep.5": "Liwwerung",
+  "certificates.validationNames": "Nimm, déi bewise musse ginn: {names}",
+  "certificates.validationInConversation": "Fir d'Method {method} frot den Assistent, wat ze maachen ass (certificate_dcv_details)."
 }

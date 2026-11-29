@@ -319,5 +319,7 @@
   "certificateStep.2": "Yhteystiedon tarkistus",
   "certificateStep.3": "Asiakirjojen vahvistus",
   "certificateStep.4": "Verkkotunnuksen hallinnan vahvistus",
-  "certificateStep.5": "Toimitus"
+  "certificateStep.5": "Toimitus",
+  "certificates.validationNames": "Todistettavat nimet: {names}",
+  "certificates.validationInConversation": "Kysy avustajalta, mitä menetelmällä {method} tehdään (certificate_dcv_details)."
 }

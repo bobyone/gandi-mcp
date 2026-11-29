@@ -319,5 +319,7 @@
   "certificateStep.2": "Կոնտակտի ստուգում",
   "certificateStep.3": "Փաստաթղթերի ստուգում",
   "certificateStep.4": "Տիրույթի վերահսկման ստուգում",
-  "certificateStep.5": "Տրամադրում"
+  "certificateStep.5": "Տրամադրում",
+  "certificates.validationNames": "Ապացուցման ենթակա անուններ՝ {names}",
+  "certificates.validationInConversation": "{method} մեթոդի համար հարցրեք օգնականին, թե ինչ անել (certificate_dcv_details)։"
 }

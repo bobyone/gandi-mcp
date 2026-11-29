@@ -92,10 +92,8 @@ describe("McpCertificatesApi", () => {
     ]);
   });
 
-  it("reads one certificate and what to publish for its validation", async () => {
+  it("reads what to publish for the validation of a certificate", async () => {
     const fake = caller(
-      framed(CERTIFICATE),
-      framed("odd"),
       framed({
         dcv_method: "dns",
         fqdns: ["bücher.de", 2],
@@ -105,28 +103,25 @@ describe("McpCertificatesApi", () => {
           {},
           4,
         ],
+        messages: ["Add the record above", 5],
       }),
       framed(null),
     );
     const api = new McpCertificatesApi(fake);
 
-    expect((await api.certificate("Perso", "c-1")).commonName).toBe("bücher.de");
-    await expect(api.certificate("Perso", "c-1")).rejects.toBeInstanceOf(CertificatesError);
     expect(await api.dcvParameters("Perso", "c-1")).toEqual({
       method: "dns",
       names: ["bücher.de"],
       records: ["_x.bücher.de CNAME y.sectigo.com", "_y TXT 300"],
+      messages: ["Add the record above"],
     });
     expect(await api.dcvParameters("Perso", "c-1")).toEqual({
       method: null,
       names: [],
       records: [],
+      messages: [],
     });
     expect(calls(fake)[0]).toEqual({
-      name: "certificate_details",
-      arguments: { account: "Perso", certificate_id: "c-1" },
-    });
-    expect(calls(fake)[2]).toEqual({
       name: "certificate_dcv_details",
       arguments: { account: "Perso", certificate_id: "c-1" },
     });

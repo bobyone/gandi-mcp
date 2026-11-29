@@ -20,6 +20,48 @@ type Validation =
   | { readonly kind: "ready"; readonly parameters: DcvParameters }
   | { readonly kind: "failed"; readonly message: string };
 
+/** Lines of Gandi text; the index keys them, since two lines may be equal. */
+function Lines({ lines }: { lines: readonly string[] }) {
+  return (
+    <ul className="font-monospace small text-break">
+      {lines.map((line, index) => (
+        <li key={index}>{line}</li>
+      ))}
+    </ul>
+  );
+}
+
+/**
+ * The names to prove and what to publish: the DNS records, or what Gandi says for
+ * another method. Gandi documents no field for the other methods: without any, the
+ * user is sent to the conversation rather than told that nothing is needed.
+ */
+function ValidationSteps({ parameters }: { parameters: DcvParameters }) {
+  const { t } = useTranslation();
+  const { method, names, records, messages } = parameters;
+  return (
+    <>
+      {names.length > 0 && (
+        <p className="text-break">
+          {t("certificates.validationNames", { names: names.join(", ") })}
+        </p>
+      )}
+      {records.length > 0 ? (
+        <>
+          <p>{t("certificates.validationHelp")}</p>
+          <Lines lines={records} />
+        </>
+      ) : messages.length > 0 ? (
+        <Lines lines={messages} />
+      ) : method !== null && method !== "dns" ? (
+        <p>{t("certificates.validationInConversation", { method })}</p>
+      ) : (
+        <p>{t("certificates.validationNothing")}</p>
+      )}
+    </>
+  );
+}
+
 /** The dates and flags of a certificate, and what to publish while it is pending. */
 export function CertificateDetails({ api, account, certificate }: CertificateDetailsProps) {
   const { t, i18n } = useTranslation();
@@ -81,17 +123,8 @@ export function CertificateDetails({ api, account, certificate }: CertificateDet
               </div>
             ) : validation.kind === "failed" ? (
               <Alert variant="danger">{validation.message || t("feedback.failed")}</Alert>
-            ) : validation.parameters.records.length === 0 ? (
-              <p>{t("certificates.validationNothing")}</p>
             ) : (
-              <>
-                <p>{t("certificates.validationHelp")}</p>
-                <ul className="font-monospace small text-break">
-                  {validation.parameters.records.map((record) => (
-                    <li key={record}>{record}</li>
-                  ))}
-                </ul>
-              </>
+              <ValidationSteps parameters={validation.parameters} />
             )}
           </section>
         )}

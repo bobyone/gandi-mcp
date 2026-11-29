@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 bobyone
 // SPDX-License-Identifier: GPL-2.0-or-later
-import type { Certificate, CertificatePage, DcvParameters } from "./certificate";
+import type { CertificatePage, DcvParameters } from "./certificate";
 
 /**
  * Certificate reads offered to the MCP App. Every operation rejects with a
@@ -15,7 +15,6 @@ export interface CertificatesApi {
     perPage: number,
     status?: string,
   ): Promise<CertificatePage>;
-  certificate(account: string, id: string): Promise<Certificate>;
   /** What to publish to prove control of its names (changes nothing at Gandi). */
   dcvParameters(account: string, id: string): Promise<DcvParameters>;
 }

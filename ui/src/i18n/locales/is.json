@@ -319,5 +319,7 @@
   "certificateStep.2": "Staðfesting tengiliðar",
   "certificateStep.3": "Staðfesting skjala",
   "certificateStep.4": "Staðfesting á lénastjórn",
-  "certificateStep.5": "Afhending"
+  "certificateStep.5": "Afhending",
+  "certificates.validationNames": "Heiti sem þarf að sanna: {names}",
+  "certificates.validationInConversation": "Spyrðu aðstoðarmanninn hvað eigi að gera fyrir aðferðina {method} (certificate_dcv_details)."
 }

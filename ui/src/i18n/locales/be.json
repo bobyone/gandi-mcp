@@ -319,5 +319,7 @@
   "certificateStep.2": "Праверка кантакту",
   "certificateStep.3": "Праверка дакументаў",
   "certificateStep.4": "Праверка кантролю над даменам",
-  "certificateStep.5": "Выдача"
+  "certificateStep.5": "Выдача",
+  "certificates.validationNames": "Імёны для пацвярджэння: {names}",
+  "certificates.validationInConversation": "Для метаду {method} спытайце ў асістэнта, што рабіць (certificate_dcv_details)."
 }

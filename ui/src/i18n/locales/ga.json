@@ -319,5 +319,7 @@
   "certificateStep.2": "Fíorú teagmhála",
   "certificateStep.3": "Bailíochtú doiciméad",
   "certificateStep.4": "Bailíochtú rialú fearainn",
-  "certificateStep.5": "Seachadadh"
+  "certificateStep.5": "Seachadadh",
+  "certificates.validationNames": "Ainmneacha le cruthú: {names}",
+  "certificates.validationInConversation": "Don mhodh {method}, fiafraigh den chúntóir cad atá le déanamh (certificate_dcv_details)."
 }

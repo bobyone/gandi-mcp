@@ -319,5 +319,7 @@
   "certificateStep.2": "Preverjanje stika",
   "certificateStep.3": "Preverjanje dokumentov",
   "certificateStep.4": "Preverjanje nadzora domene",
-  "certificateStep.5": "Dostava"
+  "certificateStep.5": "Dostava",
+  "certificates.validationNames": "Imena za dokaz: {names}",
+  "certificates.validationInConversation": "Za metodo {method} vprašajte pomočnika, kaj storiti (certificate_dcv_details)."
 }

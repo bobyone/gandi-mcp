@@ -319,5 +319,7 @@
   "certificateStep.2": "Kişi doğrulaması",
   "certificateStep.3": "Belge doğrulaması",
   "certificateStep.4": "Alan adı denetimi doğrulaması",
-  "certificateStep.5": "Teslim"
+  "certificateStep.5": "Teslim",
+  "certificates.validationNames": "Kanıtlanacak adlar: {names}",
+  "certificates.validationInConversation": "{method} yöntemi için ne yapılacağını asistana sorun (certificate_dcv_details)."
 }

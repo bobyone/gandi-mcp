@@ -319,5 +319,7 @@
   "certificateStep.2": "Kontakti kontrollimine",
   "certificateStep.3": "Dokumentide kinnitamine",
   "certificateStep.4": "Domeeni kontrolli valideerimine",
-  "certificateStep.5": "Üleandmine"
+  "certificateStep.5": "Üleandmine",
+  "certificates.validationNames": "Tõendatavad nimed: {names}",
+  "certificates.validationInConversation": "Küsige assistendilt, mida meetodi {method} puhul teha (certificate_dcv_details)."
 }

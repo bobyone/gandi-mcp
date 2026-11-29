@@ -319,5 +319,7 @@
   "certificateStep.2": "Проверка на контакта",
   "certificateStep.3": "Проверка на документите",
   "certificateStep.4": "Проверка на контрола над домейна",
-  "certificateStep.5": "Доставка"
+  "certificateStep.5": "Доставка",
+  "certificates.validationNames": "Имена за доказване: {names}",
+  "certificates.validationInConversation": "За метода {method} попитайте асистента какво да направите (certificate_dcv_details)."
 }

@@ -319,5 +319,7 @@
   "certificateStep.2": "Verificació del contacte",
   "certificateStep.3": "Validació dels documents",
   "certificateStep.4": "Validació del control del domini",
-  "certificateStep.5": "Lliurament"
+  "certificateStep.5": "Lliurament",
+  "certificates.validationNames": "Noms que cal demostrar: {names}",
+  "certificates.validationInConversation": "Per al mètode {method}, pregunteu a l'assistent què cal fer (certificate_dcv_details)."
 }

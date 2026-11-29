@@ -319,5 +319,7 @@
   "certificateStep.2": "Kontaktverifiering",
   "certificateStep.3": "Dokumentvalidering",
   "certificateStep.4": "Validering av domänkontroll",
-  "certificateStep.5": "Leverans"
+  "certificateStep.5": "Leverans",
+  "certificates.validationNames": "Namn att bevisa: {names}",
+  "certificates.validationInConversation": "Fråga assistenten vad som ska göras för metoden {method} (certificate_dcv_details)."
 }

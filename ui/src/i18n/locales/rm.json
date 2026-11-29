@@ -319,5 +319,7 @@
   "certificateStep.2": "Verificaziun dal contact",
   "certificateStep.3": "Validaziun dals documents",
   "certificateStep.4": "Validaziun da la controlla dal domain",
-  "certificateStep.5": "Furniziun"
+  "certificateStep.5": "Furniziun",
+  "certificates.validationNames": "Nums da cumprovar: {names}",
+  "certificates.validationInConversation": "Per la metoda {method} dumandai l'assistent tge far (certificate_dcv_details)."
 }

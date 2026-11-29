@@ -76,11 +76,11 @@ function fakeAccounts(accounts: Account[] = [PERSO, WORK]) {
 function fakeCertificates(listing: CertificatePage = page([VALID, PENDING])) {
   return {
     certificates: vi.fn<CertificatesApi["certificates"]>().mockResolvedValue(listing),
-    certificate: vi.fn<CertificatesApi["certificate"]>().mockResolvedValue(VALID),
     dcvParameters: vi.fn<CertificatesApi["dcvParameters"]>().mockResolvedValue({
       method: "dns",
       names: ["shop.example.com"],
       records: ["_x.shop.example.com CNAME y.sectigo.com"],
+      messages: [],
     }),
   } satisfies CertificatesApi;
 }
@@ -128,12 +128,51 @@ describe("CertificatesScreen", () => {
 
   it("says when Gandi asks for nothing to publish", async () => {
     const certificates = fakeCertificates(page([PENDING]));
-    certificates.dcvParameters.mockResolvedValue({ method: null, names: [], records: [] });
+    certificates.dcvParameters.mockResolvedValue({
+      method: "dns",
+      names: [],
+      records: [],
+      messages: [],
+    });
     const user = show(certificates);
     const details = await screen.findByRole("button", { name: "Details of shop.example.com" });
 
     await user.click(details);
     expect(await screen.findByText("Gandi asks for nothing to publish.")).toBeInTheDocument();
+  });
+
+  it("names what to prove and sends another method to the conversation", async () => {
+    const certificates = fakeCertificates(page([PENDING]));
+    certificates.dcvParameters.mockResolvedValue({
+      method: "email",
+      names: ["shop.example.com", "www.shop.example.com"],
+      records: [],
+      messages: [],
+    });
+    const user = show(certificates);
+
+    await user.click(await screen.findByRole("button", { name: "Details of shop.example.com" }));
+
+    expect(
+      await screen.findByText("Names to prove: shop.example.com, www.shop.example.com"),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/For the email method, ask the assistant/)).toBeInTheDocument();
+    expect(screen.queryByText("Gandi asks for nothing to publish.")).not.toBeInTheDocument();
+  });
+
+  it("shows what Gandi says for another method, twice the same line included", async () => {
+    const certificates = fakeCertificates(page([PENDING]));
+    certificates.dcvParameters.mockResolvedValue({
+      method: "file",
+      names: [],
+      records: [],
+      messages: ["Put the file on the server", "Put the file on the server"],
+    });
+    const user = show(certificates);
+
+    await user.click(await screen.findByRole("button", { name: "Details of shop.example.com" }));
+
+    expect(await screen.findAllByText("Put the file on the server")).toHaveLength(2);
   });
 
   it("explains a validation that cannot be read", async () => {

@@ -319,5 +319,7 @@
   "certificateStep.2": "Επαλήθευση επαφής",
   "certificateStep.3": "Επικύρωση εγγράφων",
   "certificateStep.4": "Επικύρωση ελέγχου τομέα",
-  "certificateStep.5": "Παράδοση"
+  "certificateStep.5": "Παράδοση",
+  "certificates.validationNames": "Ονόματα προς απόδειξη: {names}",
+  "certificates.validationInConversation": "Για τη μέθοδο {method}, ρωτήστε τον βοηθό τι να κάνετε (certificate_dcv_details)."
 }

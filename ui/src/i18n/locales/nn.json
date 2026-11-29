@@ -319,5 +319,7 @@
   "certificateStep.2": "Kontaktverifisering",
   "certificateStep.3": "Dokumentvalidering",
   "certificateStep.4": "Validering av domenekontroll",
-  "certificateStep.5": "Levering"
+  "certificateStep.5": "Levering",
+  "certificates.validationNames": "Namn som skal provast: {names}",
+  "certificates.validationInConversation": "Spør assistenten kva som skal gjerast for metoden {method} (certificate_dcv_details)."
 }

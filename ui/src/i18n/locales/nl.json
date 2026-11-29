@@ -319,5 +319,7 @@
   "certificateStep.2": "Contactverificatie",
   "certificateStep.3": "Documentcontrole",
   "certificateStep.4": "Domeincontrolevalidatie",
-  "certificateStep.5": "Levering"
+  "certificateStep.5": "Levering",
+  "certificates.validationNames": "Te bewijzen namen: {names}",
+  "certificates.validationInConversation": "Vraag voor de methode {method} de assistent wat u moet doen (certificate_dcv_details)."
 }

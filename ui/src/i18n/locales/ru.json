@@ -319,5 +319,7 @@
   "certificateStep.2": "Проверка контакта",
   "certificateStep.3": "Проверка документов",
   "certificateStep.4": "Проверка владения доменом",
-  "certificateStep.5": "Выдача"
+  "certificateStep.5": "Выдача",
+  "certificates.validationNames": "Имена для подтверждения: {names}",
+  "certificates.validationInConversation": "Для метода {method} спросите у ассистента, что делать (certificate_dcv_details)."
 }

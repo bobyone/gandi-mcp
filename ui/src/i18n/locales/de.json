@@ -319,5 +319,7 @@
   "certificateStep.2": "Kontaktprüfung",
   "certificateStep.3": "Dokumentenprüfung",
   "certificateStep.4": "Domainvalidierung",
-  "certificateStep.5": "Auslieferung"
+  "certificateStep.5": "Auslieferung",
+  "certificates.validationNames": "Nachzuweisende Namen: {names}",
+  "certificates.validationInConversation": "Fragen Sie für die Methode {method} den Assistenten, was zu tun ist (certificate_dcv_details)."
 }

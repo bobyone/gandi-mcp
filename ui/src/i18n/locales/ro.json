@@ -319,5 +319,7 @@
   "certificateStep.2": "Verificarea contactului",
   "certificateStep.3": "Validarea documentelor",
   "certificateStep.4": "Validarea controlului domeniului",
-  "certificateStep.5": "Livrare"
+  "certificateStep.5": "Livrare",
+  "certificates.validationNames": "Nume de dovedit: {names}",
+  "certificates.validationInConversation": "Pentru metoda {method}, întrebați asistentul ce trebuie făcut (certificate_dcv_details)."
 }

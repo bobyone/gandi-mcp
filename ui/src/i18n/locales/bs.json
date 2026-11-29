@@ -319,5 +319,7 @@
   "certificateStep.2": "Provjera kontakta",
   "certificateStep.3": "Provjera dokumenata",
   "certificateStep.4": "Provjera kontrole domene",
-  "certificateStep.5": "Isporuka"
+  "certificateStep.5": "Isporuka",
+  "certificates.validationNames": "Nazivi koje treba dokazati: {names}",
+  "certificates.validationInConversation": "Za metodu {method} pitajte asistenta šta uraditi (certificate_dcv_details)."
 }

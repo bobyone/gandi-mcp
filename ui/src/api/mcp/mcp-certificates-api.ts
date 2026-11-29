@@ -69,6 +69,13 @@ function shown(value: unknown): string | null {
   return parts.length > 0 ? parts.join(" ") : null;
 }
 
+function lines(value: unknown): string[] {
+  return items(value).flatMap((item) => {
+    const line = shown(item);
+    return line !== null ? [line] : [];
+  });
+}
+
 /**
  * Calls the certificate read tools of the model: they never return a contact nor a
  * PEM text (ADR 25), so the App needs no app-only tool (ADR 12).
@@ -100,24 +107,14 @@ export class McpCertificatesApi implements CertificatesApi {
     };
   }
 
-  async certificate(account: string, id: string): Promise<Certificate> {
-    const result = await this.call("certificate_details", { account, certificate_id: id });
-    const wire = record(result.untrusted_data);
-    const found = wire !== null ? certificate(wire) : null;
-    if (found === null) throw new CertificatesError("");
-    return found;
-  }
-
   async dcvParameters(account: string, id: string): Promise<DcvParameters> {
     const result = await this.call("certificate_dcv_details", { account, certificate_id: id });
     const wire = record(result.untrusted_data) ?? {};
     return {
       method: text(wire.dcv_method),
       names: texts(wire.fqdns),
-      records: items(wire.dns_records).flatMap((item) => {
-        const line = shown(item);
-        return line !== null ? [line] : [];
-      }),
+      records: lines(wire.dns_records),
+      messages: lines(wire.messages),
     };
   }
 

@@ -319,5 +319,7 @@
   "certificateStep.2": "Verifika tal-kuntatt",
   "certificateStep.3": "Validazzjoni tad-dokumenti",
   "certificateStep.4": "Validazzjoni tal-kontroll tad-dominju",
-  "certificateStep.5": "Kunsinna"
+  "certificateStep.5": "Kunsinna",
+  "certificates.validationNames": "Ismijiet li għandhom jiġu ppruvati: {names}",
+  "certificates.validationInConversation": "Għall-metodu {method}, staqsi lill-assistent x'għandek tagħmel (certificate_dcv_details)."
 }

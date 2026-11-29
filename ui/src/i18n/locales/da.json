@@ -319,5 +319,7 @@
   "certificateStep.2": "Kontaktverifikation",
   "certificateStep.3": "Dokumentvalidering",
   "certificateStep.4": "Validering af domænekontrol",
-  "certificateStep.5": "Levering"
+  "certificateStep.5": "Levering",
+  "certificates.validationNames": "Navne, der skal bevises: {names}",
+  "certificates.validationInConversation": "Spørg assistenten, hvad der skal gøres med metoden {method} (certificate_dcv_details)."
 }

@@ -319,5 +319,7 @@
   "certificateStep.2": "Verifikimi i kontaktit",
   "certificateStep.3": "Vërtetimi i dokumenteve",
   "certificateStep.4": "Vërtetimi i kontrollit të domenit",
-  "certificateStep.5": "Dorëzimi"
+  "certificateStep.5": "Dorëzimi",
+  "certificates.validationNames": "Emrat për t'u provuar: {names}",
+  "certificates.validationInConversation": "Për metodën {method}, pyesni asistentin çfarë të bëni (certificate_dcv_details)."
 }

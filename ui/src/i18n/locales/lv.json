@@ -319,5 +319,7 @@
   "certificateStep.2": "Kontakta pārbaude",
   "certificateStep.3": "Dokumentu apstiprināšana",
   "certificateStep.4": "Domēna kontroles validācija",
-  "certificateStep.5": "Piegāde"
+  "certificateStep.5": "Piegāde",
+  "certificates.validationNames": "Pierādāmie nosaukumi: {names}",
+  "certificates.validationInConversation": "Metodei {method} pajautājiet asistentam, kas jādara (certificate_dcv_details)."
 }
