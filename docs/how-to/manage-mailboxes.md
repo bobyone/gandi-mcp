@@ -24,7 +24,10 @@ are never sent to the AI model (ADR 20):
 
 - the model sees a **mail reference** instead of each address (`mbx-...` for a
   mailbox, `fwd-...` for a mail forward). A reference is stable and specific to
-  the account, and does not reveal the address;
+  the account, and does not reveal the address. The same mailbox therefore has
+  a different reference under each of your accounts (for example a read-only
+  and a write account on the same Gandi organization): use a reference only
+  with the account that listed it, and list again after switching accounts;
 - the addresses are shown only on the confirmation pages and in the MCP App
   ("Mailboxes" screen, coming with a later pull request of issue #19), whose
   results never reach the model;

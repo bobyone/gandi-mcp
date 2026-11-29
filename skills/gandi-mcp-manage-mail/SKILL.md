@@ -54,7 +54,10 @@ Gandi app (`open_gandi_app`, "Mailboxes" screen when available).
    - an operation missing from the offer: explain that the other offer provides
      it.
 7. **Changes** (refused on a read-only account). Designate a mailbox or a mail
-   forward by its reference: list them first. Never ask the user for an
+   forward by its reference: list them first, with the same `account` as the
+   change. The same mailbox has a different reference under each account, even
+   on the same Gandi organization, so list again after switching accounts (for
+   example from a read-only to a write account). Never ask the user for an
    address, a password, aliases, destinations or a responder message, and never
    pass one to a tool: the user types them on the local confirmation page, which
    also names the mailbox concerned. When a tool returns
