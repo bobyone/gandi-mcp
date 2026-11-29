@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 00:13+0100\n"
+"POT-Creation-Date: 2026-11-29 01:11+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -179,6 +179,14 @@ msgid "No account has this name: list the accounts to check the name."
 msgstr "Ninguna cuenta tiene este nombre: liste las cuentas para comprobarlo."
 
 # needs-review
+msgid ""
+"No mailbox or mail forward of this domain has this mail reference: list them again to get their "
+"references."
+msgstr ""
+"Ningún buzón ni redirección de correo de este dominio tiene esta referencia de correo: vuelva a "
+"listarlos para obtener sus referencias."
+
+# needs-review
 msgid "Open this page to confirm or refuse the operation."
 msgstr "Abra esta página para confirmar o rechazar la operación."
 
@@ -331,8 +339,20 @@ msgid "This confirmation is unknown, already used or for another operation: noth
 msgstr "Esta confirmación es desconocida, ya se ha usado o es para otra operación: no se ha cambiado nada."
 
 # needs-review
+msgid ""
+"This domain has no Gandi mail: check the domain name, or activate its mail in the Gandi "
+"administration."
+msgstr ""
+"Este dominio no tiene correo de Gandi: compruebe el nombre del dominio o active su correo en la "
+"administración de Gandi."
+
+# needs-review
 msgid "This domain is not available for registration: nothing was bought."
 msgstr "Este dominio no está disponible para registrar: no se ha comprado nada."
+
+# needs-review
+msgid "This email address is not valid: check it."
+msgstr "Esta dirección de correo electrónico no es válida: compruébela."
 
 # needs-review
 msgid "This file already exists in the work directory: choose another name, or ask to replace it."
@@ -371,6 +391,10 @@ msgstr ""
 # needs-review
 msgid "This name is not a valid domain name: check its spelling, e.g. example.com."
 msgstr "Este nombre no es un nombre de dominio válido: compruebe su ortografía, p. ej. example.com."
+
+# needs-review
+msgid "This operation is not available with the mail offer of this domain: nothing was changed."
+msgstr "Esta operación no está disponible con la oferta de correo de este dominio: no se ha cambiado nada."
 
 # needs-review
 msgid "This page has expired or was already used. Nothing was changed."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 00:13+0100\n"
+"POT-Creation-Date: 2026-11-29 01:11+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: rm\n"
@@ -177,6 +177,14 @@ msgid "No account has this name: list the accounts to check the name."
 msgstr "Nagin conto n'ha quest num: mussai ils contos per controllar il num."
 
 # needs-review
+msgid ""
+"No mailbox or mail forward of this domain has this mail reference: list them again to get their "
+"references."
+msgstr ""
+"Nagina chascha postala ni renviament da posta da questa domena n’ha questa referenza da posta: "
+"enumerai danovamain els per survegnir lur referenzas."
+
+# needs-review
 msgid "Open this page to confirm or refuse the operation."
 msgstr "Avri questa pagina per confermar u refusar l'operaziun."
 
@@ -335,8 +343,20 @@ msgid "This confirmation is unknown, already used or for another operation: noth
 msgstr "Questa conferma è nunenconuschenta, gia utilisada u per in'autra operaziun: nagut n'è vegnì midà."
 
 # needs-review
+msgid ""
+"This domain has no Gandi mail: check the domain name, or activate its mail in the Gandi "
+"administration."
+msgstr ""
+"Questa domena n’ha nagina posta da Gandi: controllai il num da la domena u activai sia posta en "
+"l’administraziun da Gandi."
+
+# needs-review
 msgid "This domain is not available for registration: nothing was bought."
 msgstr "Quest domena n'è betg disponibla per la registraziun: nagut n'è vegnì cumprà."
+
+# needs-review
+msgid "This email address is not valid: check it."
+msgstr "Questa adressa dad e-mail n’è betg valaivla: controllai la."
 
 # needs-review
 msgid "This file already exists in the work directory: choose another name, or ask to replace it."
@@ -377,6 +397,12 @@ msgstr ""
 # needs-review
 msgid "This name is not a valid domain name: check its spelling, e.g. example.com."
 msgstr "Quest num n'è betg in num da domena valid: controllai l'ortografia, p. ex. example.com."
+
+# needs-review
+msgid "This operation is not available with the mail offer of this domain: nothing was changed."
+msgstr ""
+"Questa operaziun n’è betg disponibla cun la purschida da posta da questa domena: nagut n’è vegnì "
+"midà."
 
 # needs-review
 msgid "This page has expired or was already used. Nothing was changed."

@@ -11,6 +11,7 @@ from keyring.errors import KeyringLocked, NoKeyringError
 from gandi_mcp.secrets.exceptions import SecretNotFoundError, SecretStoreUnavailableError
 from gandi_mcp.secrets.keyring.keyring_secret_store import KeyringSecretStore
 from gandi_mcp.secrets.personal_access_token import PersonalAccessToken
+from gandi_mcp.secrets.secret_value import SecretValue
 from tests.doubles.memory_keyring_backend import MemoryKeyringBackend
 
 pytestmark = pytest.mark.anyio
@@ -87,3 +88,16 @@ async def test_round_trip_on_the_system_keyring() -> None:
         await store.delete(key)
     with pytest.raises(SecretNotFoundError):
         await store.get(key)
+
+
+async def test_internal_secrets_are_stored_read_and_deleted(backend: MemoryKeyringBackend) -> None:
+    store = KeyringSecretStore("gandi-mcp", backend)
+
+    with pytest.raises(SecretNotFoundError):
+        await store.get_secret("mail-reference-key")
+    await store.put_secret("mail-reference-key", SecretValue("random-key-value"))
+
+    assert await store.get_secret("mail-reference-key") == SecretValue("random-key-value")
+    assert backend.passwords == {("gandi-mcp", "mail-reference-key"): "random-key-value"}
+    await store.delete("mail-reference-key")
+    assert backend.passwords == {}

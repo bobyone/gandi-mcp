@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 00:13+0100\n"
+"POT-Creation-Date: 2026-11-29 01:11+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ro\n"
@@ -180,6 +180,14 @@ msgid "No account has this name: list the accounts to check the name."
 msgstr "Niciun cont nu are acest nume: afișați conturile pentru a verifica numele."
 
 # needs-review
+msgid ""
+"No mailbox or mail forward of this domain has this mail reference: list them again to get their "
+"references."
+msgstr ""
+"Nicio căsuță poștală și nicio redirecționare de poștă a acestui domeniu nu are această referință "
+"de poștă: listați-le din nou pentru a obține referințele lor."
+
+# needs-review
 msgid "Open this page to confirm or refuse the operation."
 msgstr "Deschideți această pagină pentru a confirma sau a refuza operațiunea."
 
@@ -340,8 +348,20 @@ msgstr ""
 "nimic."
 
 # needs-review
+msgid ""
+"This domain has no Gandi mail: check the domain name, or activate its mail in the Gandi "
+"administration."
+msgstr ""
+"Acest domeniu nu are poștă Gandi: verificați numele domeniului sau activați-i poșta în "
+"administrarea Gandi."
+
+# needs-review
 msgid "This domain is not available for registration: nothing was bought."
 msgstr "Acest domeniu nu este disponibil pentru înregistrare: nu s-a cumpărat nimic."
+
+# needs-review
+msgid "This email address is not valid: check it."
+msgstr "Această adresă de e-mail nu este validă: verificați-o."
 
 # needs-review
 msgid "This file already exists in the work directory: choose another name, or ask to replace it."
@@ -378,6 +398,10 @@ msgstr "Acesta nu este un identificator de organizație: folosiți unul returnat
 # needs-review
 msgid "This name is not a valid domain name: check its spelling, e.g. example.com."
 msgstr "Acest nume nu este un nume de domeniu valid: verificați ortografia, de ex. example.com."
+
+# needs-review
+msgid "This operation is not available with the mail offer of this domain: nothing was changed."
+msgstr "Această operație nu este disponibilă cu oferta de poștă a acestui domeniu: nu s-a modificat nimic."
 
 # needs-review
 msgid "This page has expired or was already used. Nothing was changed."

@@ -253,3 +253,14 @@ async def test_an_unreadable_text_is_refused() -> None:
         await client_with(handler).request(
             Environment.SANDBOX, TOKEN, "GET", ("livedns", "x"), accept=MediaType.TEXT
         )
+
+
+async def test_reads_the_x_total_count_of_the_mailbox_api() -> None:
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        return httpx2.Response(200, json=[], headers={"X-Total-Count": "7"})
+
+    response = await client_with(handler).request(
+        Environment.SANDBOX, TOKEN, "GET", ("mailbox", "mailboxes")
+    )
+
+    assert response.total_count == 7

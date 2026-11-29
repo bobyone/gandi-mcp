@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 00:13+0100\n"
+"POT-Creation-Date: 2026-11-29 01:11+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: sl\n"
@@ -176,6 +176,14 @@ msgid "No account has this name: list the accounts to check the name."
 msgstr "Noben račun nima tega imena: prikažite seznam računov in preverite ime."
 
 # needs-review
+msgid ""
+"No mailbox or mail forward of this domain has this mail reference: list them again to get their "
+"references."
+msgstr ""
+"Noben poštni predal ali posredovanje pošte te domene nima tega poštnega sklica: znova jih "
+"izpišite, da dobite njihove sklice."
+
+# needs-review
 msgid "Open this page to confirm or refuse the operation."
 msgstr "Odprite to stran, da potrdite ali zavrnete operacijo."
 
@@ -326,8 +334,18 @@ msgid "This confirmation is unknown, already used or for another operation: noth
 msgstr "Ta potrditev je neznana, že uporabljena ali za drugo operacijo: nič ni bilo spremenjeno."
 
 # needs-review
+msgid ""
+"This domain has no Gandi mail: check the domain name, or activate its mail in the Gandi "
+"administration."
+msgstr "Ta domena nima pošte Gandi: preverite ime domene ali vklopite njeno pošto v upravljanju Gandi."
+
+# needs-review
 msgid "This domain is not available for registration: nothing was bought."
 msgstr "Ta domena ni na voljo za registracijo: nič ni bilo kupljeno."
+
+# needs-review
+msgid "This email address is not valid: check it."
+msgstr "Ta e-poštni naslov ni veljaven: preverite ga."
 
 # needs-review
 msgid "This file already exists in the work directory: choose another name, or ask to replace it."
@@ -362,6 +380,10 @@ msgstr "To ni identifikator organizacije: uporabite enega od tistih, ki jih vrne
 # needs-review
 msgid "This name is not a valid domain name: check its spelling, e.g. example.com."
 msgstr "To ime ni veljavno ime domene: preverite črkovanje, npr. example.com."
+
+# needs-review
+msgid "This operation is not available with the mail offer of this domain: nothing was changed."
+msgstr "Ta operacija ni na voljo s poštno ponudbo te domene: nič ni bilo spremenjeno."
 
 # needs-review
 msgid "This page has expired or was already used. Nothing was changed."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 00:13+0100\n"
+"POT-Creation-Date: 2026-11-29 01:11+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bg\n"
@@ -177,6 +177,14 @@ msgid "No account has this name: list the accounts to check the name."
 msgstr "Няма акаунт с това име: прегледайте списъка с акаунти, за да проверите името."
 
 # needs-review
+msgid ""
+"No mailbox or mail forward of this domain has this mail reference: list them again to get their "
+"references."
+msgstr ""
+"Нито една пощенска кутия или пренасочване на поща на този домейн няма тази пощенска препратка: "
+"изброете ги отново, за да получите препратките им."
+
+# needs-review
 msgid "Open this page to confirm or refuse the operation."
 msgstr "Отворете тази страница, за да потвърдите или откажете операцията."
 
@@ -337,8 +345,20 @@ msgid "This confirmation is unknown, already used or for another operation: noth
 msgstr "Това потвърждение е непознато, вече използвано или за друга операция: нищо не е променено."
 
 # needs-review
+msgid ""
+"This domain has no Gandi mail: check the domain name, or activate its mail in the Gandi "
+"administration."
+msgstr ""
+"Този домейн няма поща в Gandi: проверете името на домейна или активирайте пощата му в "
+"администрацията на Gandi."
+
+# needs-review
 msgid "This domain is not available for registration: nothing was bought."
 msgstr "Този домейн не е наличен за регистрация: нищо не е купено."
+
+# needs-review
+msgid "This email address is not valid: check it."
+msgstr "Този имейл адрес не е валиден: проверете го."
 
 # needs-review
 msgid "This file already exists in the work directory: choose another name, or ask to replace it."
@@ -377,6 +397,10 @@ msgstr "Това не е идентификатор на организация:
 # needs-review
 msgid "This name is not a valid domain name: check its spelling, e.g. example.com."
 msgstr "Това име не е валидно име на домейн: проверете изписването, например example.com."
+
+# needs-review
+msgid "This operation is not available with the mail offer of this domain: nothing was changed."
+msgstr "Тази операция не е налична с пощенската оферта на този домейн: нищо не е променено."
 
 # needs-review
 msgid "This page has expired or was already used. Nothing was changed."

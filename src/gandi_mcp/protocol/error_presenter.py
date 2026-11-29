@@ -29,6 +29,7 @@ from gandi_mcp.confirmation.exceptions import (
     PrivateInputMissingError,
     SecretInputMissingError,
 )
+from gandi_mcp.content.address_redactor import hide_addresses
 from gandi_mcp.content.long_text_filter import LongTextFilter
 from gandi_mcp.domains.contacts.exceptions import InvalidContactError
 from gandi_mcp.domains.exceptions import InvalidDomainInputError, InvalidDomainNameError
@@ -53,6 +54,13 @@ from gandi_mcp.gandi.exceptions import (
 from gandi_mcp.i18n.message import N_, Message
 from gandi_mcp.i18n.translator import Translator
 from gandi_mcp.livedns.exceptions import InvalidLiveDnsInputError, InvalidRecordError
+from gandi_mcp.mail.exceptions import (
+    InvalidAddressError,
+    InvalidMailInputError,
+    MailDomainNotFoundError,
+    MailReferenceNotFoundError,
+    OfferOperationUnavailableError,
+)
 from gandi_mcp.operations.endpoint.exceptions import InvalidEndpointArgumentsError
 from gandi_mcp.operations.exceptions import DryRunRejectedError, PriceChangedError
 from gandi_mcp.operations.livedns.exceptions import SnapshotFailedError, TooManyRecordsError
@@ -168,6 +176,18 @@ TOO_MANY_RECORDS = N_(
     "Too many records for one replacement: export the zone, edit the file, then import it."
 )
 APP_ONLY = N_("This tool can only be used from the Gandi app.")
+NO_MAIL = N_(
+    "This domain has no Gandi mail: check the domain name, or activate its mail in the "
+    "Gandi administration."
+)
+OFFER_OPERATION = N_(
+    "This operation is not available with the mail offer of this domain: nothing was changed."
+)
+MAIL_REFERENCE = N_(
+    "No mailbox or mail forward of this domain has this mail reference: list them again "
+    "to get their references."
+)
+INVALID_ADDRESS = N_("This email address is not valid: check it.")
 INTERNAL = N_("An unexpected error occurred: nothing was changed.")
 
 # Order matters: subclasses before their base classes.
@@ -217,6 +237,11 @@ MESSAGES: Mapping[type[Exception], Message] = {
     TooManyRecordsError: TOO_MANY_RECORDS,
     InvalidRecordError: INVALID_RECORD,
     InvalidLiveDnsInputError: INVALID_INPUT,
+    MailDomainNotFoundError: NO_MAIL,
+    OfferOperationUnavailableError: OFFER_OPERATION,
+    MailReferenceNotFoundError: MAIL_REFERENCE,
+    InvalidAddressError: INVALID_ADDRESS,
+    InvalidMailInputError: INVALID_INPUT,
     OutsideWorkDirectoryError: OUTSIDE_WORK_DIRECTORY,
     FileExistsInWorkDirectoryError: FILE_EXISTS,
     WorkFileNotFoundError: FILE_NOT_FOUND,
@@ -259,6 +284,8 @@ class ErrorPresenter:
         return self._translator.translate(INTERNAL, locale)
 
     def _detail(self, detail: str) -> str:
+        """A Gandi detail without any address (ADR 20), withheld when long."""
+        detail = hide_addresses(detail)
         if self._long_texts.allows(detail):
             return detail
         return WITHHELD_DETAIL.format(length=len(detail))

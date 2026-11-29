@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 # Politique de confidentialité (projet)
 
 > Projet à faire valider par un professionnel du droit ; ne constitue pas un
-> conseil juridique. Version 0.6 du 28 novembre 2026. **Cette version
+> conseil juridique. Version 0.7 du 29 novembre 2026. **Cette version
 > française fait foi** ; les autres langues en sont des traductions. Elle sera
 > accessible depuis l'interface de la MCP App.
 >
@@ -60,6 +60,14 @@ responsable des données que vous traitez avec lui.
   d'enregistrements. Un exemple de configuration contient le secret de sa clé :
   son fichier n'est lisible que par vous, et ce secret n'est jamais montré au
   modèle.
+- **Votre messagerie** (adresses de vos boîtes mail et de leurs alias,
+  redirections de messagerie et leurs destinations, messages des répondeurs
+  automatiques) : lue auprès de Gandi lorsqu'un outil en a besoin, jamais
+  conservée, et **jamais transmise au modèle d'IA**. Le modèle voit une
+  référence opaque à la place de chaque adresse ; les adresses ne sont
+  affichées qu'à vous, dans l'application. Une clé aléatoire, qui ne contient
+  aucune adresse, est conservée dans votre trousseau pour calculer ces
+  références.
 - **Les fichiers de zone que vous importez** : lus dans le répertoire de
   travail et envoyés à Gandi seulement, pour remplacer les enregistrements de
   la zone ; le modèle n'apprend que leur nom, leur taille et leur nombre
@@ -70,7 +78,7 @@ responsable des données que vous traitez avec lui.
 - **Gandi**, pour effectuer les opérations que vous demandez.
 - **Le fournisseur de votre assistant d'IA** (par exemple Anthropic ou
   OpenAI) : les résultats des outils sont transmis au modèle que vous
-  utilisez. Leur traitement relève de la politique de confidentialité de ce
+  utilisez, sans vos adresses de messagerie. Leur traitement relève de la politique de confidentialité de ce
   fournisseur et des réglages de votre client.
 
 ## Vos droits

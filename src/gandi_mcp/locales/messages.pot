@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 00:13+0100\n"
+"POT-Creation-Date: 2026-11-29 01:11+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -134,6 +134,11 @@ msgid "No Gandi account is configured: add one first."
 msgstr ""
 
 msgid "No account has this name: list the accounts to check the name."
+msgstr ""
+
+msgid ""
+"No mailbox or mail forward of this domain has this mail reference: list "
+"them again to get their references."
 msgstr ""
 
 msgid "Open this page to confirm or refuse the operation."
@@ -268,7 +273,15 @@ msgid ""
 "nothing was changed."
 msgstr ""
 
+msgid ""
+"This domain has no Gandi mail: check the domain name, or activate its "
+"mail in the Gandi administration."
+msgstr ""
+
 msgid "This domain is not available for registration: nothing was bought."
+msgstr ""
+
+msgid "This email address is not valid: check it."
 msgstr ""
 
 msgid ""
@@ -303,6 +316,11 @@ msgstr ""
 msgid ""
 "This name is not a valid domain name: check its spelling, e.g. "
 "example.com."
+msgstr ""
+
+msgid ""
+"This operation is not available with the mail offer of this domain: "
+"nothing was changed."
 msgstr ""
 
 msgid "This page has expired or was already used. Nothing was changed."

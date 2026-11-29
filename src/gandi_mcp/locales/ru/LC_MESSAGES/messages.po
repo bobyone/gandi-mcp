@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 00:13+0100\n"
+"POT-Creation-Date: 2026-11-29 01:11+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ru\n"
@@ -178,6 +178,14 @@ msgid "No account has this name: list the accounts to check the name."
 msgstr "Нет учётной записи с таким именем: выведите список учётных записей, чтобы проверить имя."
 
 # needs-review
+msgid ""
+"No mailbox or mail forward of this domain has this mail reference: list them again to get their "
+"references."
+msgstr ""
+"Ни один почтовый ящик или пересылка почты этого домена не имеет этой почтовой ссылки: получите их"
+" список снова, чтобы узнать их ссылки."
+
+# needs-review
 msgid "Open this page to confirm or refuse the operation."
 msgstr "Откройте эту страницу, чтобы подтвердить или отклонить операцию."
 
@@ -334,8 +342,20 @@ msgstr ""
 "изменено."
 
 # needs-review
+msgid ""
+"This domain has no Gandi mail: check the domain name, or activate its mail in the Gandi "
+"administration."
+msgstr ""
+"У этого домена нет почты Gandi: проверьте имя домена или включите его почту в администрировании "
+"Gandi."
+
+# needs-review
 msgid "This domain is not available for registration: nothing was bought."
 msgstr "Этот домен недоступен для регистрации: ничего не куплено."
+
+# needs-review
+msgid "This email address is not valid: check it."
+msgstr "Этот адрес электронной почты недействителен: проверьте его."
 
 # needs-review
 msgid "This file already exists in the work directory: choose another name, or ask to replace it."
@@ -370,6 +390,10 @@ msgstr "Это не идентификатор организации: испо�
 # needs-review
 msgid "This name is not a valid domain name: check its spelling, e.g. example.com."
 msgstr "Это имя не является допустимым доменным именем: проверьте написание, например example.com."
+
+# needs-review
+msgid "This operation is not available with the mail offer of this domain: nothing was changed."
+msgstr "Эта операция недоступна с почтовым предложением этого домена: ничего не изменено."
 
 # needs-review
 msgid "This page has expired or was already used. Nothing was changed."

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 00:13+0100\n"
+"POT-Creation-Date: 2026-11-29 01:11+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ka\n"
@@ -177,6 +177,14 @@ msgid "No account has this name: list the accounts to check the name."
 msgstr "ამ სახელით ანგარიში არ არსებობს: სახელის შესამოწმებლად ნახეთ ანგარიშების სია."
 
 # needs-review
+msgid ""
+"No mailbox or mail forward of this domain has this mail reference: list them again to get their "
+"references."
+msgstr ""
+"ამ დომენის არც ერთ საფოსტო ყუთს ან ფოსტის გადამისამართებას არ აქვს ეს საფოსტო მითითება: ხელახლა "
+"გამოიტანეთ სია მათი მითითებების მისაღებად."
+
+# needs-review
 msgid "Open this page to confirm or refuse the operation."
 msgstr "გახსენით ეს გვერდი ოპერაციის დასადასტურებლად ან უარსაყოფად."
 
@@ -327,8 +335,20 @@ msgid "This confirmation is unknown, already used or for another operation: noth
 msgstr "ეს დადასტურება უცნობია, უკვე გამოყენებულია ან სხვა ოპერაციისთვისაა: არაფერი შეცვლილა."
 
 # needs-review
+msgid ""
+"This domain has no Gandi mail: check the domain name, or activate its mail in the Gandi "
+"administration."
+msgstr ""
+"ამ დომენს Gandi-ის ფოსტა არ აქვს: შეამოწმეთ დომენის სახელი ან ჩართეთ მისი ფოსტა Gandi-ის "
+"ადმინისტრირებაში."
+
+# needs-review
 msgid "This domain is not available for registration: nothing was bought."
 msgstr "ეს დომენი რეგისტრაციისთვის ხელმისაწვდომი არ არის: არაფერი შეძენილა."
+
+# needs-review
+msgid "This email address is not valid: check it."
+msgstr "ეს ელფოსტის მისამართი არასწორია: შეამოწმეთ იგი."
 
 # needs-review
 msgid "This file already exists in the work directory: choose another name, or ask to replace it."
@@ -363,6 +383,10 @@ msgstr "ეს არ არის ორგანიზაციის იდ�
 # needs-review
 msgid "This name is not a valid domain name: check its spelling, e.g. example.com."
 msgstr "ეს სახელი არ არის სწორი დომენის სახელი: შეამოწმეთ მართლწერა, მაგ. example.com."
+
+# needs-review
+msgid "This operation is not available with the mail offer of this domain: nothing was changed."
+msgstr "ეს ოპერაცია ამ დომენის საფოსტო შეთავაზებით ხელმისაწვდომი არ არის: არაფერი შეცვლილა."
 
 # needs-review
 msgid "This page has expired or was already used. Nothing was changed."

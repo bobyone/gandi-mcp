@@ -13,7 +13,9 @@ Ask for confirmation before each removal; removing tokens is irreversible.
    the account is kept: fix the keyring (see `gandi-mcp-troubleshoot`) and
    remove it again. If gandi-mcp no longer starts, ask the user to delete the
    `gandi-mcp` entries in the OS keyring (Windows Credential Manager, macOS
-   Keychain, Secret Service) themselves.
+   Keychain, Secret Service) themselves. Then ask the user to delete the
+   `mail-reference-key` entry of the `gandi-mcp` service too: it holds the key
+   of the mail references (no address), and no tool removes it.
 2. Ask the user to delete the preferences file (`preferences.json` in the
    `gandi-mcp` folder of the user configuration directory, or the
    `preferences.path` of their configuration); do not read it.

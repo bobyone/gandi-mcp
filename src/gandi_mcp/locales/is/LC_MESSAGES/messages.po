@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 00:13+0100\n"
+"POT-Creation-Date: 2026-11-29 01:11+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: is\n"
@@ -177,6 +177,14 @@ msgid "No account has this name: list the accounts to check the name."
 msgstr "Enginn reikningur heitir þessu nafni: birtu reikningana til að athuga nafnið."
 
 # needs-review
+msgid ""
+"No mailbox or mail forward of this domain has this mail reference: list them again to get their "
+"references."
+msgstr ""
+"Ekkert pósthólf eða póstframsending þessa léns er með þessa póstvísun: listaðu þau aftur til að "
+"fá vísanir þeirra."
+
+# needs-review
 msgid "Open this page to confirm or refuse the operation."
 msgstr "Opnaðu þessa síðu til að staðfesta eða hafna aðgerðinni."
 
@@ -327,8 +335,20 @@ msgid "This confirmation is unknown, already used or for another operation: noth
 msgstr "Þessi staðfesting er óþekkt, þegar notuð eða fyrir aðra aðgerð: engu var breytt."
 
 # needs-review
+msgid ""
+"This domain has no Gandi mail: check the domain name, or activate its mail in the Gandi "
+"administration."
+msgstr ""
+"Þetta lén er ekki með Gandi-póst: athugaðu heiti lénsins eða virkjaðu póstinn þess í Gandi-"
+"stjórnborðinu."
+
+# needs-review
 msgid "This domain is not available for registration: nothing was bought."
 msgstr "Þetta lén er ekki laust til skráningar: ekkert var keypt."
+
+# needs-review
+msgid "This email address is not valid: check it."
+msgstr "Þetta netfang er ekki gilt: athugaðu það."
 
 # needs-review
 msgid "This file already exists in the work directory: choose another name, or ask to replace it."
@@ -363,6 +383,10 @@ msgstr "Þetta er ekki auðkenni fyrirtækis: notaðu auðkenni sem listi fyrirt
 # needs-review
 msgid "This name is not a valid domain name: check its spelling, e.g. example.com."
 msgstr "Þetta heiti er ekki gilt lén: athugaðu stafsetninguna, t.d. example.com."
+
+# needs-review
+msgid "This operation is not available with the mail offer of this domain: nothing was changed."
+msgstr "Þessi aðgerð er ekki í boði með póstþjónustu þessa léns: engu var breytt."
 
 # needs-review
 msgid "This page has expired or was already used. Nothing was changed."
