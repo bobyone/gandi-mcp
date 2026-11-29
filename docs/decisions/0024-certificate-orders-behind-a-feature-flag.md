@@ -30,7 +30,9 @@ Gandi also documents that every certificate is valid one year, whatever the
   provider.
   - It reads `billing/price/issued-cert` with the package name as product name
     and `create` or `renew` as process.
-  - It takes the one band covering one year, given in years or months.
+  - It takes the band covering one year, given in years or months. Its price is
+    per unit of duration, as everywhere at Gandi: it is multiplied by the units of
+    that year (1 year, or 12 months).
   - Several prices for the duration, or none, refuse the quote.
 - `CertificateOrder` and `CertificateRenewal` are `BillableOperation`s placed by
   the `OrderExecutor`, with a dry run.

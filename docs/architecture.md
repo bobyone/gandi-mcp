@@ -830,7 +830,7 @@ Prices are read as `Decimal` from their textual form.
 
 ### Certificate quotes: `gandi_mcp.certificates.quotes`
 
-`CertificateQuoteRequest(package, process, paying_organization=None, years=1)`, with `CertificateProcess.CREATE` or `RENEW`. `gandi.gandi_certificate_quote_provider.GandiCertificateQuoteProvider(client)` reads `GET /billing/price/issued-cert?name=<package>&processes=<process>` (and `sharing_id`). It takes the product of that name and process, then the one band covering the duration, in years (`y`) or months (`m`). No product or currency: `QuoteUnavailableError`. No band: `NoPriceForDurationError`. Several prices: `AmbiguousPriceError` (ADR 24).
+`CertificateQuoteRequest(package, process, paying_organization=None, years=1)`, with `CertificateProcess.CREATE` or `RENEW`. `gandi.gandi_certificate_quote_provider.GandiCertificateQuoteProvider(client)` reads `GET /billing/price/issued-cert?name=<package>&processes=<process>` (and `sharing_id`). It takes the product of that name and process, then the bands covering the duration, in years (`y`) or months (`m`). A band price is per unit of duration: it is multiplied by the units covered (1 year, or 12 months), and the bands must give one total. No product or currency: `QuoteUnavailableError`. No band: `NoPriceForDurationError`. Several prices: `AmbiguousPriceError` (ADR 24).
 
 ### Mail quotes: `gandi_mcp.mail.quotes`
 

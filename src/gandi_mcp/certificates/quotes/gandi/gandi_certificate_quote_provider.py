@@ -51,10 +51,16 @@ def _product(data: JsonValue, request: CertificateQuoteRequest) -> dict[str, Jso
     raise QuoteUnavailableError(f"no price for {request.package.value} ({request.process.value})")
 
 
-def _band(product: dict[str, JsonValue], years: int) -> dict[str, JsonValue]:
-    """The one band covering the duration, whatever its unit (years or months)."""
+def _band(product: dict[str, JsonValue], years: int) -> tuple[Decimal, Decimal, bool]:
+    """The price of the duration, taxes included and excluded, and its discount flag.
+
+    A band price is per unit of duration, as everywhere at Gandi: it is multiplied by
+    the number of units the duration covers (1 year, or 12 months). Bands covering the
+    duration with different totals cannot be told apart, so the quote is refused.
+    """
     prices = product.get("prices")
-    matching: list[dict[str, JsonValue]] = []
+    totals: set[tuple[Decimal, Decimal]] = set()
+    discount = False
     for band in prices if isinstance(prices, list) else []:
         if not isinstance(band, dict):
             continue
@@ -62,23 +68,29 @@ def _band(product: dict[str, JsonValue], years: int) -> dict[str, JsonValue]:
         low, high = _int(band.get("min_duration")), _int(band.get("max_duration"))
         if per_year is None or low is None or high is None:
             continue
-        if low <= years * per_year <= high:
-            matching.append(band)
-    if not matching:
+        units = years * per_year
+        if low <= units <= high:
+            totals.add(
+                (
+                    _amount(band.get("price_after_taxes")) * units,
+                    _amount(band.get("price_before_taxes")) * units,
+                )
+            )
+            discount = discount or band.get("discount") is True
+    if not totals:
         raise NoPriceForDurationError(f"no certificate price for {years} year")
-    amounts = {
-        (str(b.get("price_after_taxes")), str(b.get("price_before_taxes"))) for b in matching
-    }
-    if len(amounts) > 1:
+    if len(totals) > 1:
         raise AmbiguousPriceError("several certificate prices for the duration")
-    return matching[0]
+    after, before = totals.pop()
+    return after, before, discount
 
 
 class GandiCertificateQuoteProvider(QuoteProvider[CertificateQuoteRequest]):
     """Price a certificate order with ``GET /billing/price/issued-cert``.
 
     The product is the package name and the process ``create`` or ``renew``; the
-    band covering one year is taken as the price of that year. Gandi does not
+    price of the band covering one year, per unit of duration, is multiplied by the
+    units of that year (1 year or 12 months). Gandi does not
     document these names nor the unit, so the orders stay behind the
     ``features.certificate_orders`` flag until a real answer confirms them (ADR 24).
     """
@@ -105,10 +117,5 @@ class GandiCertificateQuoteProvider(QuoteProvider[CertificateQuoteRequest]):
         currency = data.get("currency") if isinstance(data, dict) else None
         if not isinstance(currency, str):
             raise QuoteUnavailableError("Gandi returned no currency")
-        band = _band(_product(data, request), request.years)
-        return Quote(
-            request,
-            Money(_amount(band.get("price_after_taxes")), currency),
-            Money(_amount(band.get("price_before_taxes")), currency),
-            discount=band.get("discount") is True,
-        )
+        after, before, discount = _band(_product(data, request), request.years)
+        return Quote(request, Money(after, currency), Money(before, currency), discount=discount)

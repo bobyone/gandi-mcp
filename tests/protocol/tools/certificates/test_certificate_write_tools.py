@@ -99,10 +99,10 @@ PRICES: dict[str, JsonValue] = {
             "prices": [
                 {
                     "duration_unit": "m",
-                    "min_duration": 12,
+                    "min_duration": 1,
                     "max_duration": 12,
-                    "price_before_taxes": "35.00",
-                    "price_after_taxes": "42.00",
+                    "price_before_taxes": "2.50",
+                    "price_after_taxes": "3.50",
                 }
             ],
         },
@@ -391,7 +391,7 @@ async def test_an_order_without_a_price_is_refused(setup: Setup) -> None:
     assert setup.page.opened == []
 
 
-async def test_a_renewal_is_priced_as_its_package_for_twelve_months(setup: Setup) -> None:
+async def test_a_renewal_is_priced_as_twelve_months_of_its_package(setup: Setup) -> None:
     result = await confirmed(setup, "certificate_renew", {"certificate_id": ID})
     setup.gandi.answer(CERTIFICATE, {**DETAILS, "renewable": False})
     refused = await call(setup, "certificate_renew", {"certificate_id": ID})

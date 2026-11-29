@@ -74,19 +74,26 @@ async def test_the_band_of_one_year_of_the_package_and_process_is_the_price() ->
     assert client.calls[0].query == {"name": ["cert_std_1_0_0"], "processes": ["create"]}
 
 
-async def test_a_band_in_months_covers_twelve_months_for_the_paying_organization() -> None:
+async def test_a_band_in_months_is_a_monthly_price_times_twelve_for_the_organization() -> None:
     request = CertificateQuoteRequest(
         PackageName("cert_std_1_0_0"), CertificateProcess.RENEW, ORGANIZATION
     )
 
-    result, client = await quote(catalogue(band("m", 12, 12, 30, 25), process="renew"), request)
+    result, client = await quote(catalogue(band("m", 1, 12, 5, 4), process="renew"), request)
 
-    assert result.price.amount == Decimal(30)
+    assert result.price.amount == Decimal(60)
+    assert result.price_before_taxes.amount == Decimal(48)
     assert client.calls[0].query == {
         "name": ["cert_std_1_0_0"],
         "processes": ["renew"],
         "sharing_id": str(ORGANIZATION),
     }
+
+
+async def test_consistent_yearly_and_monthly_bands_give_one_price() -> None:
+    result, _ = await quote(catalogue(band("y", 1, 1, 60, 48), band("m", 1, 12, 5, 4)))
+
+    assert result.price.amount == Decimal(60)
 
 
 @pytest.mark.parametrize(
@@ -96,7 +103,7 @@ async def test_a_band_in_months_covers_twelve_months_for_the_paying_organization
         ({"currency": "EUR"}, QuoteUnavailableError),
         ({"currency": "EUR", "products": [{"name": "other"}]}, QuoteUnavailableError),
         (catalogue(band("y", 2, 3, 1, 1), band("week", 1, 99, 1, 1)), NoPriceForDurationError),
-        (catalogue(band("y", 1, 1, 1, 1), band("m", 1, 12, 2, 2)), AmbiguousPriceError),
+        (catalogue(band("y", 1, 1, 24, 20), band("m", 1, 12, 3, 2)), AmbiguousPriceError),
         (catalogue(band("y", 1, 1, "free", 1)), GandiUnexpectedResponseError),
         (catalogue(band("y", 1, 1, True, 1)), GandiUnexpectedResponseError),
         (catalogue("odd", band("y", True, 1, 1, 1)), NoPriceForDurationError),
