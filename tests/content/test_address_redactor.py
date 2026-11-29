@@ -20,6 +20,11 @@ from gandi_mcp.gandi.gandi_response import JsonValue
         ("ada@localhost and @@ and x@.", "ada@localhost and @@ and x@."),
         ("no address", "no address"),
         ("(ada@example.com)", f"({HIDDEN_ADDRESS})"),
+        ("to ada@exämple.com now", f"to {HIDDEN_ADDRESS} now"),
+        ("jéan@example.com", HIDDEN_ADDRESS),
+        ("ада@пример.рф, ada@münchen.de", f"{HIDDEN_ADDRESS}, {HIDDEN_ADDRESS}"),
+        ("नमस्ते@उदाहरण.भारत", HIDDEN_ADDRESS),
+        ("«ada@example.com»", f"«{HIDDEN_ADDRESS}»"),
     ],
 )
 def test_addresses_are_hidden_in_texts(text: str, expected: str) -> None:
