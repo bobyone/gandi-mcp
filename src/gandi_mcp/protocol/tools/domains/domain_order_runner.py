@@ -2,7 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Shared runner of the order tools: account, order rules, framing."""
 
-from collections.abc import Callable, Sequence
+import inspect
+from collections.abc import Awaitable, Callable, Sequence
 from typing import Annotated, Any
 
 from mcp.server.mcpserver import Context
@@ -56,19 +57,20 @@ class DomainOrderRunner:
     async def order(
         self,
         ctx: Context[Any, Any],
-        operation: Callable[[], BillableOperation],
+        operation: Callable[[], BillableOperation | Awaitable[BillableOperation]],
         account: str | None,
         confirmation_id: str | None,
         paying_organization: str | None,
     ) -> dict[str, Any]:
         """Order through the ``OrderExecutor``; errors become explained tool errors.
 
-        ``operation`` builds the validated operation, so that its validation errors
-        are explained like the others.
+        ``operation`` builds the validated operation, possibly asynchronously, so
+        that its validation errors are explained like the others.
         """
 
         async def run() -> dict[str, Any]:
-            built = operation()
+            made = operation()
+            built = await made if inspect.isawaitable(made) else made
             organization = OrganizationId(paying_organization) if paying_organization else None
             outcome = await self._orders.run(
                 built,

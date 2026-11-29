@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Gateway to the current mail offer (Gandi Mailbox API)."""
 
+from gandi_mcp.accounts.organization_id import OrganizationId
 from gandi_mcp.domains.domain_name import DomainName
 from gandi_mcp.domains.exceptions import InvalidDomainNameError
 from gandi_mcp.domains.page_request import PageRequest
@@ -10,11 +11,17 @@ from gandi_mcp.gandi.gandi_access import GandiAccess
 from gandi_mcp.gandi.gandi_client import QueryValue
 from gandi_mcp.gandi.gandi_response import GandiResponse, JsonValue
 from gandi_mcp.mail.address import Address
+from gandi_mcp.mail.capabilities.dns_validation_capable import DnsValidationCapable
 from gandi_mcp.mail.capabilities.mail_domain_list_capable import MailDomainListCapable
+from gandi_mcp.mail.capabilities.mail_order_capable import MailOrderCapable
 from gandi_mcp.mail.capabilities.product_catalog_capable import ProductCatalogCapable
 from gandi_mcp.mail.capabilities.slot_quota_capable import SlotQuotaCapable
+from gandi_mcp.mail.changes.mailbox_change import MailboxChange
+from gandi_mcp.mail.changes.new_mailbox import NewMailbox
+from gandi_mcp.mail.changes.slot_order import SlotOrder
 from gandi_mcp.mail.dns_state import DnsState
 from gandi_mcp.mail.gandi.current import current_mail_endpoints as endpoints
+from gandi_mcp.mail.gandi.gandi_bodies import change_body
 from gandi_mcp.mail.gandi.gandi_values import (
     Wire,
     address,
@@ -130,6 +137,11 @@ def _quota(wire: Wire) -> SlotQuota | None:
     )
 
 
+def _sharing(organization: OrganizationId | None) -> dict[str, QueryValue] | None:
+    """The ``sharing_id`` of the paying organization, if one is given."""
+    return {"sharing_id": str(organization)} if organization is not None else None
+
+
 def _domain(wire: Wire) -> MailDomain | None:
     try:
         name = DomainName(text(wire.get("fqdn")) or "")
@@ -141,13 +153,19 @@ def _domain(wire: Wire) -> MailDomain | None:
 
 
 class CurrentMailGateway(
-    MailGateway, MailDomainListCapable, ProductCatalogCapable, SlotQuotaCapable
+    MailGateway,
+    MailDomainListCapable,
+    ProductCatalogCapable,
+    SlotQuotaCapable,
+    DnsValidationCapable,
+    MailOrderCapable,
 ):
     """The Mailbox API: mailboxes by address, forwards and slots of the organization.
 
-    A mailbox is designated by its address in the path. Mail forwards are listed
-    for the whole organization: the domain's are found by a search on the domain,
-    then kept by the domain of their source.
+    A mailbox or a mail forward is designated by its address in the path. Mail
+    forwards are listed for the whole organization: the domain's are found by a
+    search on the domain, then kept by the domain of their source. Free slots are
+    told by the slot quota of their type and paid period.
     """
 
     @property
@@ -233,6 +251,107 @@ class CurrentMailGateway(
     async def slot_quotas(self, access: GandiAccess) -> tuple[SlotQuota, ...]:
         data = (await self._get(access, endpoints.QUOTAS)).data
         return parsed(items(data), _quota, "slot quotas")
+
+    async def has_free_slot(
+        self, access: GandiAccess, domain: DomainName, mailbox_type: str, duration_months: int
+    ) -> bool | None:
+        for quota in await self.slot_quotas(access):
+            if quota.mailbox_type != mailbox_type:
+                continue
+            count = quota.monthly if duration_months == 1 else quota.annually
+            if count.total is None or count.used is None:
+                return None
+            return count.total > count.used
+        return False
+
+    async def create_mailbox(self, access: GandiAccess, mailbox: NewMailbox) -> None:
+        body: dict[str, JsonValue] = {
+            "email": mailbox.address.value,
+            "config_name": mailbox.mailbox_type,
+            "password": mailbox.password.reveal(),
+            "duration_month": mailbox.duration_months,
+        }
+        if mailbox.aliases:
+            body["aliases"] = list(mailbox.aliases)
+        await self._send(access, "POST", endpoints.MAILBOXES, body)
+
+    async def update_mailbox(
+        self, access: GandiAccess, address: Address, change: MailboxChange
+    ) -> None:
+        body = change_body(change, "activated")
+        await self._send(access, "PATCH", endpoints.mailbox(address.value), body)
+
+    async def delete_mailbox(self, access: GandiAccess, address: Address) -> None:
+        await self._send(access, "DELETE", endpoints.mailbox(address.value))
+
+    async def create_forward(
+        self, access: GandiAccess, source: Address, destinations: tuple[str, ...]
+    ) -> None:
+        body: JsonValue = {"source": source.value, "destinations": list(destinations)}
+        await self._send(access, "POST", endpoints.FORWARDS, body)
+
+    async def update_forward(
+        self, access: GandiAccess, source: Address, destinations: tuple[str, ...]
+    ) -> None:
+        body: JsonValue = {"destinations": list(destinations)}
+        await self._send(access, "PUT", endpoints.forward(source.value), body)
+
+    async def delete_forward(self, access: GandiAccess, source: Address) -> None:
+        await self._send(access, "DELETE", endpoints.forward(source.value))
+
+    async def validate_dns(
+        self, access: GandiAccess, domain: DomainName, records: tuple[str, ...]
+    ) -> None:
+        body: JsonValue = {"records_to_validate": list(records)}
+        await self._send(access, "POST", endpoints.validation(domain.value), body)
+
+    @property
+    def renewal_dry_run(self) -> bool:
+        return True
+
+    async def renew_mailbox(
+        self,
+        access: GandiAccess,
+        address: Address,
+        duration_months: int,
+        organization: OrganizationId | None,
+        *,
+        dry_run: bool = False,
+    ) -> GandiResponse:
+        return await access.client.request(
+            access.environment,
+            access.token,
+            "POST",
+            endpoints.renewal(address.value),
+            query=_sharing(organization),
+            body={"duration": duration_months},
+            dry_run=dry_run,
+        )
+
+    async def purchase_slots(
+        self, access: GandiAccess, order: SlotOrder, organization: OrganizationId | None
+    ) -> GandiResponse:
+        body: JsonValue = {
+            "config_name": order.mailbox_type,
+            "duration_month": order.duration_months,
+            "quantity": order.quantity,
+            "autorenew": order.autorenew,
+        }
+        return await access.client.request(
+            access.environment,
+            access.token,
+            "POST",
+            endpoints.PRODUCTS,
+            query=_sharing(organization),
+            body=body,
+        )
+
+    async def _send(
+        self, access: GandiAccess, method: str, path: tuple[str, ...], body: JsonValue = None
+    ) -> GandiResponse:
+        return await access.client.request(
+            access.environment, access.token, method, path, body=body
+        )
 
     async def _get(
         self,

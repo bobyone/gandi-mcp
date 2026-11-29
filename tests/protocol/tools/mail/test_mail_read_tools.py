@@ -38,6 +38,7 @@ from gandi_mcp.mail.views.mail_app_view import MailAppView
 from gandi_mcp.mail.views.mail_model_view import MailModelView
 from gandi_mcp.operations.mail.mail_read_factory import MailReadFactory
 from gandi_mcp.operations.mail.mail_services import MailServices
+from gandi_mcp.operations.mail.mail_write_factory import MailWriteFactory
 from gandi_mcp.operations.operation_executor import OperationExecutor
 from gandi_mcp.protocol.app.app_resource import register_app_resource
 from gandi_mcp.protocol.app.mail_app_tools import MailAppTools
@@ -134,7 +135,12 @@ async def setup() -> Setup:
     modules = [MailReadTools(model_runner, MailReadFactory(accounts, services, MailModelView()))]
     app_modules = [
         AppResource(),
-        MailAppTools(app_runner, tools, MailReadFactory(accounts, services, MailAppView())),
+        MailAppTools(
+            app_runner,
+            tools,
+            MailReadFactory(accounts, services, MailAppView()),
+            MailWriteFactory(accounts, services),
+        ),
     ]
     server = create_server("1.0.0", modules, app_modules=app_modules)
     return Setup(server, accounts, gandi, secrets)

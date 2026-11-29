@@ -1,9 +1,9 @@
 ---
 name: gandi-mcp-manage-mail
-description: Look up the Gandi mail of a domain with gandi-mcp - its mail offer (legacy Email API or current Mailbox API), DNS validation or antispam and DKIM settings, mailboxes, a mailbox by its mail reference, mail forwards, mailbox slots, mailbox prices and the slot quota. Use when the user asks about their Gandi mailboxes, email forwarding, mailbox slots or mailbox prices.
+description: Look up and change the Gandi mail of a domain with gandi-mcp - its mail offer (legacy Email API or current Mailbox API), DNS validation or antispam and DKIM settings, mailboxes (create, aliases, responder, automatic renewal, password, delete, purge, renew), mail forwards (create, change, delete), mailbox slots (buy, refund), mailbox prices and the slot quota. Use when the user asks about, or wants to change, their Gandi mailboxes, email forwarding, autoresponders, mailbox slots or mailbox prices.
 ---
 
-# Look up the Gandi mail
+# Look up and change the Gandi mail
 
 Use the gandi-mcp `mail_*` tools; never call the Gandi API yourself. Every tool
 takes an optional `account` (the default account when omitted): call
@@ -53,3 +53,48 @@ Gandi app (`open_gandi_app`, "Mailboxes" screen when available).
      references are specific to the account;
    - an operation missing from the offer: explain that the other offer provides
      it.
+7. **Changes** (refused on a read-only account). Designate a mailbox or a mail
+   forward by its reference: list them first, with the same `account` as the
+   change. The same mailbox has a different reference under each account, even
+   on the same Gandi organization, so list again after switching accounts (for
+   example from a read-only to a write account). Never ask the user for an
+   address, a password, aliases, destinations or a responder message, and never
+   pass one to a tool: the user types them on the local confirmation page, which
+   also names the mailbox concerned. When a tool returns
+   `confirmation_pending`, tell the user to answer on the page, then call the
+   same tool again with the same arguments and the `confirmation_id`.
+   - **create a mailbox**: `mail_mailbox_create` with the domain, the
+     `mailbox_type` (see `mail_slots` or `mail_products`) and, on the current
+     offer, `duration_months` (1 or 12, the paid period of the free slot to
+     use). "No free slot" means: buy one with `mail_slot_purchase` (current
+     offer, when listed; otherwise at Gandi) or delete a mailbox of that type. The result gives the new
+     mailbox reference; Gandi creates it in the background;
+   - **aliases**: `mail_mailbox_aliases_set` replaces them all;
+   - **responder**: `mail_mailbox_responder_set` with `activated`, and optional
+     `starts_at` and `ends_at` (ISO 8601, UTC when no offset); the message is
+     typed on the page;
+   - **automatic renewal**: `mail_mailbox_autorenew_set` with `activated` and,
+     to turn it on, `duration_months` (1 or 12); it is not confirmed;
+   - **password**: `mail_mailbox_password_set`;
+   - **delete**: `mail_mailbox_delete` (for good, with all the messages; the
+     slot becomes free). **Purge** (legacy offer): `mail_mailbox_purge` deletes
+     the messages and keeps the mailbox. Make sure the user means it before
+     calling them;
+   - **mail forwards**: `mail_forward_create`, `mail_forward_update` (replaces
+     the destinations), `mail_forward_delete`;
+   - **DNS validation** (current offer): `mail_dns_validate`, then read the
+     result with `mail_domain` a little later;
+   - **mail settings** (legacy offer): `mail_settings_set` with `antispam`
+     and/or `dkim` (`active` or `inactive`);
+8. **Orders** (current offer only; the price is shown on the confirmation
+   page, ADR 7). They are listed only when the `features.mail_orders` flag is
+   on (ADR 23); otherwise, send the user to the Gandi administration to renew
+   or buy. `mail_mailbox_renew` (1 or 12 months) and
+   `mail_slot_purchase` (`mailbox_type`, `duration_months`, `quantity`,
+   `autorenew`), with an optional `paying_organization`. On the legacy offer,
+   Gandi gives no price: send the user to the Gandi administration. A free,
+   refundable slot of the legacy offer is given back with `mail_slot_refund`
+   (its numeric identifier from `mail_slots`).
+9. **The Gandi app**: when the client renders the MCP App and its "Mailboxes"
+   screen is available, the user sees the addresses and makes these changes
+   there directly.

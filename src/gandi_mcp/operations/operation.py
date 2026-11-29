@@ -61,6 +61,15 @@ class Operation(ABC):
         """
         return ()
 
+    @property
+    def private_description(self) -> bool:
+        """Whether :meth:`describe` shows private data, such as an address (ADR 22).
+
+        Its confirmation is then only asked outside the model (the local page).
+        False by default.
+        """
+        return False
+
     def confirmation_option(self) -> ConfirmationOption | None:
         """A yes or no choice offered with the confirmation, or ``None`` (default).
 
@@ -73,7 +82,8 @@ class Operation(ABC):
     ) -> None:
         """Read what the confirmation must describe, before :meth:`describe`.
 
-        Called by the executor before asking a confirmation, never on resume; it must
+        Called by the executor before asking a confirmation, never on resume (the
+        order executor calls it on every call, before the quote); it must
         not change anything. Does nothing by default (ADR 14).
 
         Raises:

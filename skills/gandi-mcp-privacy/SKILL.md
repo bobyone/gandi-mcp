@@ -29,8 +29,12 @@ Key facts:
   record); long values are withheld from the model;
 - mail addresses (mailboxes, aliases, forwards and their destinations) and
   responder messages never reach the model: it sees mail references
-  (`mbx-...`, `fwd-...`); the app shows the addresses to the user only; a
-  random key without any address is kept in the keyring for the references;
+  (`mbx-...`, `fwd-...`); the confirmation pages and the app show the
+  addresses to the user only; a random key without any address is kept in the
+  keyring for the references;
+- when the user changes their mail, the addresses, mailbox passwords, aliases,
+  destinations and responder messages are typed on the local confirmation page
+  or in the app, sent to Gandi only and never stored;
 - the secret of a TSIG key never reaches the model; a file holding it is
   readable by its owner only (macOS, Linux);
 - tool results are sent to the provider of the user's AI model.

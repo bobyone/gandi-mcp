@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 01:11+0100\n"
+"POT-Creation-Date: 2026-11-29 08:53+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: nl\n"
@@ -23,6 +23,10 @@ msgid "A contact field is missing or badly formed: correct the contact."
 msgstr "Een contactveld ontbreekt of is onjuist: corrigeer het contact."
 
 # needs-review
+msgid "A destination is not a valid email address: check each line."
+msgstr "Een bestemming is geen geldig e-mailadres: controleer elke regel."
+
+# needs-review
 msgid "A value is out of its allowed range or format: correct it."
 msgstr "Een waarde valt buiten het toegestane bereik of formaat: corrigeer deze."
 
@@ -35,6 +39,18 @@ msgstr ""
 "gewijzigd. Vraag de bewerking opnieuw aan."
 
 # needs-review
+msgid "Address of the mailbox, the part before the @"
+msgstr "Adres van de mailbox, het deel vóór de @"
+
+# needs-review
+msgid "Address to forward, the part before the @"
+msgstr "Door te sturen adres, het deel vóór de @"
+
+# needs-review
+msgid "Aliases, one per line, the part before the @"
+msgstr "Aliassen, één per regel, het deel vóór de @"
+
+# needs-review
 msgid "An account already has this name: choose another name."
 msgstr "Er bestaat al een account met deze naam: kies een andere naam."
 
@@ -42,6 +58,10 @@ msgstr "Er bestaat al een account met deze naam: kies een andere naam."
 #, python-brace-format
 msgid "An account is already named {account}. Nothing was saved."
 msgstr "Er bestaat al een account met de naam {account}. Er is niets opgeslagen."
+
+# needs-review
+msgid "An alias is not a valid address part: check each line."
+msgstr "Een alias is geen geldig adresdeel: controleer elke regel."
 
 # needs-review
 msgid "An unexpected error occurred: nothing was changed."
@@ -90,6 +110,10 @@ msgid "Create a token in the Gandi administration"
 msgstr "Maak een token aan in het Gandi-beheer"
 
 # needs-review
+msgid "Destination addresses, one per line"
+msgstr "Bestemmingsadressen, één per regel"
+
+# needs-review
 #, python-brace-format
 msgid "Enter the Personal Access Token of the production account {account}."
 msgstr "Voer de Personal Access Token van het productieaccount {account} in."
@@ -127,6 +151,14 @@ msgstr "Gandi kon nu geen prijs geven: er is niets gekocht. Probeer het zo opnie
 # needs-review
 msgid "Gandi did not find this resource."
 msgstr "Gandi heeft deze resource niet gevonden."
+
+# needs-review
+msgid ""
+"Gandi gives no price for the orders of the legacy mail offer: renew or buy from the Gandi "
+"administration. Nothing was bought."
+msgstr ""
+"Gandi geeft geen prijs voor bestellingen van het oude mailaanbod: verleng of koop via het Gandi-"
+"beheer. Er is niets gekocht."
 
 # needs-review
 msgid "Gandi gives no price for this duration: choose another duration."
@@ -171,12 +203,32 @@ msgstr ""
 "een nieuwe pagina te openen en voer daarna een geldige token in."
 
 # needs-review
+msgid "Give at least one destination address."
+msgstr "Geef ten minste één bestemmingsadres op."
+
+# needs-review
+msgid "Mailbox password"
+msgstr "Mailboxwachtwoord"
+
+# needs-review
+msgid "Message of the responder"
+msgstr "Bericht van het automatische antwoord"
+
+# needs-review
 msgid "No Gandi account is configured: add one first."
 msgstr "Er is geen Gandi-account ingesteld: voeg er eerst een toe."
 
 # needs-review
 msgid "No account has this name: list the accounts to check the name."
 msgstr "Geen enkel account heeft deze naam: toon de accounts om de naam te controleren."
+
+# needs-review
+msgid ""
+"No free slot of this mailbox type can hold a new mailbox: buy one first (mail_slot_purchase), or "
+"delete a mailbox of this type. Nothing was changed."
+msgstr ""
+"Geen vrij slot van dit mailboxtype kan een nieuwe mailbox bevatten: koop er eerst een "
+"(mail_slot_purchase) of verwijder een mailbox van dit type. Er is niets gewijzigd."
 
 # needs-review
 msgid ""
@@ -265,6 +317,14 @@ msgstr ""
 "opnieuw."
 
 # needs-review
+msgid ""
+"The mailbox password has 8 to 200 characters, with at least one upper-case letter, three digits "
+"and one special character."
+msgstr ""
+"Het mailboxwachtwoord heeft 8 tot 200 tekens, met ten minste één hoofdletter, drie cijfers en één"
+" speciaal teken."
+
+# needs-review
 msgid "The operation conflicts with the current state of the resource at Gandi."
 msgstr "De bewerking is in conflict met de huidige status van de resource bij Gandi."
 
@@ -275,6 +335,22 @@ msgstr "De bewerking is geweigerd: er is niets gewijzigd."
 # needs-review
 msgid "The page to enter the token could not be opened in a browser."
 msgstr "De pagina om de token in te voeren kon niet in een browser worden geopend."
+
+# needs-review
+msgid "The password has 8 to 200 characters."
+msgstr "Het wachtwoord heeft 8 tot 200 tekens."
+
+# needs-review
+msgid "The password has at least one special character (neither a letter nor a digit)."
+msgstr "Het wachtwoord heeft ten minste één speciaal teken (geen letter of cijfer)."
+
+# needs-review
+msgid "The password has at least one upper-case letter."
+msgstr "Het wachtwoord heeft ten minste één hoofdletter."
+
+# needs-review
+msgid "The password has at least three digits."
+msgstr "Het wachtwoord heeft ten minste drie cijfers."
 
 # needs-review
 msgid "The preferences of gandi-mcp cannot be read or saved: check the preferences file."
@@ -301,6 +377,14 @@ msgid "The removal of this account was interrupted: remove the account again to 
 msgstr "Het verwijderen van dit account is onderbroken: verwijder het account opnieuw om het te voltooien."
 
 # needs-review
+msgid ""
+"The responder is badly formed: its dates are ISO 8601 dates, it ends after it starts, and it has "
+"a message when it is on."
+msgstr ""
+"Het automatische antwoord is onjuist: de datums zijn ISO 8601-datums, het eindigt na het begin en"
+" heeft een bericht als het aan staat."
+
+# needs-review
 msgid "The snapshot of the zone could not be taken: nothing was changed."
 msgstr "De snapshot van de zone kon niet worden gemaakt: er is niets gewijzigd."
 
@@ -311,6 +395,11 @@ msgstr "De token van dit account ontbreekt in de sleutelbos: vervang de token va
 # needs-review
 msgid "The value asked on the confirmation page is missing: nothing was changed."
 msgstr "De op de bevestigingspagina gevraagde waarde ontbreekt: er is niets gewijzigd."
+
+# needs-review
+#, python-brace-format
+msgid "There are too many lines: {max} at most."
+msgstr "Er zijn te veel regels: hoogstens {max}."
 
 # needs-review
 msgid "This account cannot use this organization: list its organizations to choose one."
@@ -339,6 +428,14 @@ msgid ""
 msgstr ""
 "Dit account is intussen vervangen of naar een andere omgeving verplaatst: er is niets gewijzigd, "
 "controleer het account en probeer het opnieuw."
+
+# needs-review
+msgid ""
+"This address is already used in the domain by a mailbox or a mail forward: choose another one. "
+"Nothing was changed."
+msgstr ""
+"Dit adres wordt in het domein al gebruikt door een mailbox of een maildoorsturing: kies een "
+"ander. Er is niets gewijzigd."
 
 # needs-review
 msgid "This confirmation is unknown, already used or for another operation: nothing was changed."
@@ -389,6 +486,10 @@ msgid "This is not a valid Personal Access Token: copy it again from the Gandi a
 msgstr "Dit is geen geldige Personal Access Token: kopieer deze opnieuw uit het Gandi-beheer."
 
 # needs-review
+msgid "This is not a valid address part: use letters, digits, dots or dashes."
+msgstr "Dit is geen geldig adresdeel: gebruik letters, cijfers, punten of streepjes."
+
+# needs-review
 msgid "This is not an organization identifier: use one returned by the list of organizations."
 msgstr "Dit is geen organisatie-ID: gebruik er een die de lijst met organisaties teruggeeft."
 
@@ -415,6 +516,12 @@ msgstr ""
 # needs-review
 msgid "This request was refused. Nothing was changed."
 msgstr "Dit verzoek is geweigerd. Er is niets gewijzigd."
+
+# needs-review
+msgid "This slot cannot be refunded: it is used, unknown, or past its refund delay. Nothing was changed."
+msgstr ""
+"Dit slot kan niet worden terugbetaald: het is in gebruik, onbekend of de terugbetalingstermijn is"
+" verstreken. Er is niets gewijzigd."
 
 # needs-review
 msgid "This tool can only be used from the Gandi app."
@@ -448,6 +555,20 @@ msgstr "schrijfbewerkingen toestaan op het account {account}"
 
 # needs-review
 #, python-brace-format
+msgid "buy {count} {mailbox_type} mailbox slot paid by the month, for {price}"
+msgid_plural "buy {count} {mailbox_type} mailbox slots paid by the month, for {price}"
+msgstr[0] "mailboxslots {mailbox_type} per maand betaald kopen (aantal: {count}), voor {price}"
+msgstr[1] "mailboxslots {mailbox_type} per maand betaald kopen (aantal: {count}), voor {price}"
+
+# needs-review
+#, python-brace-format
+msgid "buy {count} {mailbox_type} mailbox slot paid for 12 months, for {price}"
+msgid_plural "buy {count} {mailbox_type} mailbox slots paid for 12 months, for {price}"
+msgstr[0] "mailboxslots {mailbox_type} voor 12 maanden betaald kopen (aantal: {count}), voor {price}"
+msgstr[1] "mailboxslots {mailbox_type} voor 12 maanden betaald kopen (aantal: {count}), voor {price}"
+
+# needs-review
+#, python-brace-format
 msgid "change the owner details of {domain}"
 msgstr "de gegevens van de houder van {domain} wijzigen"
 
@@ -462,8 +583,32 @@ msgstr ""
 
 # needs-review
 #, python-brace-format
+msgid "change the password of the mailbox {address}"
+msgstr "het wachtwoord van de mailbox {address} wijzigen"
+
+# needs-review
+#, python-brace-format
+msgid "create a mail forward in the domain {domain}, as typed below"
+msgstr "een maildoorsturing in het domein {domain} aanmaken, zoals hieronder ingevoerd"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"create a {mailbox_type} mailbox in the domain {domain}, with the address and the password typed "
+"below"
+msgstr ""
+"een mailbox {mailbox_type} in het domein {domain} aanmaken, met het adres en het wachtwoord die "
+"hieronder zijn ingevoerd"
+
+# needs-review
+#, python-brace-format
 msgid "decline the transfer of {domain} to another registrar"
 msgstr "de verhuizing van {domain} naar een andere registrar weigeren"
+
+# needs-review
+#, python-brace-format
+msgid "delete all the messages of the mailbox {address}, for good; it is kept"
+msgstr "alle berichten van de mailbox {address} definitief verwijderen; de mailbox blijft bestaan"
 
 # needs-review
 #, python-brace-format
@@ -484,6 +629,16 @@ msgstr "het domein {domain} verwijderen: het gaat definitief verloren"
 #, python-brace-format
 msgid "delete the glue record {host} of {domain}"
 msgstr "het glue-record {host} van {domain} verwijderen"
+
+# needs-review
+#, python-brace-format
+msgid "delete the mail forward {address}"
+msgstr "de maildoorsturing {address} verwijderen"
+
+# needs-review
+#, python-brace-format
+msgid "delete the mailbox {address} and all its messages, for good; its slot becomes free"
+msgstr "de mailbox {address} en al zijn berichten definitief verwijderen; zijn slot komt vrij"
 
 # needs-review
 #, python-brace-format
@@ -523,6 +678,11 @@ msgstr "DNSSEC voor {domain} uitschakelen"
 #, python-brace-format
 msgid "dissociate the TSIG key {key} from the zone of {domain}"
 msgstr "de TSIG-sleutel {key} loskoppelen van de zone van {domain}"
+
+# needs-review
+#, python-brace-format
+msgid "give back the free slot {slot} of the domain {domain} for a refund"
+msgstr "het vrije slot {slot} van het domein {domain} teruggeven voor een terugbetaling"
 
 # needs-review
 #, python-brace-format
@@ -567,6 +727,16 @@ msgid ""
 msgstr ""
 "waarden van het {type}-record van {name} in de zone van {domain} verwijderen (verwijderd: "
 "{count}, over: {left}; als er geen over is, wordt het record verwijderd)"
+
+# needs-review
+#, python-brace-format
+msgid "renew the mailbox {address} for 12 months, for {price}"
+msgstr "de mailbox {address} met 12 maanden verlengen, voor {price}"
+
+# needs-review
+#, python-brace-format
+msgid "renew the mailbox {address} for one month, for {price}"
+msgstr "de mailbox {address} met één maand verlengen, voor {price}"
 
 # needs-review
 #, python-brace-format
@@ -623,6 +793,11 @@ msgstr "alle tags van {domain} vervangen"
 
 # needs-review
 #, python-brace-format
+msgid "replace the destinations of the mail forward {address} with the list typed below"
+msgstr "de bestemmingen van de maildoorsturing {address} vervangen door de hieronder ingevoerde lijst"
+
+# needs-review
+#, python-brace-format
 msgid "replace the nameservers of {domain}; a wrong list makes the domain unreachable"
 msgstr "de naamservers van {domain} vervangen; een verkeerde lijst maakt het domein onbereikbaar"
 
@@ -642,6 +817,13 @@ msgstr ""
 
 # needs-review
 #, python-brace-format
+msgid "replace the {count} alias of the mailbox {address} with the list typed below"
+msgid_plural "replace the {count} aliases of the mailbox {address} with the list typed below"
+msgstr[0] "de aliassen van de mailbox {address} (nu: {count}) vervangen door de hieronder ingevoerde lijst"
+msgstr[1] "de aliassen van de mailbox {address} (nu: {count}) vervangen door de hieronder ingevoerde lijst"
+
+# needs-review
+#, python-brace-format
 msgid "reset the authorization code of {domain}: the current code stops working"
 msgstr "de autorisatiecode van {domain} opnieuw instellen: de huidige code werkt dan niet meer"
 
@@ -649,6 +831,11 @@ msgstr "de autorisatiecode van {domain} opnieuw instellen: de huidige code werkt
 #, python-brace-format
 msgid "restore {domain}: {price} including taxes"
 msgstr "{domain} herstellen: {price} incl. belastingen"
+
+# needs-review
+#, python-brace-format
+msgid "set the antispam to {antispam} and DKIM to {dkim} for every mailbox of the domain {domain}"
+msgstr "antispam op {antispam} en DKIM op {dkim} zetten voor alle mailboxen van het domein {domain}"
 
 # needs-review
 #, python-brace-format
@@ -666,6 +853,11 @@ msgid "transfer {domain} to Gandi, with {count} year of renewal: {price} includi
 msgid_plural "transfer {domain} to Gandi, with {count} years of renewal: {price} including taxes"
 msgstr[0] "{domain} naar Gandi verhuizen, met {count} jaar verlenging: {price} incl. belastingen"
 msgstr[1] "{domain} naar Gandi verhuizen, met {count} jaar verlenging: {price} incl. belastingen"
+
+# needs-review
+#, python-brace-format
+msgid "turn on the responder of the mailbox {address}, with the message typed below"
+msgstr "het automatische antwoord van de mailbox {address} aanzetten, met het hieronder ingevoerde bericht"
 
 # needs-review
 #, python-brace-format

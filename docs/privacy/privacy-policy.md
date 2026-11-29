@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 # Privacy policy (draft)
 
 > Draft to be validated by a legal professional; not legal advice. Version
-> 0.7, 2026-11-29. **The [French version](privacy-policy.fr.md) is
+> 0.8, 2026-11-29. **The [French version](privacy-policy.fr.md) is
 > authoritative**; this English text and the other languages are
 > translations. It will be made accessible from the MCP App UI.
 >
@@ -58,8 +58,12 @@ organization) remain responsible for the data you process with it.
   their destinations, responder messages): read from Gandi when a tool needs
   it, never stored, and **never sent to the AI model**. The model sees an
   opaque mail reference instead of each address; the addresses are shown to
-  you alone in the app. A random key, which holds no address, is kept in your
-  keyring to compute these references.
+  you alone, on the confirmation pages and in the app. When you change your
+  mail, what is personal (the address of a new mailbox, its password, aliases,
+  destinations, a responder message) is typed by you on a local page or in the
+  app, sent to Gandi only, and never stored; a mailbox password is never shown
+  again. A random key, which holds no address, is kept in your keyring to
+  compute these references.
 - **The zone files you import**: read from the work directory and sent to
   Gandi only, to replace the records of the zone; the model only learns their
   name, size and number of records.

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 01:11+0100\n"
+"POT-Creation-Date: 2026-11-29 08:53+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ka\n"
@@ -23,6 +23,10 @@ msgid "A contact field is missing or badly formed: correct the contact."
 msgstr "კონტაქტის ველი აკლია ან არასწორია: შეასწორეთ კონტაქტი."
 
 # needs-review
+msgid "A destination is not a valid email address: check each line."
+msgstr "ადრესატი არ არის მოქმედი ელფოსტის მისამართი: შეამოწმეთ ყოველი სტრიქონი."
+
+# needs-review
 msgid "A value is out of its allowed range or format: correct it."
 msgstr "მნიშვნელობა დაშვებული დიაპაზონის ან ფორმატის მიღმაა: შეასწორეთ იგი."
 
@@ -35,6 +39,18 @@ msgstr ""
 "ოპერაცია ხელახლა."
 
 # needs-review
+msgid "Address of the mailbox, the part before the @"
+msgstr "საფოსტო ყუთის მისამართი, ნაწილი @-მდე"
+
+# needs-review
+msgid "Address to forward, the part before the @"
+msgstr "გადასამისამართებელი მისამართი, ნაწილი @-მდე"
+
+# needs-review
+msgid "Aliases, one per line, the part before the @"
+msgstr "ფსევდონიმები, თითო სტრიქონზე ერთი, ნაწილი @-მდე"
+
+# needs-review
 msgid "An account already has this name: choose another name."
 msgstr "ამ სახელით ანგარიში უკვე არსებობს: აირჩიეთ სხვა სახელი."
 
@@ -42,6 +58,10 @@ msgstr "ამ სახელით ანგარიში უკვე ა�
 #, python-brace-format
 msgid "An account is already named {account}. Nothing was saved."
 msgstr "ანგარიში სახელით {account} უკვე არსებობს. არაფერი შენახულა."
+
+# needs-review
+msgid "An alias is not a valid address part: check each line."
+msgstr "ფსევდონიმი არ არის მისამართის მოქმედი ნაწილი: შეამოწმეთ ყოველი სტრიქონი."
 
 # needs-review
 msgid "An unexpected error occurred: nothing was changed."
@@ -90,6 +110,10 @@ msgid "Create a token in the Gandi administration"
 msgstr "შექმენით ტოკენი Gandi-ის ადმინისტრირებაში"
 
 # needs-review
+msgid "Destination addresses, one per line"
+msgstr "ადრესატების მისამართები, თითო სტრიქონზე ერთი"
+
+# needs-review
 #, python-brace-format
 msgid "Enter the Personal Access Token of the production account {account}."
 msgstr "შეიყვანეთ სამუშაო ანგარიშის {account} Personal Access Token."
@@ -127,6 +151,14 @@ msgstr "Gandi-მ ახლა ფასის მოცემა ვერ შ�
 # needs-review
 msgid "Gandi did not find this resource."
 msgstr "Gandi-მ ეს რესურსი ვერ იპოვა."
+
+# needs-review
+msgid ""
+"Gandi gives no price for the orders of the legacy mail offer: renew or buy from the Gandi "
+"administration. Nothing was bought."
+msgstr ""
+"Gandi არ ასახელებს ფასს ძველი ფოსტის შეთავაზების შეკვეთებისთვის: განაახლეთ ან იყიდეთ Gandi-ის "
+"მართვის პანელიდან. არაფერი შეძენილა."
 
 # needs-review
 msgid "Gandi gives no price for this duration: choose another duration."
@@ -169,12 +201,32 @@ msgstr ""
 "და შეიყვანეთ სწორი ტოკენი."
 
 # needs-review
+msgid "Give at least one destination address."
+msgstr "მიუთითეთ ადრესატის ერთი მისამართი მაინც."
+
+# needs-review
+msgid "Mailbox password"
+msgstr "საფოსტო ყუთის პაროლი"
+
+# needs-review
+msgid "Message of the responder"
+msgstr "ავტოპასუხის შეტყობინება"
+
+# needs-review
 msgid "No Gandi account is configured: add one first."
 msgstr "Gandi-ის ანგარიში არ არის დაყენებული: ჯერ დაამატეთ ერთი."
 
 # needs-review
 msgid "No account has this name: list the accounts to check the name."
 msgstr "ამ სახელით ანგარიში არ არსებობს: სახელის შესამოწმებლად ნახეთ ანგარიშების სია."
+
+# needs-review
+msgid ""
+"No free slot of this mailbox type can hold a new mailbox: buy one first (mail_slot_purchase), or "
+"delete a mailbox of this type. Nothing was changed."
+msgstr ""
+"ამ ტიპის საფოსტო ყუთის არცერთ თავისუფალ ადგილს არ შეუძლია ახალი ყუთის მიღება: ჯერ იყიდეთ ერთი "
+"(mail_slot_purchase) ან წაშალეთ ამ ტიპის ყუთი. არაფერი შეცვლილა."
 
 # needs-review
 msgid ""
@@ -259,6 +311,14 @@ msgid "The keyring of the system is unavailable: unlock or install it, then try 
 msgstr "სისტემის გასაღებების საცავი მიუწვდომელია: განბლოკეთ ან დააინსტალირეთ და სცადეთ ხელახლა."
 
 # needs-review
+msgid ""
+"The mailbox password has 8 to 200 characters, with at least one upper-case letter, three digits "
+"and one special character."
+msgstr ""
+"საფოსტო ყუთის პაროლი შედგება 8-დან 200 სიმბოლომდე, მინიმუმ ერთი დიდი ასოთი, სამი ციფრით და ერთი "
+"სპეციალური სიმბოლოთი."
+
+# needs-review
 msgid "The operation conflicts with the current state of the resource at Gandi."
 msgstr "ოპერაცია ეწინააღმდეგება რესურსის მიმდინარე მდგომარეობას Gandi-ში."
 
@@ -269,6 +329,22 @@ msgstr "ოპერაცია უარყოფილია: არაფე
 # needs-review
 msgid "The page to enter the token could not be opened in a browser."
 msgstr "ტოკენის შესაყვანი გვერდის ბრაუზერში გახსნა ვერ მოხერხდა."
+
+# needs-review
+msgid "The password has 8 to 200 characters."
+msgstr "პაროლი შედგება 8-დან 200 სიმბოლომდე."
+
+# needs-review
+msgid "The password has at least one special character (neither a letter nor a digit)."
+msgstr "პაროლს აქვს მინიმუმ ერთი სპეციალური სიმბოლო (არც ასო, არც ციფრი)."
+
+# needs-review
+msgid "The password has at least one upper-case letter."
+msgstr "პაროლს აქვს მინიმუმ ერთი დიდი ასო."
+
+# needs-review
+msgid "The password has at least three digits."
+msgstr "პაროლს აქვს მინიმუმ სამი ციფრი."
 
 # needs-review
 msgid "The preferences of gandi-mcp cannot be read or saved: check the preferences file."
@@ -291,6 +367,14 @@ msgid "The removal of this account was interrupted: remove the account again to 
 msgstr "ამ ანგარიშის წაშლა შეწყდა: დასასრულებლად კვლავ წაშალეთ ანგარიში."
 
 # needs-review
+msgid ""
+"The responder is badly formed: its dates are ISO 8601 dates, it ends after it starts, and it has "
+"a message when it is on."
+msgstr ""
+"ავტოპასუხი არასწორადაა შედგენილი: მისი თარიღები ISO 8601 თარიღებია, ის მთავრდება დაწყების შემდეგ "
+"და ჩართულ მდგომარეობაში აქვს შეტყობინება."
+
+# needs-review
 msgid "The snapshot of the zone could not be taken: nothing was changed."
 msgstr "ზონის სნეპშოტის შექმნა ვერ მოხერხდა: არაფერი შეცვლილა."
 
@@ -301,6 +385,11 @@ msgstr "ამ ანგარიშის ტოკენი გასაღე
 # needs-review
 msgid "The value asked on the confirmation page is missing: nothing was changed."
 msgstr "დადასტურების გვერდზე მოთხოვნილი მნიშვნელობა აკლია: არაფერი შეცვლილა."
+
+# needs-review
+#, python-brace-format
+msgid "There are too many lines: {max} at most."
+msgstr "სტრიქონები ზედმეტად ბევრია: მაქსიმუმ {max}."
 
 # needs-review
 msgid "This account cannot use this organization: list its organizations to choose one."
@@ -329,6 +418,14 @@ msgid ""
 msgstr ""
 "ეს ანგარიში ამასობაში შეიცვალა ან სხვა გარემოში გადავიდა: არაფერი შეცვლილა, შეამოწმეთ ანგარიში და"
 " სცადეთ ხელახლა."
+
+# needs-review
+msgid ""
+"This address is already used in the domain by a mailbox or a mail forward: choose another one. "
+"Nothing was changed."
+msgstr ""
+"ეს მისამართი დომენში უკვე გამოიყენება საფოსტო ყუთის ან ფოსტის გადამისამართების მიერ: აირჩიეთ "
+"სხვა. არაფერი შეცვლილა."
 
 # needs-review
 msgid "This confirmation is unknown, already used or for another operation: nothing was changed."
@@ -377,6 +474,10 @@ msgid "This is not a valid Personal Access Token: copy it again from the Gandi a
 msgstr "ეს არ არის სწორი Personal Access Token: ხელახლა დააკოპირეთ Gandi-ის ადმინისტრირებიდან."
 
 # needs-review
+msgid "This is not a valid address part: use letters, digits, dots or dashes."
+msgstr "ეს არ არის მისამართის მოქმედი ნაწილი: გამოიყენეთ ასოები, ციფრები, წერტილები ან დეფისები."
+
+# needs-review
 msgid "This is not an organization identifier: use one returned by the list of organizations."
 msgstr "ეს არ არის ორგანიზაციის იდენტიფიკატორი: გამოიყენეთ ორგანიზაციების სიის მიერ დაბრუნებული ერთ-ერთი."
 
@@ -403,6 +504,12 @@ msgstr ""
 # needs-review
 msgid "This request was refused. Nothing was changed."
 msgstr "ეს მოთხოვნა უარყოფილია. არაფერი შეცვლილა."
+
+# needs-review
+msgid "This slot cannot be refunded: it is used, unknown, or past its refund delay. Nothing was changed."
+msgstr ""
+"ამ ადგილის თანხის დაბრუნებით დაბრუნება შეუძლებელია: ის დაკავებულია, უცნობია ან დაბრუნების ვადა "
+"გავიდა. არაფერი შეცვლილა."
 
 # needs-review
 msgid "This tool can only be used from the Gandi app."
@@ -434,6 +541,24 @@ msgstr "ჩაწერის ოპერაციების დაშვე�
 
 # needs-review
 #, python-brace-format
+msgid "buy {count} {mailbox_type} mailbox slot paid by the month, for {price}"
+msgid_plural "buy {count} {mailbox_type} mailbox slots paid by the month, for {price}"
+msgstr[0] ""
+"ყოველთვიურად გადახდილი {mailbox_type} საფოსტო ყუთის ადგილების ყიდვა (რაოდენობა: {count}) "
+"{price}-ად"
+msgstr[1] ""
+"ყოველთვიურად გადახდილი {mailbox_type} საფოსტო ყუთის ადგილების ყიდვა (რაოდენობა: {count}) "
+"{price}-ად"
+
+# needs-review
+#, python-brace-format
+msgid "buy {count} {mailbox_type} mailbox slot paid for 12 months, for {price}"
+msgid_plural "buy {count} {mailbox_type} mailbox slots paid for 12 months, for {price}"
+msgstr[0] "12 თვით გადახდილი {mailbox_type} საფოსტო ყუთის ადგილების ყიდვა (რაოდენობა: {count}) {price}-ად"
+msgstr[1] "12 თვით გადახდილი {mailbox_type} საფოსტო ყუთის ადგილების ყიდვა (რაოდენობა: {count}) {price}-ად"
+
+# needs-review
+#, python-brace-format
 msgid "change the owner details of {domain}"
 msgstr "{domain}-ის მფლობელის მონაცემების შეცვლა"
 
@@ -448,8 +573,30 @@ msgstr ""
 
 # needs-review
 #, python-brace-format
+msgid "change the password of the mailbox {address}"
+msgstr "საფოსტო ყუთის {address} პაროლის შეცვლა"
+
+# needs-review
+#, python-brace-format
+msgid "create a mail forward in the domain {domain}, as typed below"
+msgstr "ფოსტის გადამისამართების შექმნა დომენში {domain}, როგორც ქვემოთაა აკრეფილი"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"create a {mailbox_type} mailbox in the domain {domain}, with the address and the password typed "
+"below"
+msgstr "{mailbox_type} საფოსტო ყუთის შექმნა დომენში {domain}, ქვემოთ აკრეფილი მისამართითა და პაროლით"
+
+# needs-review
+#, python-brace-format
 msgid "decline the transfer of {domain} to another registrar"
 msgstr "{domain}-ის სხვა რეგისტრატორთან გადატანის უარყოფა"
+
+# needs-review
+#, python-brace-format
+msgid "delete all the messages of the mailbox {address}, for good; it is kept"
+msgstr "საფოსტო ყუთის {address} ყველა შეტყობინების სამუდამოდ წაშლა; ყუთი შენარჩუნდება"
 
 # needs-review
 #, python-brace-format
@@ -470,6 +617,16 @@ msgstr "დომენის {domain} წაშლა: ის სამუდ�
 #, python-brace-format
 msgid "delete the glue record {host} of {domain}"
 msgstr "{domain}-ის glue ჩანაწერის {host} წაშლა"
+
+# needs-review
+#, python-brace-format
+msgid "delete the mail forward {address}"
+msgstr "ფოსტის გადამისამართების {address} წაშლა"
+
+# needs-review
+#, python-brace-format
+msgid "delete the mailbox {address} and all its messages, for good; its slot becomes free"
+msgstr "საფოსტო ყუთის {address} და მისი ყველა შეტყობინების სამუდამოდ წაშლა; მისი ადგილი თავისუფლდება"
 
 # needs-review
 #, python-brace-format
@@ -509,6 +666,11 @@ msgstr "DNSSEC-ის გამორთვა {domain}-ისთვის"
 #, python-brace-format
 msgid "dissociate the TSIG key {key} from the zone of {domain}"
 msgstr "TSIG გასაღების {key} გამოყოფა {domain}-ის ზონისგან"
+
+# needs-review
+#, python-brace-format
+msgid "give back the free slot {slot} of the domain {domain} for a refund"
+msgstr "დომენის {domain} თავისუფალი ადგილის {slot} დაბრუნება თანხის ანაზღაურებით"
 
 # needs-review
 #, python-brace-format
@@ -553,6 +715,16 @@ msgid ""
 msgstr ""
 "მნიშვნელობების ამოღება {name}-ის {type} ჩანაწერიდან {domain}-ის ზონაში (ამოღებული: {count}, "
 "დარჩენილი: {left}; თუ არცერთი არ დარჩება, ჩანაწერი წაიშლება)"
+
+# needs-review
+#, python-brace-format
+msgid "renew the mailbox {address} for 12 months, for {price}"
+msgstr "საფოსტო ყუთის {address} განახლება 12 თვით, {price}-ად"
+
+# needs-review
+#, python-brace-format
+msgid "renew the mailbox {address} for one month, for {price}"
+msgstr "საფოსტო ყუთის {address} განახლება ერთი თვით, {price}-ად"
 
 # needs-review
 #, python-brace-format
@@ -609,6 +781,11 @@ msgstr "{domain}-ის ყველა ტეგის ჩანაცვლე
 
 # needs-review
 #, python-brace-format
+msgid "replace the destinations of the mail forward {address} with the list typed below"
+msgstr "ფოსტის გადამისამართების {address} ადრესატების ჩანაცვლება ქვემოთ აკრეფილი სიით"
+
+# needs-review
+#, python-brace-format
 msgid "replace the nameservers of {domain}; a wrong list makes the domain unreachable"
 msgstr "{domain}-ის სახელების სერვერების ჩანაცვლება; არასწორი სია დომენს მიუწვდომელს ხდის"
 
@@ -628,6 +805,13 @@ msgstr ""
 
 # needs-review
 #, python-brace-format
+msgid "replace the {count} alias of the mailbox {address} with the list typed below"
+msgid_plural "replace the {count} aliases of the mailbox {address} with the list typed below"
+msgstr[0] "საფოსტო ყუთის {address} ფსევდონიმების (ახლა: {count}) ჩანაცვლება ქვემოთ აკრეფილი სიით"
+msgstr[1] "საფოსტო ყუთის {address} ფსევდონიმების (ახლა: {count}) ჩანაცვლება ქვემოთ აკრეფილი სიით"
+
+# needs-review
+#, python-brace-format
 msgid "reset the authorization code of {domain}: the current code stops working"
 msgstr "{domain}-ის ავტორიზაციის კოდის გადაყენება: მიმდინარე კოდი აღარ იმუშავებს"
 
@@ -635,6 +819,11 @@ msgstr "{domain}-ის ავტორიზაციის კოდის გ
 #, python-brace-format
 msgid "restore {domain}: {price} including taxes"
 msgstr "{domain}-ის აღდგენა: {price} გადასახადების ჩათვლით"
+
+# needs-review
+#, python-brace-format
+msgid "set the antispam to {antispam} and DKIM to {dkim} for every mailbox of the domain {domain}"
+msgstr "ანტისპამის დაყენება {antispam}-ზე და DKIM-ის {dkim}-ზე დომენის {domain} ყველა საფოსტო ყუთისთვის"
 
 # needs-review
 #, python-brace-format
@@ -652,6 +841,11 @@ msgid "transfer {domain} to Gandi, with {count} year of renewal: {price} includi
 msgid_plural "transfer {domain} to Gandi, with {count} years of renewal: {price} including taxes"
 msgstr[0] "{domain}-ის გადატანა Gandi-ში {count} წლიანი განახლებით: {price} გადასახადების ჩათვლით"
 msgstr[1] "{domain}-ის გადატანა Gandi-ში {count} წლიანი განახლებით: {price} გადასახადების ჩათვლით"
+
+# needs-review
+#, python-brace-format
+msgid "turn on the responder of the mailbox {address}, with the message typed below"
+msgstr "საფოსტო ყუთის {address} ავტოპასუხის ჩართვა ქვემოთ აკრეფილი შეტყობინებით"
 
 # needs-review
 #, python-brace-format

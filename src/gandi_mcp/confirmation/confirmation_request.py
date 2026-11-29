@@ -41,6 +41,9 @@ class ConfirmationRequest:
         option: A yes or no choice offered with the confirmation (ADR 14), if any.
         validator: Checks the typed values before the confirmation is accepted, so
             that the page can ask again; ``None`` when any value suits.
+        private_description: Whether the description holds private data (an
+            address, ADR 22): only channels collecting private inputs, outside the
+            model, can show it.
     """
 
     subject: str
@@ -51,6 +54,7 @@ class ConfirmationRequest:
     inputs: tuple[ConfirmationInput, ...] = ()
     option: ConfirmationOption | None = None
     validator: InputValidator | None = field(default=None, compare=False, repr=False)
+    private_description: bool = False
 
     def __post_init__(self) -> None:
         if len(self.inputs) > MAX_INPUTS:

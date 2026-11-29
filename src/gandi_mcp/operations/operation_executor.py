@@ -84,6 +84,7 @@ class OperationExecutor:
                 inputs,
                 operation.confirmation_option(),
                 operation.validate_inputs,
+                operation.private_description,
             )
             decision = await self._confirmation.confirm(request, context, confirmation_id)
             if not decision.accepted:

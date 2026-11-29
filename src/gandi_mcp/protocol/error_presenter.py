@@ -55,11 +55,17 @@ from gandi_mcp.i18n.message import N_, Message
 from gandi_mcp.i18n.translator import Translator
 from gandi_mcp.livedns.exceptions import InvalidLiveDnsInputError, InvalidRecordError
 from gandi_mcp.mail.exceptions import (
+    AddressInUseError,
     InvalidAddressError,
+    InvalidMailboxPasswordError,
     InvalidMailInputError,
+    InvalidResponderError,
+    LegacyOrderUnavailableError,
     MailDomainNotFoundError,
     MailReferenceNotFoundError,
+    NoFreeSlotError,
     OfferOperationUnavailableError,
+    SlotNotRefundableError,
 )
 from gandi_mcp.operations.endpoint.exceptions import InvalidEndpointArgumentsError
 from gandi_mcp.operations.exceptions import DryRunRejectedError, PriceChangedError
@@ -71,6 +77,7 @@ from gandi_mcp.quotes.exceptions import (
     QuoteUnavailableError,
 )
 from gandi_mcp.secrets.exceptions import (
+    InvalidSecretValueError,
     InvalidTokenFormatError,
     SecretNotFoundError,
     SecretStoreError,
@@ -188,6 +195,30 @@ MAIL_REFERENCE = N_(
     "to get their references."
 )
 INVALID_ADDRESS = N_("This email address is not valid: check it.")
+ADDRESS_IN_USE = N_(
+    "This address is already used in the domain by a mailbox or a mail forward: choose "
+    "another one. Nothing was changed."
+)
+NO_FREE_SLOT = N_(
+    "No free slot of this mailbox type can hold a new mailbox: buy one first "
+    "(mail_slot_purchase), or delete a mailbox of this type. Nothing was changed."
+)
+SLOT_NOT_REFUNDABLE = N_(
+    "This slot cannot be refunded: it is used, unknown, or past its refund delay. "
+    "Nothing was changed."
+)
+INVALID_PASSWORD = N_(
+    "The mailbox password has 8 to 200 characters, with at least one upper-case letter, "
+    "three digits and one special character."
+)
+INVALID_RESPONDER = N_(
+    "The responder is badly formed: its dates are ISO 8601 dates, it ends after it starts, "
+    "and it has a message when it is on."
+)
+LEGACY_ORDER = N_(
+    "Gandi gives no price for the orders of the legacy mail offer: renew or buy from the "
+    "Gandi administration. Nothing was bought."
+)
 INTERNAL = N_("An unexpected error occurred: nothing was changed.")
 
 # Order matters: subclasses before their base classes.
@@ -238,10 +269,17 @@ MESSAGES: Mapping[type[Exception], Message] = {
     InvalidRecordError: INVALID_RECORD,
     InvalidLiveDnsInputError: INVALID_INPUT,
     MailDomainNotFoundError: NO_MAIL,
+    LegacyOrderUnavailableError: LEGACY_ORDER,
     OfferOperationUnavailableError: OFFER_OPERATION,
     MailReferenceNotFoundError: MAIL_REFERENCE,
+    AddressInUseError: ADDRESS_IN_USE,
+    NoFreeSlotError: NO_FREE_SLOT,
+    SlotNotRefundableError: SLOT_NOT_REFUNDABLE,
     InvalidAddressError: INVALID_ADDRESS,
+    InvalidMailboxPasswordError: INVALID_PASSWORD,
+    InvalidResponderError: INVALID_RESPONDER,
     InvalidMailInputError: INVALID_INPUT,
+    InvalidSecretValueError: INVALID_INPUT,
     OutsideWorkDirectoryError: OUTSIDE_WORK_DIRECTORY,
     FileExistsInWorkDirectoryError: FILE_EXISTS,
     WorkFileNotFoundError: FILE_NOT_FOUND,

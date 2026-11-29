@@ -54,6 +54,30 @@ class MailReferenceResolver:
             raise MailReferenceNotFoundError("no item of the domain has this mail reference")
         return found
 
+    async def in_use(self, access: GandiAccess, identity: str, address: Address) -> bool:
+        """Whether a mailbox or a mail forward of its domain has this address.
+
+        The domain is listed again for this check, so that it sees the latest
+        writes. An alias of a mailbox is not seen: Gandi refuses it as a conflict.
+
+        Raises:
+            MailDomainNotFoundError, GandiError: from the gateway.
+        """
+        self.forget(identity, address.domain)
+        for kind in MailReferenceKind:
+            reference = await self._codec.encode(identity, kind, address)
+            try:
+                await self.resolve(access, identity, address.domain, reference)
+            except MailReferenceNotFoundError:
+                continue
+            return True
+        return False
+
+    def forget(self, identity: str, domain: DomainName) -> None:
+        """Drop what was found for the domain, after a write changed it."""
+        for kind in MailReferenceKind:
+            self._known.pop((identity, domain.value, kind), None)
+
     async def _listed(
         self, access: GandiAccess, identity: str, domain: DomainName, kind: MailReferenceKind
     ) -> dict[MailReference, Address]:

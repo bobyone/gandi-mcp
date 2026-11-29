@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 01:11+0100\n"
+"POT-Creation-Date: 2026-11-29 08:53+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ga\n"
@@ -24,6 +24,10 @@ msgid "A contact field is missing or badly formed: correct the contact."
 msgstr "Tá réimse teagmhála in easnamh nó mícheart: ceartaigh an teagmháil."
 
 # needs-review
+msgid "A destination is not a valid email address: check each line."
+msgstr "Ní seoladh ríomhphoist bailí é ceann scríbe: seiceáil gach líne."
+
+# needs-review
 msgid "A value is out of its allowed range or format: correct it."
 msgstr "Tá luach lasmuigh dá raon nó dá fhormáid cheadaithe: ceartaigh é."
 
@@ -36,6 +40,18 @@ msgstr ""
 "rud. Iarr an oibríocht arís."
 
 # needs-review
+msgid "Address of the mailbox, the part before the @"
+msgstr "Seoladh an bhosca poist, an chuid roimh an @"
+
+# needs-review
+msgid "Address to forward, the part before the @"
+msgstr "Seoladh le cur ar aghaidh, an chuid roimh an @"
+
+# needs-review
+msgid "Aliases, one per line, the part before the @"
+msgstr "Ailiasanna, ceann amháin in aghaidh na líne, an chuid roimh an @"
+
+# needs-review
 msgid "An account already has this name: choose another name."
 msgstr "Tá cuntas leis an ainm seo ann cheana: roghnaigh ainm eile."
 
@@ -43,6 +59,10 @@ msgstr "Tá cuntas leis an ainm seo ann cheana: roghnaigh ainm eile."
 #, python-brace-format
 msgid "An account is already named {account}. Nothing was saved."
 msgstr "Tá cuntas darb ainm {account} ann cheana. Níor sábháladh aon rud."
+
+# needs-review
+msgid "An alias is not a valid address part: check each line."
+msgstr "Ní cuid bhailí de sheoladh é ailias: seiceáil gach líne."
 
 # needs-review
 msgid "An unexpected error occurred: nothing was changed."
@@ -91,6 +111,10 @@ msgid "Create a token in the Gandi administration"
 msgstr "Cruthaigh comhartha i riarachán Gandi"
 
 # needs-review
+msgid "Destination addresses, one per line"
+msgstr "Seoltaí cinn scríbe, ceann amháin in aghaidh na líne"
+
+# needs-review
 #, python-brace-format
 msgid "Enter the Personal Access Token of the production account {account}."
 msgstr "Iontráil an Personal Access Token don chuntas táirgeachta {account}."
@@ -132,6 +156,14 @@ msgstr ""
 # needs-review
 msgid "Gandi did not find this resource."
 msgstr "Níor aimsigh Gandi an acmhainn seo."
+
+# needs-review
+msgid ""
+"Gandi gives no price for the orders of the legacy mail offer: renew or buy from the Gandi "
+"administration. Nothing was bought."
+msgstr ""
+"Ní thugann Gandi praghas ar bith d’orduithe na seantairisceana ríomhphoist: athnuaigh nó "
+"ceannaigh ó riarachán Gandi. Níor ceannaíodh aon rud."
 
 # needs-review
 msgid "Gandi gives no price for this duration: choose another duration."
@@ -176,12 +208,33 @@ msgstr ""
 "gcúntóir leathanach nua a oscailt, ansin iontráil comhartha bailí."
 
 # needs-review
+msgid "Give at least one destination address."
+msgstr "Tabhair seoladh cinn scríbe amháin ar a laghad."
+
+# needs-review
+msgid "Mailbox password"
+msgstr "Pasfhocal an bhosca poist"
+
+# needs-review
+msgid "Message of the responder"
+msgstr "Teachtaireacht an fhreagróra"
+
+# needs-review
 msgid "No Gandi account is configured: add one first."
 msgstr "Níl aon chuntas Gandi cumraithe: cuir ceann leis ar dtús."
 
 # needs-review
 msgid "No account has this name: list the accounts to check the name."
 msgstr "Níl an t-ainm seo ar aon chuntas: liostaigh na cuntais chun an t-ainm a sheiceáil."
+
+# needs-review
+msgid ""
+"No free slot of this mailbox type can hold a new mailbox: buy one first (mail_slot_purchase), or "
+"delete a mailbox of this type. Nothing was changed."
+msgstr ""
+"Ní féidir le haon sliotán saor den chineál bosca poist seo bosca poist nua a choinneáil: "
+"ceannaigh ceann ar dtús (mail_slot_purchase), nó scrios bosca poist den chineál seo. Níor "
+"athraíodh aon rud."
 
 # needs-review
 msgid ""
@@ -268,6 +321,14 @@ msgid "The keyring of the system is unavailable: unlock or install it, then try 
 msgstr "Níl fáinne eochracha an chórais ar fáil: díghlasáil nó suiteáil é, ansin bain triail eile as."
 
 # needs-review
+msgid ""
+"The mailbox password has 8 to 200 characters, with at least one upper-case letter, three digits "
+"and one special character."
+msgstr ""
+"Tá idir 8 agus 200 carachtar i bpasfhocal an bhosca poist, le ceannlitir amháin, trí dhigit agus "
+"carachtar speisialta amháin ar a laghad."
+
+# needs-review
 msgid "The operation conflicts with the current state of the resource at Gandi."
 msgstr "Tagann an oibríocht salach ar staid reatha na hacmhainne ag Gandi."
 
@@ -278,6 +339,22 @@ msgstr "Diúltaíodh don oibríocht: níor athraíodh aon rud."
 # needs-review
 msgid "The page to enter the token could not be opened in a browser."
 msgstr "Níorbh fhéidir an leathanach chun an comhartha a iontráil a oscailt i mbrabhsálaí."
+
+# needs-review
+msgid "The password has 8 to 200 characters."
+msgstr "Tá idir 8 agus 200 carachtar sa phasfhocal."
+
+# needs-review
+msgid "The password has at least one special character (neither a letter nor a digit)."
+msgstr "Tá carachtar speisialta amháin ar a laghad sa phasfhocal (ní litir ná digit é)."
+
+# needs-review
+msgid "The password has at least one upper-case letter."
+msgstr "Tá ceannlitir amháin ar a laghad sa phasfhocal."
+
+# needs-review
+msgid "The password has at least three digits."
+msgstr "Tá trí dhigit ar a laghad sa phasfhocal."
 
 # needs-review
 msgid "The preferences of gandi-mcp cannot be read or saved: check the preferences file."
@@ -302,6 +379,14 @@ msgid "The removal of this account was interrupted: remove the account again to 
 msgstr "Cuireadh isteach ar bhaint an chuntais seo: bain an cuntas arís chun é a chríochnú."
 
 # needs-review
+msgid ""
+"The responder is badly formed: its dates are ISO 8601 dates, it ends after it starts, and it has "
+"a message when it is on."
+msgstr ""
+"Tá an freagróir míchumtha: is dátaí ISO 8601 a dhátaí, críochnaíonn sé tar éis dó tosú, agus "
+"bíonn teachtaireacht aige nuair atá sé ar siúl."
+
+# needs-review
 msgid "The snapshot of the zone could not be taken: nothing was changed."
 msgstr "Níorbh fhéidir griangraf den chrios a chruthú: níor athraíodh aon rud."
 
@@ -314,6 +399,11 @@ msgstr ""
 # needs-review
 msgid "The value asked on the confirmation page is missing: nothing was changed."
 msgstr "Tá an luach a iarradh ar an leathanach deimhnithe in easnamh: níor athraíodh aon rud."
+
+# needs-review
+#, python-brace-format
+msgid "There are too many lines: {max} at most."
+msgstr "Tá an iomarca línte ann: {max} ar a mhéad."
 
 # needs-review
 msgid "This account cannot use this organization: list its organizations to choose one."
@@ -344,6 +434,14 @@ msgid ""
 msgstr ""
 "Athsholáthraíodh an cuntas seo nó bogadh go timpeallacht eile é idir an dá linn: níor athraíodh "
 "aon rud, seiceáil an cuntas agus bain triail eile as."
+
+# needs-review
+msgid ""
+"This address is already used in the domain by a mailbox or a mail forward: choose another one. "
+"Nothing was changed."
+msgstr ""
+"Tá an seoladh seo in úsáid cheana féin san fhearann ag bosca poist nó ag atreorú ríomhphoist: "
+"roghnaigh ceann eile. Níor athraíodh aon rud."
 
 # needs-review
 msgid "This confirmation is unknown, already used or for another operation: nothing was changed."
@@ -396,6 +494,10 @@ msgid "This is not a valid Personal Access Token: copy it again from the Gandi a
 msgstr "Ní Personal Access Token bailí é seo: cóipeáil arís é ó riarachán Gandi."
 
 # needs-review
+msgid "This is not a valid address part: use letters, digits, dots or dashes."
+msgstr "Ní cuid bhailí de sheoladh í seo: úsáid litreacha, digití, poncanna nó fleiscíní."
+
+# needs-review
 msgid "This is not an organization identifier: use one returned by the list of organizations."
 msgstr "Ní aitheantóir eagraíochta é seo: úsáid ceann a thugann liosta na n-eagraíochtaí ar ais."
 
@@ -422,6 +524,12 @@ msgstr ""
 # needs-review
 msgid "This request was refused. Nothing was changed."
 msgstr "Diúltaíodh don iarratas seo. Níor athraíodh aon rud."
+
+# needs-review
+msgid "This slot cannot be refunded: it is used, unknown, or past its refund delay. Nothing was changed."
+msgstr ""
+"Ní féidir aisíoc a fháil ar an sliotán seo: tá sé in úsáid, anaithnid, nó thar a thréimhse "
+"aisíoca. Níor athraíodh aon rud."
 
 # needs-review
 msgid "This tool can only be used from the Gandi app."
@@ -453,6 +561,46 @@ msgstr "oibríochtaí scríbhneoireachta a cheadú ar an gcuntas {account}"
 
 # needs-review
 #, python-brace-format
+msgid "buy {count} {mailbox_type} mailbox slot paid by the month, for {price}"
+msgid_plural "buy {count} {mailbox_type} mailbox slots paid by the month, for {price}"
+msgstr[0] ""
+"sliotáin bhosca poist {mailbox_type} a íoctar in aghaidh na míosa a cheannach (líon: {count}), ar"
+" {price}"
+msgstr[1] ""
+"sliotáin bhosca poist {mailbox_type} a íoctar in aghaidh na míosa a cheannach (líon: {count}), ar"
+" {price}"
+msgstr[2] ""
+"sliotáin bhosca poist {mailbox_type} a íoctar in aghaidh na míosa a cheannach (líon: {count}), ar"
+" {price}"
+msgstr[3] ""
+"sliotáin bhosca poist {mailbox_type} a íoctar in aghaidh na míosa a cheannach (líon: {count}), ar"
+" {price}"
+msgstr[4] ""
+"sliotáin bhosca poist {mailbox_type} a íoctar in aghaidh na míosa a cheannach (líon: {count}), ar"
+" {price}"
+
+# needs-review
+#, python-brace-format
+msgid "buy {count} {mailbox_type} mailbox slot paid for 12 months, for {price}"
+msgid_plural "buy {count} {mailbox_type} mailbox slots paid for 12 months, for {price}"
+msgstr[0] ""
+"sliotáin bhosca poist {mailbox_type} a íoctar ar feadh 12 mhí a cheannach (líon: {count}), ar "
+"{price}"
+msgstr[1] ""
+"sliotáin bhosca poist {mailbox_type} a íoctar ar feadh 12 mhí a cheannach (líon: {count}), ar "
+"{price}"
+msgstr[2] ""
+"sliotáin bhosca poist {mailbox_type} a íoctar ar feadh 12 mhí a cheannach (líon: {count}), ar "
+"{price}"
+msgstr[3] ""
+"sliotáin bhosca poist {mailbox_type} a íoctar ar feadh 12 mhí a cheannach (líon: {count}), ar "
+"{price}"
+msgstr[4] ""
+"sliotáin bhosca poist {mailbox_type} a íoctar ar feadh 12 mhí a cheannach (líon: {count}), ar "
+"{price}"
+
+# needs-review
+#, python-brace-format
 msgid "change the owner details of {domain}"
 msgstr "sonraí úinéara {domain} a athrú"
 
@@ -467,8 +615,32 @@ msgstr ""
 
 # needs-review
 #, python-brace-format
+msgid "change the password of the mailbox {address}"
+msgstr "pasfhocal an bhosca poist {address} a athrú"
+
+# needs-review
+#, python-brace-format
+msgid "create a mail forward in the domain {domain}, as typed below"
+msgstr "atreorú ríomhphoist a chruthú san fhearann {domain}, mar a clóscríobhadh thíos"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"create a {mailbox_type} mailbox in the domain {domain}, with the address and the password typed "
+"below"
+msgstr ""
+"bosca poist {mailbox_type} a chruthú san fhearann {domain}, leis an seoladh agus an pasfhocal a "
+"clóscríobhadh thíos"
+
+# needs-review
+#, python-brace-format
 msgid "decline the transfer of {domain} to another registrar"
 msgstr "diúltú d'aistriú {domain} chuig cláraitheoir eile"
+
+# needs-review
+#, python-brace-format
+msgid "delete all the messages of the mailbox {address}, for good; it is kept"
+msgstr "gach teachtaireacht sa bhosca poist {address} a scriosadh go buan; coimeádtar an bosca poist"
 
 # needs-review
 #, python-brace-format
@@ -489,6 +661,18 @@ msgstr "an fearann {domain} a scriosadh: caillfear go deo é"
 #, python-brace-format
 msgid "delete the glue record {host} of {domain}"
 msgstr "taifead glue {host} de {domain} a scriosadh"
+
+# needs-review
+#, python-brace-format
+msgid "delete the mail forward {address}"
+msgstr "an t-atreorú ríomhphoist {address} a scriosadh"
+
+# needs-review
+#, python-brace-format
+msgid "delete the mailbox {address} and all its messages, for good; its slot becomes free"
+msgstr ""
+"an bosca poist {address} agus a theachtaireachtaí go léir a scriosadh go buan; éiríonn a shliotán"
+" saor"
 
 # needs-review
 #, python-brace-format
@@ -528,6 +712,11 @@ msgstr "DNSSEC a dhíchumasú do {domain}"
 #, python-brace-format
 msgid "dissociate the TSIG key {key} from the zone of {domain}"
 msgstr "an eochair TSIG {key} a dhícheangal ó chrios {domain}"
+
+# needs-review
+#, python-brace-format
+msgid "give back the free slot {slot} of the domain {domain} for a refund"
+msgstr "an sliotán saor {slot} den fhearann {domain} a thabhairt ar ais ar aisíoc"
 
 # needs-review
 #, python-brace-format
@@ -575,6 +764,16 @@ msgid ""
 msgstr ""
 "luachanna a bhaint as an taifead {type} de {name} i gcrios {domain} (bainte: {count}, fágtha: "
 "{left}; mura bhfuil aon cheann fágtha, scriostar an taifead)"
+
+# needs-review
+#, python-brace-format
+msgid "renew the mailbox {address} for 12 months, for {price}"
+msgstr "an bosca poist {address} a athnuachan ar feadh 12 mhí, ar {price}"
+
+# needs-review
+#, python-brace-format
+msgid "renew the mailbox {address} for one month, for {price}"
+msgstr "an bosca poist {address} a athnuachan ar feadh míosa, ar {price}"
 
 # needs-review
 #, python-brace-format
@@ -634,6 +833,13 @@ msgstr "gach clib de {domain} a athsholáthar"
 
 # needs-review
 #, python-brace-format
+msgid "replace the destinations of the mail forward {address} with the list typed below"
+msgstr ""
+"cinn scríbe an atreoraithe ríomhphoist {address} a athsholáthar leis an liosta a clóscríobhadh "
+"thíos"
+
+# needs-review
+#, python-brace-format
 msgid "replace the nameservers of {domain}; a wrong list makes the domain unreachable"
 msgstr "freastalaithe ainmneacha {domain} a athsholáthar; fágann liosta mícheart an fearann gan rochtain"
 
@@ -653,6 +859,26 @@ msgstr ""
 
 # needs-review
 #, python-brace-format
+msgid "replace the {count} alias of the mailbox {address} with the list typed below"
+msgid_plural "replace the {count} aliases of the mailbox {address} with the list typed below"
+msgstr[0] ""
+"ailiasanna an bhosca poist {address} (anois: {count}) a athsholáthar leis an liosta a "
+"clóscríobhadh thíos"
+msgstr[1] ""
+"ailiasanna an bhosca poist {address} (anois: {count}) a athsholáthar leis an liosta a "
+"clóscríobhadh thíos"
+msgstr[2] ""
+"ailiasanna an bhosca poist {address} (anois: {count}) a athsholáthar leis an liosta a "
+"clóscríobhadh thíos"
+msgstr[3] ""
+"ailiasanna an bhosca poist {address} (anois: {count}) a athsholáthar leis an liosta a "
+"clóscríobhadh thíos"
+msgstr[4] ""
+"ailiasanna an bhosca poist {address} (anois: {count}) a athsholáthar leis an liosta a "
+"clóscríobhadh thíos"
+
+# needs-review
+#, python-brace-format
 msgid "reset the authorization code of {domain}: the current code stops working"
 msgstr "cód údaraithe {domain} a athshocrú: stopfaidh an cód reatha ag obair"
 
@@ -660,6 +886,13 @@ msgstr "cód údaraithe {domain} a athshocrú: stopfaidh an cód reatha ag obair
 #, python-brace-format
 msgid "restore {domain}: {price} including taxes"
 msgstr "{domain} a athchóiriú: {price} lena n-áirítear cánacha"
+
+# needs-review
+#, python-brace-format
+msgid "set the antispam to {antispam} and DKIM to {dkim} for every mailbox of the domain {domain}"
+msgstr ""
+"an frith-thurscar a shocrú ar {antispam} agus DKIM ar {dkim} do gach bosca poist san fhearann "
+"{domain}"
 
 # needs-review
 #, python-brace-format
@@ -680,6 +913,11 @@ msgstr[1] "{domain} a aistriú chuig Gandi, le hathnuachan {count} bhliain: {pri
 msgstr[2] "{domain} a aistriú chuig Gandi, le hathnuachan {count} bliana: {price} lena n-áirítear cánacha"
 msgstr[3] "{domain} a aistriú chuig Gandi, le hathnuachan {count} mbliana: {price} lena n-áirítear cánacha"
 msgstr[4] "{domain} a aistriú chuig Gandi, le hathnuachan {count} bliain: {price} lena n-áirítear cánacha"
+
+# needs-review
+#, python-brace-format
+msgid "turn on the responder of the mailbox {address}, with the message typed below"
+msgstr "freagróir an bhosca poist {address} a chur ar siúl, leis an teachtaireacht a clóscríobhadh thíos"
 
 # needs-review
 #, python-brace-format

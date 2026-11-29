@@ -122,7 +122,8 @@ A command: one Gandi call on behalf of an account (ADR 4).
 | `inputs()` | The `ConfirmationInput`s the user types with the confirmation, none by default: one `SecretInput` at most (ADR 11) and `PrivateInput`s with distinct keys (ADR 17); an operation asking for any is always confirmed. |
 | `validate_inputs(secret, private_values)` | The problems of the typed values (`LocalizedText`), none by default; the local page asks again while there are some, and the executor checks once more (ADR 17). |
 | `confirmation_option()` | `ConfirmationOption` offered with the confirmation, or `None` (default) (ADR 14). |
-| `prepare(client, environment, token)` | Reads what `describe()` needs (the effect of a change), before a confirmation is asked; never on resume, never a change. Does nothing by default; a Gandi error stops before any confirmation (ADR 14). |
+| `private_description` | Whether `describe()` holds private data, such as an address: the confirmation is then only asked on the local page (ADR 22). `False` by default. |
+| `prepare(client, environment, token)` | Reads what `describe()` needs (the effect of a change), before a confirmation is asked; never on resume (the `OrderExecutor` calls it on every call, before the quote), never a change. Does nothing by default; a Gandi error stops before any confirmation (ADR 14). |
 | `check(client, environment, token)` | Gandi dry run of the operation, or `None` (default) when Gandi offers none. |
 | `execute(client, environment, token, answer=None)` | Calls Gandi; `answer` (`ConfirmationAnswer`: `secret`, `option_chosen`, `private_values`) carries what the user gave with an accepted confirmation; raises `GandiError`. |
 
@@ -169,6 +170,9 @@ An `Operation` of category `billable` that only runs through the
 | `order(client, environment, token, quote, *, dry_run=False, answer=None)` | Sends the order with `sharing_id` when the quote has a paying organization; `answer` is the `ConfirmationAnswer` of the accepted confirmation. |
 | `describe()` | Its message takes a `price` parameter, filled by the executor. |
 
+The `OrderExecutor` calls `prepare` on every call, the resumed one included,
+before the quote: a mail order reads there what its quote needs (ADR 21).
+
 `OrderExecutor(accounts, secrets, client, confirmation, *, quotes, translator)`
 `.run(operation, account_name, context, confirmation_id=None,
 paying_organization=None)` applies algorithm G (ADR 7) and returns an
@@ -194,7 +198,8 @@ secret store and Gandi errors pass through.
 
 `ConfirmationService` tries its channels in order, skipping those that do not
 collect secrets when the request asks for one (ADR 11), and those that do not
-collect private inputs when it asks for some (ADR 17). Given a confirmation
+collect private inputs when it asks for some (ADR 17) or when its description
+is private (`private_description`, an address in it, ADR 22). Given a confirmation
 identifier, it resumes the pending confirmation instead
 (`PendingConfirmations`: accepted once, for the same subject, before its
 deadline, which also applies once it is accepted); the accepted decision
@@ -350,12 +355,30 @@ describes badly is skipped and counted in the log.
 | `mailbox(access, address)` | The `Mailbox` with its aliases and responder. |
 | `forwards(access, domain, page)` | `MailPage[MailForward]`. |
 | `slots(access, domain)` | The `MailboxSlot`s usable by the domain (the domain's on the legacy offer, the organization's on the current offer). |
+| `has_free_slot(access, domain, mailbox_type, duration_months)` | Whether a free slot of the type can hold a new mailbox; `None` when Gandi does not tell. |
+| `create_mailbox(access, mailbox)` | Creates a `NewMailbox` (address, type, password, aliases, paid period) in a free slot. |
+| `update_mailbox(access, address, change)` | Applies a `MailboxChange`: aliases, responder (`ResponderChange`), automatic renewal (`AutorenewChange`) or password; a part left `None` is kept. |
+| `delete_mailbox(access, address)` | Deletes a mailbox and its content; its slot becomes free. |
+| `create_forward`, `update_forward(access, source, destinations)`, `delete_forward(access, source)` | Writes a mail forward. |
 
 Capabilities of one offer only (`mail/capabilities/`), implemented by its
 gateway: `MailDomainListCapable.mail_domains(access)`,
 `ProductCatalogCapable.products(access)` (`MailboxProduct` with `ProductPrice`
-bands) and `SlotQuotaCapable.slot_quotas(access)` (`SlotQuota`), all on the
-current offer.
+bands), `SlotQuotaCapable.slot_quotas(access)` (`SlotQuota`),
+`DnsValidationCapable.validate_dns(access, domain, records)` (`dkim`, `spf`,
+`txt`) and `MailOrderCapable` (`renewal_dry_run`, `renew_mailbox(access,
+address, duration_months, organization, *, dry_run)`, `purchase_slots(access,
+order, organization)` with a `SlotOrder`), on the current offer;
+`PurgeCapable.purge_mailbox(access, address)`,
+`SlotRefundCapable.refund_slot(access, domain, slot_id)`
+(`SlotNotRefundableError` unless free and refundable) and
+`MailSettingsCapable.change_settings(access, domain, antispam, dkim)`, on the
+legacy offer. The values of the changes (`mail/changes/`) validate themselves:
+an automatic renewal lasts 1 or 12 months, a responder that is on has a message
+and ends after it starts, a slot order buys 1 to 100 slots for 1 or 12 months.
+`mailbox_password_policy.password_problems(password)` lists the rules a mailbox
+password breaks (8 to 200 characters, an upper-case letter, three digits, a
+special character).
 
 `MailOfferResolver.offer(access, domain)` tells the offer of a domain
 (`MailDomainNotFoundError` when none); `forget(access, domain)` drops it.
@@ -370,7 +393,9 @@ of an address for an account (`mbx-` or `fwd-` and 26 characters, ADR 20);
 `MailReferenceResolver(selector, codec).resolve(access, identity, domain,
 reference)` finds its address by listing the domain (50 pages of 100 at most),
 keeps it for the process, lists again once for an unknown reference and raises
-`MailReferenceNotFoundError` otherwise.
+`MailReferenceNotFoundError` otherwise. `forget(identity, domain)` drops what
+was found after a write; `in_use(access, identity, address)` tells whether a
+mailbox or a mail forward of the domain has the address, after listing it again.
 
 `MailView` renders entities for a tool result (template method):
 `MailModelView` shows no address nor message (references, counts, whether the
@@ -387,10 +412,50 @@ services, view)` builds them from tool arguments, with the identity of the
 account (its reference fingerprint) and the validated values; `MailServices`
 groups the selector, the codec and the resolver.
 
+`MailWrite` (`operations/mail/mail_write.py`) is the abstract write (template
+method): `prepare` and `execute` call `ready(access)` once, which reads what
+the change and its description need; `execute` calls `change(access, answer)`,
+then forgets the references of the domain; `describe()` shows `description`
+with the domain and the values given to `show`, and `private_description` is
+true (ADR 22). `MailTargetWrite` designates a mailbox or a mail forward by its
+reference (of the right kind), finds its address in `ready` and shows it;
+its result is the reference. The writes (`operations/mail/writes/`):
+
+| Write | Category | Typed on the local page (model tool) | Notes |
+| --- | --- | --- | --- |
+| `MailboxCreation` | write | local part, password (secret), aliases | Refused before the confirmation without a free slot (`NoFreeSlotError`); `AddressInUseError` for an address in use. |
+| `MailboxAliasesChange` | write | aliases (empty removes them all) | The description counts the current aliases. |
+| `MailboxResponderChange` | write | message, to turn it on | Dates from the tool; turning it off asks nothing. |
+| `MailboxAutorenewChange` | write | none | Not confirmed. |
+| `MailboxPasswordChange` | write | password (secret) | |
+| `MailboxDeletion`, `MailForwardDeletion` | destructive | none | |
+| `MailboxPurge` | destructive | none | Legacy offer (`PurgeCapable`). |
+| `MailForwardCreation` | write | local part of the source, destinations | `AddressInUseError` for a source in use. |
+| `MailForwardChange` | write | destinations | |
+| `SlotRefund` | destructive | none | Legacy offer; a numeric slot identifier. |
+| `DnsValidation` | write | none | Current offer; not confirmed. |
+| `MailSettingsChange` | destructive | none | Legacy offer; a setting not given keeps its value, read in `ready`; a `mixed` antispam must be given. |
+
+Each write given its private values (the App) asks no input and, as a plain
+write, no confirmation. `typed_values` checks the typed local parts, aliases
+(a `*` wildcard accepted) and destinations (1 to 100), so that the local page
+asks again.
+
+`MailOrder` (`operations/mail/orders/`) is a `BillableOperation` placed by the
+`MailOrderCapable` gateway (ADR 21): `prepare` refuses the legacy offer
+(`LegacyOrderUnavailableError`), then calls `ready(access)`; `order` calls
+`place(access, quote, *, dry_run)`. `MailboxRenewal` (1 or 12 months, dry run,
+private description) reads the address and the type of the mailbox;
+`SlotPurchase` buys a `SlotOrder`. `MailWriteFactory(accounts, services)`
+builds every write and order from tool arguments; its `*_given` builders take
+the private values of the App.
+
 Exceptions derive from `MailError`: `InvalidMailInputError` (with
 `InvalidAddressError`), `MailDomainNotFoundError`,
-`OfferOperationUnavailableError`, `MailReferenceNotFoundError`. Their messages
-never hold an address.
+`OfferOperationUnavailableError` (with `LegacyOrderUnavailableError`),
+`MailReferenceNotFoundError`, `AddressInUseError`, `NoFreeSlotError`,
+`SlotNotRefundableError`, and the invalid inputs `InvalidMailboxPasswordError`
+and `InvalidResponderError`. Their messages never hold an address.
 
 ### Zone changes: `gandi_mcp.operations.livedns.zone_change.ZoneChange`
 
@@ -438,6 +503,7 @@ Command line: `gandi-mcp [--config PATH] [--version]`.
 | `files.max_zone_file_size` | integer, 1024 to 16777216 | `1048576` | no | Largest zone file read for an import, in bytes. |
 | `content.max_free_input` | integer, 1 to 10000 | `280` | no | Longest free input or Gandi text passed to the model as is; longer Gandi texts are withheld. |
 | `files.work_directory` | path (`~` expanded) | `<user data directory>/gandi-mcp/files` | no | Work directory: the only directory where zone files and TSIG configuration samples are written (ADR 15). |
+| `features.mail_orders` | boolean | `false` | no | Feature flag: lists the mail orders `mail_mailbox_renew` and `mail_slot_purchase`, whose quote is not yet checked against what Gandi charges (ADR 23). |
 
 Behavior and limits:
 
@@ -747,12 +813,22 @@ Several matching bands with different prices (registration phases) raise
 `AmbiguousPriceError` instead of guessing.
 Prices are read as `Decimal` from their textual form.
 
+### Mail quotes: `gandi_mcp.mail.quotes`
+
+`MailQuoteRequest(mailbox_type, duration_months, quantity=1,
+paying_organization=None)` asks the price of slots or renewals of one mailbox
+type (ADR 21). `GandiMailQuoteProvider(client, catalog)` reads the products of
+the current offer (`ProductCatalogCapable`), takes the band of the type whose
+unit is the month (`month` or `m`) and which contains the duration, and
+multiplies its monthly prices by the duration and the quantity. No band raises
+`NoPriceForDurationError`; several different ones, `AmbiguousPriceError`.
+
 ### Mail gateways: `gandi_mcp.mail.gandi`
 
 | Implementation | Behavior and limits |
 | --- | --- |
-| `legacy.legacy_mail_gateway.LegacyMailGateway` | Email API (`/v5/email`, deprecated): `email/offers/{domain}` for the mail settings, `email/mailboxes/{domain}` (pages), a mailbox found by its login then read by its UUID (`email/mailboxes/{domain}/{id}`), `email/forwards/{domain}` (a bare local part is completed with the domain), `email/slots/{domain}`. No domain list. A free mailbox to convert gets the issue `to_convert`. |
-| `current.current_mail_gateway.CurrentMailGateway` | Mailbox API (`/v5/mailbox`): `mailbox/domains` (all pages, 20 at most, with the free slots), `mailbox/domains/{domain}` (DNS state and expected records), `mailbox/mailboxes?domain_part=` sorted by local part, `mailbox/mailboxes/{email}` (the `@` is encoded in the segment), `mailbox/forwards?search=` kept by the domain of their source (the total is dropped when some were not of the domain), `mailbox/slots` of the organization, `mailbox/products`, `mailbox/quotas`. A responder absent from a mailbox detail is off. The total of a list comes from `X-Total-Count`. |
+| `legacy.legacy_mail_gateway.LegacyMailGateway` | Email API (`/v5/email`, deprecated): `email/offers/{domain}` for the mail settings (`PATCH` with both `antispam` and `dkim`), `email/mailboxes/{domain}` (pages; `POST` creates with the `login`), a mailbox found by its login then read, changed (`PATCH`, responder flag `enabled`), deleted or purged (`.../contents`) by its UUID (`email/mailboxes/{domain}/{id}`), `email/forwards/{domain}` (a bare local part is completed with the domain; a forward is written by the local part of its source), `email/slots/{domain}` (a free slot is `inactive`; `DELETE email/slots/{domain}/{id}` refunds it). No domain list, no order (ADR 21). A free mailbox to convert gets the issue `to_convert`. |
+| `current.current_mail_gateway.CurrentMailGateway` | Mailbox API (`/v5/mailbox`): `mailbox/domains` (all pages, 20 at most, with the free slots), `mailbox/domains/{domain}` (DNS state and expected records), `mailbox/mailboxes?domain_part=` sorted by local part, `mailbox/mailboxes/{email}` (the `@` is encoded in the segment), `mailbox/forwards?search=` kept by the domain of their source (the total is dropped when some were not of the domain), `mailbox/slots` of the organization, `mailbox/products`, `mailbox/quotas`. A responder absent from a mailbox detail is off. The total of a list comes from `X-Total-Count`. Writes: `POST mailbox/mailboxes` (`email`, `config_name`, `password`, `duration_month`, `aliases`), `PATCH` and `DELETE mailbox/mailboxes/{email}` (responder flag `activated`), `POST`, `PUT` and `DELETE` of `mailbox/forwards[/{source}]` with the full address, `POST mailbox/domains/{domain}/validate` (`records_to_validate`); orders `POST mailbox/mailboxes/{email}/renew` (`duration`, dry run) and `POST mailbox/products` (`config_name`, `duration_month`, `quantity`, `autorenew`), with `sharing_id`. A free slot is told by the slot quota of its type and period (total above used). |
 | `gandi_mail_offer_resolver.GandiMailOfferResolver` | `email/offers/{domain}`: active with version 1 to 3 is the legacy offer, a later version the current one; otherwise `mailbox/domains/{domain}` known is the current offer; otherwise `MailDomainNotFoundError`. Kept per environment and domain for the life of the process. |
 | `gandi_values` | Reads untrusted values: a value of the wrong type is unknown (`None`); amounts become `Money`. |
 
@@ -890,6 +966,7 @@ conversation and never to invent a confirmation identifier.
 | `tools.domains.redirection_tools.RedirectionTools` | `domain_web_redirections`, `domain_web_redirection`. |
 | `tools.endpoint_tool_runner.EndpointToolRunner.write_operation` | `write_operation(ctx, operation, account, confirmation_id=None)`: a write through an operation built by an async function (it may read a file first), confirmed like the others; the zone changes use it. |
 | `tools.endpoint_tool_runner.EndpointToolRunner.read_operation` | `read_operation(ctx, operation, account, *, page=None)`: the same read for an operation built by a function, possibly asynchronous, and made of several calls (`TsigConfiguration`, the mail reads); `page` frames a list. |
+| `tools.mail.mail_write_tools.MailWriteTools` | `mail_mailbox_create`, `mail_mailbox_aliases_set`, `mail_mailbox_responder_set`, `mail_mailbox_autorenew_set`, `mail_mailbox_password_set`, `mail_mailbox_delete`, `mail_mailbox_purge`, `mail_forward_create`, `mail_forward_update`, `mail_forward_delete`, `mail_slot_refund`, `mail_dns_validate`, `mail_settings_set` (through `EndpointToolRunner.write_operation`), `mail_mailbox_renew` and `mail_slot_purchase` (through a `DomainOrderRunner`, which accepts an asynchronous builder; registered only with `orders_enabled`, from `features.mail_orders`, ADR 23): `MailWriteFactory` operations, objects designated by mail reference, private values typed on the local page; no tool takes an address, a password nor a message. |
 | `tools.mail.mail_read_tools.MailReadTools` | `mail_domains`, `mail_domain`, `mail_mailboxes` (page), `mail_mailbox` (domain and mailbox reference), `mail_forwards` (page), `mail_slots`, `mail_products`, `mail_slot_quota`: `MailRead` operations of the model view, run by a runner whose first filter is `AddressRedactor`. No tool takes an address. |
 | `tools.livedns.domain_tools.LiveDnsDomainTools` | `livedns_record_types`, `livedns_domains` (page, `organization_id` sent as `sharing_id`), `livedns_domain`, `livedns_nameservers`, `livedns_public_nameservers` (nameservers LiveDNS would give any name). |
 | `tools.livedns.record_read_tools.RecordReadTools` | `livedns_records` (`record_type` filter, `sort_by` by name or type, `-` to reverse, page), `livedns_name_records`, `livedns_record`. Names are `RecordName` values, types `RecordType` values (`InvalidRecordError`). |
@@ -923,7 +1000,7 @@ conversation and never to invent a confirmation identifier.
 | `AppModule` | Abstraction: `register(apps)` adds UI resources and UI-bound tools to the MCP Apps extension. |
 | `app.app_resource` | Serves `ui://gandi/app.html` (`text/html;profile=mcp-app`, empty CSP domains) from `protocol/app/static/app.html`, built from `ui/` and committed (ADR 5); `AppResourceMissingError` when missing. |
 | `app.accounts_app_tools.AccountsAppTools` | `open_gandi_app` (model and app) and the app-only tools `app_list_accounts`, `app_add_account`, `app_update_account`, `app_replace_account_token`, `app_change_account_environment`, `app_remove_account`. Only these receive a token. They refuse clients that did not negotiate MCP Apps. Removing an account and allowing writes are confirmed through the same chain as for the model (elicitation, else local page); `app_update_account` and `app_remove_account` accept the `confirmation_id` of a pending confirmation. |
-| `app.mail_app_tools.MailAppTools` | The app-only `app_mail_mailboxes`, `app_mail_mailbox` and `app_mail_forwards`: the same reads with the `MailAppView` (addresses, aliases, destinations, responder message), presented with the secret filter only. Refused unless the client negotiated MCP Apps. |
+| `app.mail_app_tools.MailAppTools` | The app-only `app_mail_mailboxes`, `app_mail_mailbox` and `app_mail_forwards`: the same reads with the `MailAppView` (addresses, aliases, destinations, responder message), presented with the secret filter only; and the app-only writes taking the private values as arguments, not confirmed again: `app_mail_mailbox_create`, `app_mail_mailbox_aliases_set`, `app_mail_mailbox_responder_set`, `app_mail_mailbox_password_set`, `app_mail_forward_create`, `app_mail_forward_update`. Refused unless the client negotiated MCP Apps. |
 | `app.livedns_app_tools.LiveDnsAppTools` | The app-only `app_livedns_records`: a page of records of a zone with their full values, for the "DNS zone" screen (ADR 16). Same parameters as `livedns_records`; its own `EndpointToolRunner` presents results with the secret filter only, without the long text filter. Refused unless the client negotiated MCP Apps. |
 
 The UI (`ui/src/`, TypeScript, React-Bootstrap) has the same layering:
@@ -975,8 +1052,11 @@ Every component is a container singleton. The entry point adds `app.version`
 and `app.locale` (the system language, from `gandi_mcp.i18n.system_locale`) to
 the validated configuration. `tool_modules` lists the account tools, then the
 domain tool modules, then the LiveDNS tool modules, which share one
-`EndpointToolRunner`, then the mail read tools with their own runner
-(`AddressRedactor`, `SecretFieldFilter`, `LongTextFilter`); the mail gateways,
+`EndpointToolRunner`, then the mail read and write tools with their own
+runners (`AddressRedactor`, `SecretFieldFilter`, `LongTextFilter`), an
+`EndpointToolRunner` and a `DomainOrderRunner` sharing the `OrderExecutor`,
+whose composite quote provider prices `DomainQuoteRequest` and
+`MailQuoteRequest` (the latter with the current mail gateway); the mail gateways,
 the offer resolver, the selector, the reference codec and resolver are
 singletons shared by the model and App reads; the app-only tools share one
 runner with the secret filter only; `LocalWorkDirectory` (`files.work_directory`),

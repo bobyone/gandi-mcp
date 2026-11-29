@@ -72,6 +72,17 @@ description: Diagnose gandi-mcp problems (server not starting or not connected, 
      `mail-reference-key` keyring entry was deleted;
    - "not available with the mail offer of this domain": the operation exists
      on the other offer only;
+   - "No free slot of this mailbox type": buy one (`mail_slot_purchase`,
+     current offer, listed only with the `features.mail_orders` flag;
+     otherwise at Gandi) or delete a mailbox of that type;
+   - "already used in the domain by a mailbox or a mail forward": the address
+     typed on the confirmation page is taken; ask again with another one;
+   - "Gandi gives no price for the orders of the legacy mail offer": renew or
+     buy from the Gandi administration;
+   - "This slot cannot be refunded": only a free slot still within its refund
+     delay is refunded (legacy offer);
+   - a mail change cannot be confirmed without a browser: its confirmation page
+     names the mailbox and is never shown in the conversation;
    - `[address hidden]` in a message is on purpose: addresses never reach the
      model.
 8. Logs contain no token nor personal data by design. Still check a log line

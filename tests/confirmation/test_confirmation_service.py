@@ -266,3 +266,13 @@ async def test_the_private_inputs_typed_on_the_page_come_back_once(chain: Chain)
     assert resumed.accepted
     assert resumed.private_values == {"address": value}
     assert "ada" not in repr(resumed)
+
+
+async def test_a_private_description_is_only_shown_outside_the_model(chain: Chain) -> None:
+    interaction = ScriptedInteraction()
+    names_an_address = replace(request(), private_description=True)
+
+    decision = await chain.service.confirm(names_an_address, ConfirmationContext(interaction))
+
+    assert interaction.questions == ["Open this page to confirm or refuse the operation."]
+    assert decision.confirmation_id is not None
