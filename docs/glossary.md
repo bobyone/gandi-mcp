@@ -26,6 +26,7 @@ in the UI says "not displayed".
 | Confirmation option | A yes or no choice the user makes together with a confirmation, outside the model, such as creating a snapshot first. | `confirmation_option` | not displayed |
 | Secret input | A secret the user types with a confirmation, outside the model, such as an authorization code (ADR 11). | `secret_input` | not displayed |
 | Private input | A value that is not a secret, typed by the user with a confirmation, outside the model, and never returned to the model: an address, a list of addresses, a message (ADR 17). | `private_input` | not displayed |
+| Private description | The description of a confirmation that names private data, such as the address of a mailbox; shown outside the model only, on the local page (ADR 22). | `private_description` | not displayed |
 | Destructive operation | An operation that deletes or irreversibly changes a Gandi resource. | `destructive` | not displayed |
 | Billable operation | An operation that charges the Gandi account (purchase, renewal, transfer). | `billable` | not displayed |
 | Environment | The Gandi target of an account: production or sandbox. | `environment` | Environment (`field.environment`) |
@@ -105,6 +106,7 @@ in the UI says "not displayed".
 | Slot quota | The number of mailbox slots of each type an organization may hold (current offer). | `slot_quota` | not displayed |
 | Purge | Deleting all the content of a mailbox, which is kept (legacy offer); a destructive operation. | `purge` | not displayed |
 | Refund | Giving back a free mailbox slot for a refund, within the delay set by Gandi (legacy offer); a destructive operation. | `refund` | not displayed |
+| Mail order | A billable mail operation: buying mailbox slots or renewing a mailbox; on the current offer only, at a quoted price (ADR 21). | `mail_order` | not displayed |
 | DNS validation | Gandi's check that the zone of a mail domain publishes the records its mail needs (MX, SPF, DKIM, verification TXT) (current offer). | `dns_validation` | not displayed |
 | Mail settings | The antispam and DKIM settings of a domain (legacy offer). | `mail_settings` | not displayed |
 | Mail reference | An opaque identifier of a mailbox (`mbx-...`) or a mail forward (`fwd-...`) given to the model instead of its address; specific to an account, it does not reveal the address (ADR 20). | `mail_reference` | not displayed |

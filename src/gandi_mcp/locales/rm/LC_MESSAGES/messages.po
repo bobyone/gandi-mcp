@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 01:11+0100\n"
+"POT-Creation-Date: 2026-11-29 08:53+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: rm\n"
@@ -23,6 +23,10 @@ msgid "A contact field is missing or badly formed: correct the contact."
 msgstr "In champ dal contact manca u è fauss: curregi il contact."
 
 # needs-review
+msgid "A destination is not a valid email address: check each line."
+msgstr "Ina destinaziun n’è betg ina adressa d’e-mail valida: controllai mintga lingia."
+
+# needs-review
 msgid "A value is out of its allowed range or format: correct it."
 msgstr "Ina valur è ordaifer la zona u il format permess: curregi la."
 
@@ -35,6 +39,18 @@ msgstr ""
 "midà. Dumandai danovamain l’operaziun."
 
 # needs-review
+msgid "Address of the mailbox, the part before the @"
+msgstr "Adressa da la chascha da mail, la part avant il @"
+
+# needs-review
+msgid "Address to forward, the part before the @"
+msgstr "Adressa da renviar, la part avant il @"
+
+# needs-review
+msgid "Aliases, one per line, the part before the @"
+msgstr "Alias, in per lingia, la part avant il @"
+
+# needs-review
 msgid "An account already has this name: choose another name."
 msgstr "I dat gia in conto cun quest num: tschernai in auter num."
 
@@ -42,6 +58,10 @@ msgstr "I dat gia in conto cun quest num: tschernai in auter num."
 #, python-brace-format
 msgid "An account is already named {account}. Nothing was saved."
 msgstr "I dat gia in conto cun il num {account}. Nagut n'è vegnì memorisà."
+
+# needs-review
+msgid "An alias is not a valid address part: check each line."
+msgstr "In alias n’è betg ina part d’adressa valida: controllai mintga lingia."
 
 # needs-review
 msgid "An unexpected error occurred: nothing was changed."
@@ -90,6 +110,10 @@ msgid "Create a token in the Gandi administration"
 msgstr "Creai in token en l'administraziun da Gandi"
 
 # needs-review
+msgid "Destination addresses, one per line"
+msgstr "Adressas da destinaziun, ina per lingia"
+
+# needs-review
 #, python-brace-format
 msgid "Enter the Personal Access Token of the production account {account}."
 msgstr "Endatai il Personal Access Token dal conto da producziun {account}."
@@ -127,6 +151,14 @@ msgstr "Gandi n'ha betg pudì dar in pretsch per il mument: nagut n'è vegnì cu
 # needs-review
 msgid "Gandi did not find this resource."
 msgstr "Gandi n'ha betg chattà questa resursa."
+
+# needs-review
+msgid ""
+"Gandi gives no price for the orders of the legacy mail offer: renew or buy from the Gandi "
+"administration. Nothing was bought."
+msgstr ""
+"Gandi na dat nagin pretsch per las empustaziuns da la purschida da mail veglia: renovai u cumprai"
+" en l’administraziun da Gandi. Nagut n’è vegnì cumprà."
 
 # needs-review
 msgid "Gandi gives no price for this duration: choose another duration."
@@ -169,12 +201,32 @@ msgstr ""
 "d'avrir ina nova pagina e endatai lura in token valid."
 
 # needs-review
+msgid "Give at least one destination address."
+msgstr "Inditgai almain ina adressa da destinaziun."
+
+# needs-review
+msgid "Mailbox password"
+msgstr "Pled-clav da la chascha da mail"
+
+# needs-review
+msgid "Message of the responder"
+msgstr "Messadi da la resposta automatica"
+
+# needs-review
 msgid "No Gandi account is configured: add one first."
 msgstr "Nagin conto da Gandi n'è configurà: agiuntai l'emprim in."
 
 # needs-review
 msgid "No account has this name: list the accounts to check the name."
 msgstr "Nagin conto n'ha quest num: mussai ils contos per controllar il num."
+
+# needs-review
+msgid ""
+"No free slot of this mailbox type can hold a new mailbox: buy one first (mail_slot_purchase), or "
+"delete a mailbox of this type. Nothing was changed."
+msgstr ""
+"Nagin plaz liber da quest tip da chascha da mail na po retschaiver ina nova chascha: cumprai "
+"l’emprim in (mail_slot_purchase) u stizzai ina chascha da quest tip. Nagut n’è vegnì midà."
 
 # needs-review
 msgid ""
@@ -261,6 +313,14 @@ msgid "The keyring of the system is unavailable: unlock or install it, then try 
 msgstr "Il clavier dal sistem n'è betg disponibel: deblocai u installai el ed empruvai anc ina giada."
 
 # needs-review
+msgid ""
+"The mailbox password has 8 to 200 characters, with at least one upper-case letter, three digits "
+"and one special character."
+msgstr ""
+"Il pled-clav da la chascha da mail ha 8 fin 200 caracters, cun almain ina maiuscla, trais cifras "
+"ed in caracter spezial."
+
+# needs-review
 msgid "The operation conflicts with the current state of the resource at Gandi."
 msgstr "L'operaziun è en conflict cun il stadi actual da la resursa tar Gandi."
 
@@ -271,6 +331,22 @@ msgstr "L'operaziun è vegnida refusada: nagut n'è vegnì midà."
 # needs-review
 msgid "The page to enter the token could not be opened in a browser."
 msgstr "La pagina per endatar il token n'ha betg pudì vegnir averta en in navigatur."
+
+# needs-review
+msgid "The password has 8 to 200 characters."
+msgstr "Il pled-clav ha 8 fin 200 caracters."
+
+# needs-review
+msgid "The password has at least one special character (neither a letter nor a digit)."
+msgstr "Il pled-clav ha almain in caracter spezial (ni bustab ni cifra)."
+
+# needs-review
+msgid "The password has at least one upper-case letter."
+msgstr "Il pled-clav ha almain ina maiuscla."
+
+# needs-review
+msgid "The password has at least three digits."
+msgstr "Il pled-clav ha almain trais cifras."
 
 # needs-review
 msgid "The preferences of gandi-mcp cannot be read or saved: check the preferences file."
@@ -299,6 +375,14 @@ msgstr ""
 "terminar."
 
 # needs-review
+msgid ""
+"The responder is badly formed: its dates are ISO 8601 dates, it ends after it starts, and it has "
+"a message when it is on."
+msgstr ""
+"La resposta automatica è fallida: sias datas èn datas ISO 8601, ella finescha suenter ch’ella ha "
+"cumenzà ed ha in messadi cura ch’ella è activa."
+
+# needs-review
 msgid "The snapshot of the zone could not be taken: nothing was changed."
 msgstr "Il snapshot da la zona n'ha betg pudì vegnir creà: nagut n'è vegnì midà."
 
@@ -309,6 +393,11 @@ msgstr "Il token da quest conto manca en il clavier: remplazzai il token dal con
 # needs-review
 msgid "The value asked on the confirmation page is missing: nothing was changed."
 msgstr "La valur dumandada sin la pagina da conferma manca: nagut n'è vegnì midà."
+
+# needs-review
+#, python-brace-format
+msgid "There are too many lines: {max} at most."
+msgstr "I dat memia bleras lingias: maximalmain {max}."
 
 # needs-review
 msgid "This account cannot use this organization: list its organizations to choose one."
@@ -337,6 +426,14 @@ msgid ""
 msgstr ""
 "Quest conto è vegnì remplazzà u spustà en in auter ambient en il fratemp: nagut n'è vegnì midà, "
 "controllai il conto ed empruvai anc ina giada."
+
+# needs-review
+msgid ""
+"This address is already used in the domain by a mailbox or a mail forward: choose another one. "
+"Nothing was changed."
+msgstr ""
+"Questa adressa vegn gia duvrada en il domain d’ina chascha da mail u d’in renviament da mail: "
+"tschernai in’autra. Nagut n’è vegnì midà."
 
 # needs-review
 msgid "This confirmation is unknown, already used or for another operation: nothing was changed."
@@ -389,6 +486,10 @@ msgid "This is not a valid Personal Access Token: copy it again from the Gandi a
 msgstr "Quai n'è nagin Personal Access Token valid: copiai el anc ina giada da l'administraziun da Gandi."
 
 # needs-review
+msgid "This is not a valid address part: use letters, digits, dots or dashes."
+msgstr "Quai n’è betg ina part d’adressa valida: duvrai bustabs, cifras, puncts u lingiettas."
+
+# needs-review
 msgid "This is not an organization identifier: use one returned by the list of organizations."
 msgstr ""
 "Quai n'è betg in identificatur d'organisaziun: duvrai in da quels che la glista da las "
@@ -419,6 +520,12 @@ msgstr ""
 # needs-review
 msgid "This request was refused. Nothing was changed."
 msgstr "Questa dumonda è vegnida refusada. Nagut n'è vegnì midà."
+
+# needs-review
+msgid "This slot cannot be refunded: it is used, unknown, or past its refund delay. Nothing was changed."
+msgstr ""
+"Quest plaz na po betg vegnir restituì: el vegn duvrà, è nunenconuschent u il termin da "
+"restituziun è passà. Nagut n’è vegnì midà."
 
 # needs-review
 msgid "This tool can only be used from the Gandi app."
@@ -454,6 +561,24 @@ msgstr "permetter operaziuns da scriver sin il conto {account}"
 
 # needs-review
 #, python-brace-format
+msgid "buy {count} {mailbox_type} mailbox slot paid by the month, for {price}"
+msgid_plural "buy {count} {mailbox_type} mailbox slots paid by the month, for {price}"
+msgstr[0] "cumprar plazs da chascha da mail {mailbox_type} pajads per mais (quantitad: {count}), per {price}"
+msgstr[1] "cumprar plazs da chascha da mail {mailbox_type} pajads per mais (quantitad: {count}), per {price}"
+
+# needs-review
+#, python-brace-format
+msgid "buy {count} {mailbox_type} mailbox slot paid for 12 months, for {price}"
+msgid_plural "buy {count} {mailbox_type} mailbox slots paid for 12 months, for {price}"
+msgstr[0] ""
+"cumprar plazs da chascha da mail {mailbox_type} pajads per 12 mais (quantitad: {count}), per "
+"{price}"
+msgstr[1] ""
+"cumprar plazs da chascha da mail {mailbox_type} pajads per 12 mais (quantitad: {count}), per "
+"{price}"
+
+# needs-review
+#, python-brace-format
 msgid "change the owner details of {domain}"
 msgstr "midar las datas dal possessur da {domain}"
 
@@ -468,8 +593,32 @@ msgstr ""
 
 # needs-review
 #, python-brace-format
+msgid "change the password of the mailbox {address}"
+msgstr "midar il pled-clav da la chascha da mail {address}"
+
+# needs-review
+#, python-brace-format
+msgid "create a mail forward in the domain {domain}, as typed below"
+msgstr "crear in renviament da mail en il domain {domain}, sco endatà sutvart"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"create a {mailbox_type} mailbox in the domain {domain}, with the address and the password typed "
+"below"
+msgstr ""
+"crear ina chascha da mail {mailbox_type} en il domain {domain}, cun l’adressa ed il pled-clav "
+"endatads sutvart"
+
+# needs-review
+#, python-brace-format
 msgid "decline the transfer of {domain} to another registrar"
 msgstr "refusar il transferiment da {domain} tar in auter registrader"
+
+# needs-review
+#, python-brace-format
+msgid "delete all the messages of the mailbox {address}, for good; it is kept"
+msgstr "stizzar definitivamain tut ils messadis da la chascha da mail {address}; la chascha resta"
 
 # needs-review
 #, python-brace-format
@@ -490,6 +639,16 @@ msgstr "stizzar la domena {domain}: ella vegn a ir a perder per adina"
 #, python-brace-format
 msgid "delete the glue record {host} of {domain}"
 msgstr "stizzar l'endataziun glue {host} da {domain}"
+
+# needs-review
+#, python-brace-format
+msgid "delete the mail forward {address}"
+msgstr "stizzar il renviament da mail {address}"
+
+# needs-review
+#, python-brace-format
+msgid "delete the mailbox {address} and all its messages, for good; its slot becomes free"
+msgstr "stizzar definitivamain la chascha da mail {address} e tut ses messadis; ses plaz daventa liber"
 
 # needs-review
 #, python-brace-format
@@ -529,6 +688,11 @@ msgstr "deactivar DNSSEC per {domain}"
 #, python-brace-format
 msgid "dissociate the TSIG key {key} from the zone of {domain}"
 msgstr "separar la clav TSIG {key} da la zona da {domain}"
+
+# needs-review
+#, python-brace-format
+msgid "give back the free slot {slot} of the domain {domain} for a refund"
+msgstr "restituir il plaz liber {slot} dal domain {domain} cunter restituziun dals daners"
 
 # needs-review
 #, python-brace-format
@@ -573,6 +737,16 @@ msgid ""
 msgstr ""
 "allontanar valurs da l'endataziun {type} da {name} en la zona da {domain} (allontanadas: {count},"
 " restantas: {left}; sch'i na resta nagina, vegn l'endataziun stizzada)"
+
+# needs-review
+#, python-brace-format
+msgid "renew the mailbox {address} for 12 months, for {price}"
+msgstr "renovar la chascha da mail {address} per 12 mais, per {price}"
+
+# needs-review
+#, python-brace-format
+msgid "renew the mailbox {address} for one month, for {price}"
+msgstr "renovar la chascha da mail {address} per in mais, per {price}"
 
 # needs-review
 #, python-brace-format
@@ -629,6 +803,11 @@ msgstr "remplazzar tut ils tags da {domain}"
 
 # needs-review
 #, python-brace-format
+msgid "replace the destinations of the mail forward {address} with the list typed below"
+msgstr "remplazzar las destinaziuns dal renviament da mail {address} cun la glista endatada sutvart"
+
+# needs-review
+#, python-brace-format
 msgid "replace the nameservers of {domain}; a wrong list makes the domain unreachable"
 msgstr ""
 "remplazzar ils servers da nums da {domain}; ina glista sbagliada renda la domena betg "
@@ -652,6 +831,17 @@ msgstr ""
 
 # needs-review
 #, python-brace-format
+msgid "replace the {count} alias of the mailbox {address} with the list typed below"
+msgid_plural "replace the {count} aliases of the mailbox {address} with the list typed below"
+msgstr[0] ""
+"remplazzar ils alias da la chascha da mail {address} (ussa: {count}) cun la glista endatada "
+"sutvart"
+msgstr[1] ""
+"remplazzar ils alias da la chascha da mail {address} (ussa: {count}) cun la glista endatada "
+"sutvart"
+
+# needs-review
+#, python-brace-format
 msgid "reset the authorization code of {domain}: the current code stops working"
 msgstr "reinizialisar il code d'autorisaziun da {domain}: il code actual na funcziuna betg pli"
 
@@ -659,6 +849,13 @@ msgstr "reinizialisar il code d'autorisaziun da {domain}: il code actual na func
 #, python-brace-format
 msgid "restore {domain}: {price} including taxes"
 msgstr "restaurar {domain}: {price} incl. taglias"
+
+# needs-review
+#, python-brace-format
+msgid "set the antispam to {antispam} and DKIM to {dkim} for every mailbox of the domain {domain}"
+msgstr ""
+"metter l’antispam sin {antispam} e DKIM sin {dkim} per tut las chaschas da mail dal domain "
+"{domain}"
 
 # needs-review
 #, python-brace-format
@@ -676,6 +873,11 @@ msgid "transfer {domain} to Gandi, with {count} year of renewal: {price} includi
 msgid_plural "transfer {domain} to Gandi, with {count} years of renewal: {price} including taxes"
 msgstr[0] "transferir {domain} tar Gandi, cun {count} onn renovaziun: {price} incl. taglias"
 msgstr[1] "transferir {domain} tar Gandi, cun {count} onns renovaziun: {price} incl. taglias"
+
+# needs-review
+#, python-brace-format
+msgid "turn on the responder of the mailbox {address}, with the message typed below"
+msgstr "activar la resposta automatica da la chascha da mail {address}, cun il messadi endatà sutvart"
 
 # needs-review
 #, python-brace-format

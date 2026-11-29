@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 01:11+0100\n"
+"POT-Creation-Date: 2026-11-29 08:53+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: bg\n"
@@ -23,6 +23,10 @@ msgid "A contact field is missing or badly formed: correct the contact."
 msgstr "Поле на контакта липсва или е неправилно: коригирайте контакта."
 
 # needs-review
+msgid "A destination is not a valid email address: check each line."
+msgstr "Получател не е валиден имейл адрес: проверете всеки ред."
+
+# needs-review
 msgid "A value is out of its allowed range or format: correct it."
 msgstr "Стойност е извън допустимия диапазон или формат: коригирайте я."
 
@@ -35,6 +39,18 @@ msgstr ""
 "променено. Поискайте операцията отново."
 
 # needs-review
+msgid "Address of the mailbox, the part before the @"
+msgstr "Адрес на пощенската кутия, частта преди @"
+
+# needs-review
+msgid "Address to forward, the part before the @"
+msgstr "Адрес за пренасочване, частта преди @"
+
+# needs-review
+msgid "Aliases, one per line, the part before the @"
+msgstr "Псевдоними, по един на ред, частта преди @"
+
+# needs-review
 msgid "An account already has this name: choose another name."
 msgstr "Вече има акаунт с това име: изберете друго име."
 
@@ -42,6 +58,10 @@ msgstr "Вече има акаунт с това име: изберете дру
 #, python-brace-format
 msgid "An account is already named {account}. Nothing was saved."
 msgstr "Вече има акаунт с име {account}. Нищо не е запазено."
+
+# needs-review
+msgid "An alias is not a valid address part: check each line."
+msgstr "Псевдоним не е валидна част от адрес: проверете всеки ред."
 
 # needs-review
 msgid "An unexpected error occurred: nothing was changed."
@@ -90,6 +110,10 @@ msgid "Create a token in the Gandi administration"
 msgstr "Създайте токен в администрацията на Gandi"
 
 # needs-review
+msgid "Destination addresses, one per line"
+msgstr "Адреси на получатели, по един на ред"
+
+# needs-review
 #, python-brace-format
 msgid "Enter the Personal Access Token of the production account {account}."
 msgstr "Въведете Personal Access Token на производствения акаунт {account}."
@@ -127,6 +151,14 @@ msgstr "Gandi не можа да даде цена в момента: нищо �
 # needs-review
 msgid "Gandi did not find this resource."
 msgstr "Gandi не намери този ресурс."
+
+# needs-review
+msgid ""
+"Gandi gives no price for the orders of the legacy mail offer: renew or buy from the Gandi "
+"administration. Nothing was bought."
+msgstr ""
+"Gandi не посочва цена за поръчките от старата пощенска оферта: подновете или купете от "
+"администрацията на Gandi. Нищо не е купено."
 
 # needs-review
 msgid "Gandi gives no price for this duration: choose another duration."
@@ -169,12 +201,32 @@ msgstr ""
 "страница, след което въведете валиден токен."
 
 # needs-review
+msgid "Give at least one destination address."
+msgstr "Посочете поне един адрес на получател."
+
+# needs-review
+msgid "Mailbox password"
+msgstr "Парола на пощенската кутия"
+
+# needs-review
+msgid "Message of the responder"
+msgstr "Съобщение на автоматичния отговор"
+
+# needs-review
 msgid "No Gandi account is configured: add one first."
 msgstr "Няма настроен акаунт в Gandi: първо добавете такъв."
 
 # needs-review
 msgid "No account has this name: list the accounts to check the name."
 msgstr "Няма акаунт с това име: прегледайте списъка с акаунти, за да проверите името."
+
+# needs-review
+msgid ""
+"No free slot of this mailbox type can hold a new mailbox: buy one first (mail_slot_purchase), or "
+"delete a mailbox of this type. Nothing was changed."
+msgstr ""
+"Нито едно свободно място от този тип кутия не може да побере нова пощенска кутия: първо купете "
+"място (mail_slot_purchase) или изтрийте кутия от този тип. Нищо не е променено."
 
 # needs-review
 msgid ""
@@ -263,6 +315,14 @@ msgstr ""
 "отново."
 
 # needs-review
+msgid ""
+"The mailbox password has 8 to 200 characters, with at least one upper-case letter, three digits "
+"and one special character."
+msgstr ""
+"Паролата на пощенската кутия е от 8 до 200 знака, с поне една главна буква, три цифри и един "
+"специален знак."
+
+# needs-review
 msgid "The operation conflicts with the current state of the resource at Gandi."
 msgstr "Операцията е в конфликт с текущото състояние на ресурса в Gandi."
 
@@ -273,6 +333,22 @@ msgstr "Операцията е отказана: нищо не е промен�
 # needs-review
 msgid "The page to enter the token could not be opened in a browser."
 msgstr "Страницата за въвеждане на токена не можа да се отвори в браузър."
+
+# needs-review
+msgid "The password has 8 to 200 characters."
+msgstr "Паролата е от 8 до 200 знака."
+
+# needs-review
+msgid "The password has at least one special character (neither a letter nor a digit)."
+msgstr "Паролата има поне един специален знак (нито буква, нито цифра)."
+
+# needs-review
+msgid "The password has at least one upper-case letter."
+msgstr "Паролата има поне една главна буква."
+
+# needs-review
+msgid "The password has at least three digits."
+msgstr "Паролата има поне три цифри."
 
 # needs-review
 msgid "The preferences of gandi-mcp cannot be read or saved: check the preferences file."
@@ -299,6 +375,14 @@ msgid "The removal of this account was interrupted: remove the account again to 
 msgstr "Премахването на този акаунт беше прекъснато: премахнете акаунта отново, за да го завършите."
 
 # needs-review
+msgid ""
+"The responder is badly formed: its dates are ISO 8601 dates, it ends after it starts, and it has "
+"a message when it is on."
+msgstr ""
+"Автоматичният отговор е неправилен: датите му са дати по ISO 8601, приключва след началото си и "
+"има съобщение, когато е включен."
+
+# needs-review
 msgid "The snapshot of the zone could not be taken: nothing was changed."
 msgstr "Моментната снимка на зоната не можа да бъде създадена: нищо не е променено."
 
@@ -309,6 +393,11 @@ msgstr "Токенът на този акаунт липсва в ключодъ
 # needs-review
 msgid "The value asked on the confirmation page is missing: nothing was changed."
 msgstr "Липсва стойността, поискана на страницата за потвърждение: нищо не е променено."
+
+# needs-review
+#, python-brace-format
+msgid "There are too many lines: {max} at most."
+msgstr "Редовете са твърде много: най-много {max}."
 
 # needs-review
 msgid "This account cannot use this organization: list its organizations to choose one."
@@ -339,6 +428,14 @@ msgid ""
 msgstr ""
 "Междувременно този акаунт е заменен или преместен в друга среда: нищо не е променено, проверете "
 "акаунта и опитайте отново."
+
+# needs-review
+msgid ""
+"This address is already used in the domain by a mailbox or a mail forward: choose another one. "
+"Nothing was changed."
+msgstr ""
+"Този адрес вече се използва в домейна от пощенска кутия или пренасочване на поща: изберете друг. "
+"Нищо не е променено."
 
 # needs-review
 msgid "This confirmation is unknown, already used or for another operation: nothing was changed."
@@ -391,6 +488,10 @@ msgid "This is not a valid Personal Access Token: copy it again from the Gandi a
 msgstr "Това не е валиден Personal Access Token: копирайте го отново от администрацията на Gandi."
 
 # needs-review
+msgid "This is not a valid address part: use letters, digits, dots or dashes."
+msgstr "Това не е валидна част от адрес: използвайте букви, цифри, точки или тирета."
+
+# needs-review
 msgid "This is not an organization identifier: use one returned by the list of organizations."
 msgstr "Това не е идентификатор на организация: използвайте един от върнатите в списъка с организации."
 
@@ -417,6 +518,12 @@ msgstr ""
 # needs-review
 msgid "This request was refused. Nothing was changed."
 msgstr "Тази заявка е отказана. Нищо не е променено."
+
+# needs-review
+msgid "This slot cannot be refunded: it is used, unknown, or past its refund delay. Nothing was changed."
+msgstr ""
+"Това място не може да бъде възстановено срещу сума: заето е, неизвестно е или срокът за "
+"възстановяване е изтекъл. Нищо не е променено."
 
 # needs-review
 msgid "This tool can only be used from the Gandi app."
@@ -448,6 +555,20 @@ msgstr "разрешаване на операции за запис в акау
 
 # needs-review
 #, python-brace-format
+msgid "buy {count} {mailbox_type} mailbox slot paid by the month, for {price}"
+msgid_plural "buy {count} {mailbox_type} mailbox slots paid by the month, for {price}"
+msgstr[0] "купуване на места за кутии {mailbox_type}, плащани месечно (брой: {count}), за {price}"
+msgstr[1] "купуване на места за кутии {mailbox_type}, плащани месечно (брой: {count}), за {price}"
+
+# needs-review
+#, python-brace-format
+msgid "buy {count} {mailbox_type} mailbox slot paid for 12 months, for {price}"
+msgid_plural "buy {count} {mailbox_type} mailbox slots paid for 12 months, for {price}"
+msgstr[0] "купуване на места за кутии {mailbox_type}, платени за 12 месеца (брой: {count}), за {price}"
+msgstr[1] "купуване на места за кутии {mailbox_type}, платени за 12 месеца (брой: {count}), за {price}"
+
+# needs-review
+#, python-brace-format
 msgid "change the owner details of {domain}"
 msgstr "промяна на данните на собственика на {domain}"
 
@@ -462,8 +583,32 @@ msgstr ""
 
 # needs-review
 #, python-brace-format
+msgid "change the password of the mailbox {address}"
+msgstr "смяна на паролата на пощенската кутия {address}"
+
+# needs-review
+#, python-brace-format
+msgid "create a mail forward in the domain {domain}, as typed below"
+msgstr "създаване на пренасочване на поща в домейна {domain}, както е въведено по-долу"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"create a {mailbox_type} mailbox in the domain {domain}, with the address and the password typed "
+"below"
+msgstr ""
+"създаване на пощенска кутия {mailbox_type} в домейна {domain} с адреса и паролата, въведени "
+"по-долу"
+
+# needs-review
+#, python-brace-format
 msgid "decline the transfer of {domain} to another registrar"
 msgstr "отказване на прехвърлянето на {domain} към друг регистратор"
+
+# needs-review
+#, python-brace-format
+msgid "delete all the messages of the mailbox {address}, for good; it is kept"
+msgstr "окончателно изтриване на всички съобщения в пощенската кутия {address}; кутията се запазва"
 
 # needs-review
 #, python-brace-format
@@ -484,6 +629,18 @@ msgstr "изтриване на домейна {domain}: той ще бъде з
 #, python-brace-format
 msgid "delete the glue record {host} of {domain}"
 msgstr "изтриване на glue записа {host} на {domain}"
+
+# needs-review
+#, python-brace-format
+msgid "delete the mail forward {address}"
+msgstr "изтриване на пренасочването на поща {address}"
+
+# needs-review
+#, python-brace-format
+msgid "delete the mailbox {address} and all its messages, for good; its slot becomes free"
+msgstr ""
+"окончателно изтриване на пощенската кутия {address} и всички нейни съобщения; мястото ѝ се "
+"освобождава"
 
 # needs-review
 #, python-brace-format
@@ -523,6 +680,11 @@ msgstr "изключване на DNSSEC за {domain}"
 #, python-brace-format
 msgid "dissociate the TSIG key {key} from the zone of {domain}"
 msgstr "разкачване на TSIG ключа {key} от зоната на {domain}"
+
+# needs-review
+#, python-brace-format
+msgid "give back the free slot {slot} of the domain {domain} for a refund"
+msgstr "връщане на свободното място {slot} на домейна {domain} срещу възстановяване на сума"
 
 # needs-review
 #, python-brace-format
@@ -567,6 +729,16 @@ msgid ""
 msgstr ""
 "премахване на стойности от записа {type} на {name} в зоната на {domain} (премахнати: {count}, "
 "останали: {left}; ако не остане нито една, записът се изтрива)"
+
+# needs-review
+#, python-brace-format
+msgid "renew the mailbox {address} for 12 months, for {price}"
+msgstr "подновяване на пощенската кутия {address} за 12 месеца за {price}"
+
+# needs-review
+#, python-brace-format
+msgid "renew the mailbox {address} for one month, for {price}"
+msgstr "подновяване на пощенската кутия {address} за един месец за {price}"
 
 # needs-review
 #, python-brace-format
@@ -623,6 +795,11 @@ msgstr "замяна на всички етикети на {domain}"
 
 # needs-review
 #, python-brace-format
+msgid "replace the destinations of the mail forward {address} with the list typed below"
+msgstr "замяна на получателите на пренасочването на поща {address} със списъка, въведен по-долу"
+
+# needs-review
+#, python-brace-format
 msgid "replace the nameservers of {domain}; a wrong list makes the domain unreachable"
 msgstr "замяна на сървърите за имена на {domain}; грешен списък прави домейна недостъпен"
 
@@ -642,6 +819,13 @@ msgstr ""
 
 # needs-review
 #, python-brace-format
+msgid "replace the {count} alias of the mailbox {address} with the list typed below"
+msgid_plural "replace the {count} aliases of the mailbox {address} with the list typed below"
+msgstr[0] "замяна на псевдонимите на пощенската кутия {address} (сега: {count}) със списъка, въведен по-долу"
+msgstr[1] "замяна на псевдонимите на пощенската кутия {address} (сега: {count}) със списъка, въведен по-долу"
+
+# needs-review
+#, python-brace-format
 msgid "reset the authorization code of {domain}: the current code stops working"
 msgstr "нулиране на кода за упълномощаване на {domain}: текущият код спира да работи"
 
@@ -649,6 +833,11 @@ msgstr "нулиране на кода за упълномощаване на {d
 #, python-brace-format
 msgid "restore {domain}: {price} including taxes"
 msgstr "възстановяване на {domain}: {price} с данъци"
+
+# needs-review
+#, python-brace-format
+msgid "set the antispam to {antispam} and DKIM to {dkim} for every mailbox of the domain {domain}"
+msgstr "задаване на антиспама на {antispam} и DKIM на {dkim} за всички пощенски кутии на домейна {domain}"
 
 # needs-review
 #, python-brace-format
@@ -666,6 +855,11 @@ msgid "transfer {domain} to Gandi, with {count} year of renewal: {price} includi
 msgid_plural "transfer {domain} to Gandi, with {count} years of renewal: {price} including taxes"
 msgstr[0] "прехвърляне на {domain} към Gandi с подновяване за {count} година: {price} с данъци"
 msgstr[1] "прехвърляне на {domain} към Gandi с подновяване за {count} години: {price} с данъци"
+
+# needs-review
+#, python-brace-format
+msgid "turn on the responder of the mailbox {address}, with the message typed below"
+msgstr "включване на автоматичния отговор на пощенската кутия {address} със съобщението, въведено по-долу"
 
 # needs-review
 #, python-brace-format

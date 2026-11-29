@@ -8,6 +8,8 @@ from gandi_mcp.domains.domain_name import DomainName
 from gandi_mcp.domains.page_request import PageRequest
 from gandi_mcp.gandi.gandi_access import GandiAccess
 from gandi_mcp.mail.address import Address
+from gandi_mcp.mail.changes.mailbox_change import MailboxChange
+from gandi_mcp.mail.changes.new_mailbox import NewMailbox
 from gandi_mcp.mail.mail_domain import MailDomain
 from gandi_mcp.mail.mail_forward import MailForward
 from gandi_mcp.mail.mail_offer import MailOffer
@@ -54,3 +56,40 @@ class MailGateway(ABC):
     async def slots(self, access: GandiAccess, domain: DomainName) -> tuple[MailboxSlot, ...]:
         """The slots usable by the domain: its own (legacy offer) or the
         organization's (current offer)."""
+
+    @abstractmethod
+    async def has_free_slot(
+        self, access: GandiAccess, domain: DomainName, mailbox_type: str, duration_months: int
+    ) -> bool | None:
+        """Whether a free slot of the type can hold a new mailbox; ``None`` when
+        Gandi does not tell (Gandi then decides when creating it)."""
+
+    @abstractmethod
+    async def create_mailbox(self, access: GandiAccess, mailbox: NewMailbox) -> None:
+        """Create a mailbox in a free slot of its type (asynchronous at Gandi)."""
+
+    @abstractmethod
+    async def update_mailbox(
+        self, access: GandiAccess, address: Address, change: MailboxChange
+    ) -> None:
+        """Change the aliases, responder, automatic renewal or password of a mailbox."""
+
+    @abstractmethod
+    async def delete_mailbox(self, access: GandiAccess, address: Address) -> None:
+        """Delete a mailbox and all its content; its slot becomes free."""
+
+    @abstractmethod
+    async def create_forward(
+        self, access: GandiAccess, source: Address, destinations: tuple[str, ...]
+    ) -> None:
+        """Create a mail forward of an address of the domain."""
+
+    @abstractmethod
+    async def update_forward(
+        self, access: GandiAccess, source: Address, destinations: tuple[str, ...]
+    ) -> None:
+        """Replace the destinations of a mail forward."""
+
+    @abstractmethod
+    async def delete_forward(self, access: GandiAccess, source: Address) -> None:
+        """Delete a mail forward."""

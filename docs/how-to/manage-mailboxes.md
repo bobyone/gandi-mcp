@@ -5,8 +5,8 @@ SPDX-License-Identifier: GPL-2.0-or-later
 
 # Manage your mailboxes
 
-Look up the Gandi mail of your domains: mailboxes, mail forwards, mailbox
-slots and prices. Gandi hosts mail in two **mail offers**:
+Look up and change the Gandi mail of your domains: mailboxes, mail forwards,
+mailbox slots and prices. Gandi hosts mail in two **mail offers**:
 
 - the **current offer**, reached through the Gandi Mailbox API. It covers new
   subscriptions and domains registered elsewhere;
@@ -25,8 +25,9 @@ are never sent to the AI model (ADR 20):
 - the model sees a **mail reference** instead of each address (`mbx-...` for a
   mailbox, `fwd-...` for a mail forward). A reference is stable and specific to
   the account, and does not reveal the address;
-- the addresses are shown only in the MCP App ("Mailboxes" screen, coming with
-  issue #19), whose results never reach the model;
+- the addresses are shown only on the confirmation pages and in the MCP App
+  ("Mailboxes" screen, coming with a later pull request of issue #19), whose
+  results never reach the model;
 - addresses quoted by Gandi in an error message are hidden too.
 
 So, in the conversation, ask "list the mailboxes of example.com" rather than
@@ -63,6 +64,52 @@ the `mail_*` tools (see the `gandi-mcp-manage-mail` skill):
     and may still hold (current offer).
 
 Each tool takes an optional `account`; without it, the default account is used.
+
+## Change your mail from the conversation
+
+Ask, for example, "create a mailbox in example.com", "turn on the responder of
+this mailbox until Monday" or "delete this mail forward". The assistant
+designates mailboxes and mail forwards by their mail reference, so list them
+first. Read-only accounts refuse every change.
+
+Whatever is personal is typed by you on a **local confirmation page** that the
+assistant opens in your browser, never in the conversation: the address of a new
+mailbox, its password, the aliases, the destinations of a mail forward and the
+message of a responder (ADR 17). The page also names the mailbox or mail forward
+concerned, which the assistant does not know (ADR 22). The page checks what you
+type (for a password: 8 to 200 characters, an upper-case letter, three digits and
+a special character) and asks again if something is wrong. Then tell the
+assistant you have answered, and it finishes the operation.
+
+- **mailboxes**:
+  - `mail_mailbox_create` creates a mailbox of a type in a free slot of that
+    type; without one, buy a slot first (current offer) or delete a mailbox;
+  - `mail_mailbox_aliases_set` replaces all its aliases (an empty list removes
+    them);
+  - `mail_mailbox_responder_set` turns its responder on between optional dates,
+    with the message you type, or off;
+  - `mail_mailbox_autorenew_set` turns its automatic renewal on, every 1 or 12
+    months, or off (no confirmation: the renewals are charged when they happen);
+  - `mail_mailbox_password_set` changes its password;
+  - `mail_mailbox_delete` deletes it with all its messages; its slot becomes
+    free;
+  - `mail_mailbox_purge` deletes all its messages and keeps it (legacy offer);
+- **mail forwards**: `mail_forward_create`, `mail_forward_update` (replaces the
+  destinations) and `mail_forward_delete`;
+- **domain**: `mail_dns_validate` asks Gandi to check the mail records of the
+  zone (current offer), then `mail_domain` gives the result;
+  `mail_settings_set` sets the antispam and DKIM of every mailbox of the domain
+  (legacy offer);
+- **orders**, on the current offer only, at the price shown on the
+  confirmation page (ADR 7, ADR 21):
+  - `mail_mailbox_renew` renews a mailbox for 1 or 12 months, after a dry run;
+  - `mail_slot_purchase` buys slots of a type, paid by the month or for 12
+    months;
+- **slots of the legacy offer**: `mail_slot_refund` gives back a free,
+  refundable slot.
+
+Gandi gives no price for the orders of the legacy offer: renew its mailboxes and
+buy its slots from the Gandi administration.
 
 ## Keyring
 

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 01:11+0100\n"
+"POT-Creation-Date: 2026-11-29 08:53+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: el\n"
@@ -23,6 +23,10 @@ msgid "A contact field is missing or badly formed: correct the contact."
 msgstr "Ένα πεδίο της επαφής λείπει ή είναι λανθασμένο: διορθώστε την επαφή."
 
 # needs-review
+msgid "A destination is not a valid email address: check each line."
+msgstr "Ένας παραλήπτης δεν είναι έγκυρη διεύθυνση email: ελέγξτε κάθε γραμμή."
+
+# needs-review
 msgid "A value is out of its allowed range or format: correct it."
 msgstr "Μια τιμή είναι εκτός του επιτρεπόμενου εύρους ή μορφής: διορθώστε την."
 
@@ -35,6 +39,18 @@ msgstr ""
 "τίποτα. Ζητήστε ξανά τη λειτουργία."
 
 # needs-review
+msgid "Address of the mailbox, the part before the @"
+msgstr "Διεύθυνση του γραμματοκιβωτίου, το μέρος πριν από το @"
+
+# needs-review
+msgid "Address to forward, the part before the @"
+msgstr "Διεύθυνση προς προώθηση, το μέρος πριν από το @"
+
+# needs-review
+msgid "Aliases, one per line, the part before the @"
+msgstr "Ψευδώνυμα, ένα ανά γραμμή, το μέρος πριν από το @"
+
+# needs-review
 msgid "An account already has this name: choose another name."
 msgstr "Υπάρχει ήδη λογαριασμός με αυτό το όνομα: επιλέξτε άλλο όνομα."
 
@@ -42,6 +58,10 @@ msgstr "Υπάρχει ήδη λογαριασμός με αυτό το όνομ
 #, python-brace-format
 msgid "An account is already named {account}. Nothing was saved."
 msgstr "Υπάρχει ήδη λογαριασμός με το όνομα {account}. Δεν αποθηκεύτηκε τίποτα."
+
+# needs-review
+msgid "An alias is not a valid address part: check each line."
+msgstr "Ένα ψευδώνυμο δεν είναι έγκυρο μέρος διεύθυνσης: ελέγξτε κάθε γραμμή."
 
 # needs-review
 msgid "An unexpected error occurred: nothing was changed."
@@ -90,6 +110,10 @@ msgid "Create a token in the Gandi administration"
 msgstr "Δημιουργήστε ένα token στη διαχείριση της Gandi"
 
 # needs-review
+msgid "Destination addresses, one per line"
+msgstr "Διευθύνσεις παραληπτών, μία ανά γραμμή"
+
+# needs-review
 #, python-brace-format
 msgid "Enter the Personal Access Token of the production account {account}."
 msgstr "Εισαγάγετε το Personal Access Token του λογαριασμού παραγωγής {account}."
@@ -127,6 +151,14 @@ msgstr "Η Gandi δεν μπόρεσε να δώσει τιμή αυτή τη σ
 # needs-review
 msgid "Gandi did not find this resource."
 msgstr "Η Gandi δεν βρήκε αυτόν τον πόρο."
+
+# needs-review
+msgid ""
+"Gandi gives no price for the orders of the legacy mail offer: renew or buy from the Gandi "
+"administration. Nothing was bought."
+msgstr ""
+"Η Gandi δεν δίνει τιμή για τις παραγγελίες της παλιάς προσφοράς email: ανανεώστε ή αγοράστε από "
+"τη διαχείριση της Gandi. Δεν αγοράστηκε τίποτα."
 
 # needs-review
 msgid "Gandi gives no price for this duration: choose another duration."
@@ -169,12 +201,33 @@ msgstr ""
 "βοηθό να ανοίξει νέα σελίδα και εισαγάγετε ένα έγκυρο token."
 
 # needs-review
+msgid "Give at least one destination address."
+msgstr "Δώστε τουλάχιστον μία διεύθυνση παραλήπτη."
+
+# needs-review
+msgid "Mailbox password"
+msgstr "Κωδικός πρόσβασης γραμματοκιβωτίου"
+
+# needs-review
+msgid "Message of the responder"
+msgstr "Μήνυμα της αυτόματης απάντησης"
+
+# needs-review
 msgid "No Gandi account is configured: add one first."
 msgstr "Δεν έχει ρυθμιστεί λογαριασμός Gandi: προσθέστε πρώτα έναν."
 
 # needs-review
 msgid "No account has this name: list the accounts to check the name."
 msgstr "Κανένας λογαριασμός δεν έχει αυτό το όνομα: εμφανίστε τους λογαριασμούς για να ελέγξετε το όνομα."
+
+# needs-review
+msgid ""
+"No free slot of this mailbox type can hold a new mailbox: buy one first (mail_slot_purchase), or "
+"delete a mailbox of this type. Nothing was changed."
+msgstr ""
+"Καμία ελεύθερη θέση αυτού του τύπου γραμματοκιβωτίου δεν μπορεί να φιλοξενήσει νέο "
+"γραμματοκιβώτιο: αγοράστε πρώτα μία (mail_slot_purchase) ή διαγράψτε ένα γραμματοκιβώτιο αυτού "
+"του τύπου. Δεν άλλαξε τίποτα."
 
 # needs-review
 msgid ""
@@ -263,6 +316,14 @@ msgstr ""
 "ξανά."
 
 # needs-review
+msgid ""
+"The mailbox password has 8 to 200 characters, with at least one upper-case letter, three digits "
+"and one special character."
+msgstr ""
+"Ο κωδικός του γραμματοκιβωτίου έχει 8 έως 200 χαρακτήρες, με τουλάχιστον ένα κεφαλαίο γράμμα, "
+"τρία ψηφία και έναν ειδικό χαρακτήρα."
+
+# needs-review
 msgid "The operation conflicts with the current state of the resource at Gandi."
 msgstr "Η λειτουργία συγκρούεται με την τρέχουσα κατάσταση του πόρου στη Gandi."
 
@@ -273,6 +334,22 @@ msgstr "Η λειτουργία απορρίφθηκε: δεν άλλαξε τί
 # needs-review
 msgid "The page to enter the token could not be opened in a browser."
 msgstr "Η σελίδα εισαγωγής του token δεν άνοιξε σε πρόγραμμα περιήγησης."
+
+# needs-review
+msgid "The password has 8 to 200 characters."
+msgstr "Ο κωδικός έχει 8 έως 200 χαρακτήρες."
+
+# needs-review
+msgid "The password has at least one special character (neither a letter nor a digit)."
+msgstr "Ο κωδικός έχει τουλάχιστον έναν ειδικό χαρακτήρα (ούτε γράμμα ούτε ψηφίο)."
+
+# needs-review
+msgid "The password has at least one upper-case letter."
+msgstr "Ο κωδικός έχει τουλάχιστον ένα κεφαλαίο γράμμα."
+
+# needs-review
+msgid "The password has at least three digits."
+msgstr "Ο κωδικός έχει τουλάχιστον τρία ψηφία."
 
 # needs-review
 msgid "The preferences of gandi-mcp cannot be read or saved: check the preferences file."
@@ -297,6 +374,14 @@ msgid "The removal of this account was interrupted: remove the account again to 
 msgstr "Η αφαίρεση αυτού του λογαριασμού διακόπηκε: αφαιρέστε ξανά τον λογαριασμό για να ολοκληρωθεί."
 
 # needs-review
+msgid ""
+"The responder is badly formed: its dates are ISO 8601 dates, it ends after it starts, and it has "
+"a message when it is on."
+msgstr ""
+"Η αυτόματη απάντηση δεν είναι σωστή: οι ημερομηνίες της είναι ημερομηνίες ISO 8601, λήγει μετά "
+"την έναρξή της και έχει μήνυμα όταν είναι ενεργή."
+
+# needs-review
 msgid "The snapshot of the zone could not be taken: nothing was changed."
 msgstr "Δεν ήταν δυνατή η δημιουργία στιγμιότυπου της ζώνης: δεν άλλαξε τίποτα."
 
@@ -307,6 +392,11 @@ msgstr "Το token αυτού του λογαριασμού λείπει από 
 # needs-review
 msgid "The value asked on the confirmation page is missing: nothing was changed."
 msgstr "Λείπει η τιμή που ζητήθηκε στη σελίδα επιβεβαίωσης: δεν άλλαξε τίποτα."
+
+# needs-review
+#, python-brace-format
+msgid "There are too many lines: {max} at most."
+msgstr "Υπάρχουν πάρα πολλές γραμμές: το πολύ {max}."
 
 # needs-review
 msgid "This account cannot use this organization: list its organizations to choose one."
@@ -339,6 +429,14 @@ msgid ""
 msgstr ""
 "Αυτός ο λογαριασμός αντικαταστάθηκε ή μετακινήθηκε σε άλλο περιβάλλον στο μεταξύ: δεν άλλαξε "
 "τίποτα, ελέγξτε τον λογαριασμό και δοκιμάστε ξανά."
+
+# needs-review
+msgid ""
+"This address is already used in the domain by a mailbox or a mail forward: choose another one. "
+"Nothing was changed."
+msgstr ""
+"Αυτή η διεύθυνση χρησιμοποιείται ήδη στον τομέα από γραμματοκιβώτιο ή προώθηση email: επιλέξτε "
+"άλλη. Δεν άλλαξε τίποτα."
 
 # needs-review
 msgid "This confirmation is unknown, already used or for another operation: nothing was changed."
@@ -393,6 +491,10 @@ msgid "This is not a valid Personal Access Token: copy it again from the Gandi a
 msgstr "Αυτό δεν είναι έγκυρο Personal Access Token: αντιγράψτε το ξανά από τη διαχείριση της Gandi."
 
 # needs-review
+msgid "This is not a valid address part: use letters, digits, dots or dashes."
+msgstr "Δεν είναι έγκυρο μέρος διεύθυνσης: χρησιμοποιήστε γράμματα, ψηφία, τελείες ή παύλες."
+
+# needs-review
 msgid "This is not an organization identifier: use one returned by the list of organizations."
 msgstr ""
 "Αυτό δεν είναι αναγνωριστικό οργανισμού: χρησιμοποιήστε ένα από αυτά που επιστρέφει η λίστα "
@@ -423,6 +525,12 @@ msgstr ""
 # needs-review
 msgid "This request was refused. Nothing was changed."
 msgstr "Αυτό το αίτημα απορρίφθηκε. Δεν άλλαξε τίποτα."
+
+# needs-review
+msgid "This slot cannot be refunded: it is used, unknown, or past its refund delay. Nothing was changed."
+msgstr ""
+"Αυτή η θέση δεν μπορεί να επιστραφεί με αποζημίωση: χρησιμοποιείται, είναι άγνωστη ή έχει λήξει η"
+" προθεσμία επιστροφής. Δεν άλλαξε τίποτα."
 
 # needs-review
 msgid "This tool can only be used from the Gandi app."
@@ -456,6 +564,24 @@ msgstr "να επιτραπούν λειτουργίες εγγραφής στο
 
 # needs-review
 #, python-brace-format
+msgid "buy {count} {mailbox_type} mailbox slot paid by the month, for {price}"
+msgid_plural "buy {count} {mailbox_type} mailbox slots paid by the month, for {price}"
+msgstr[0] "αγορά θέσεων γραμματοκιβωτίου {mailbox_type} με μηνιαία πληρωμή (ποσότητα: {count}) για {price}"
+msgstr[1] "αγορά θέσεων γραμματοκιβωτίου {mailbox_type} με μηνιαία πληρωμή (ποσότητα: {count}) για {price}"
+
+# needs-review
+#, python-brace-format
+msgid "buy {count} {mailbox_type} mailbox slot paid for 12 months, for {price}"
+msgid_plural "buy {count} {mailbox_type} mailbox slots paid for 12 months, for {price}"
+msgstr[0] ""
+"αγορά θέσεων γραμματοκιβωτίου {mailbox_type} πληρωμένων για 12 μήνες (ποσότητα: {count}) για "
+"{price}"
+msgstr[1] ""
+"αγορά θέσεων γραμματοκιβωτίου {mailbox_type} πληρωμένων για 12 μήνες (ποσότητα: {count}) για "
+"{price}"
+
+# needs-review
+#, python-brace-format
 msgid "change the owner details of {domain}"
 msgstr "αλλαγή των στοιχείων του κατόχου του {domain}"
 
@@ -471,8 +597,34 @@ msgstr ""
 
 # needs-review
 #, python-brace-format
+msgid "change the password of the mailbox {address}"
+msgstr "αλλαγή του κωδικού του γραμματοκιβωτίου {address}"
+
+# needs-review
+#, python-brace-format
+msgid "create a mail forward in the domain {domain}, as typed below"
+msgstr "δημιουργία προώθησης email στον τομέα {domain}, όπως πληκτρολογήθηκε παρακάτω"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"create a {mailbox_type} mailbox in the domain {domain}, with the address and the password typed "
+"below"
+msgstr ""
+"δημιουργία γραμματοκιβωτίου {mailbox_type} στον τομέα {domain}, με τη διεύθυνση και τον κωδικό "
+"που πληκτρολογήθηκαν παρακάτω"
+
+# needs-review
+#, python-brace-format
 msgid "decline the transfer of {domain} to another registrar"
 msgstr "απόρριψη της μεταφοράς του {domain} σε άλλο καταχωρητή"
+
+# needs-review
+#, python-brace-format
+msgid "delete all the messages of the mailbox {address}, for good; it is kept"
+msgstr ""
+"οριστική διαγραφή όλων των μηνυμάτων του γραμματοκιβωτίου {address}· το γραμματοκιβώτιο "
+"διατηρείται"
 
 # needs-review
 #, python-brace-format
@@ -493,6 +645,18 @@ msgstr "διαγραφή του τομέα {domain}: θα χαθεί οριστ�
 #, python-brace-format
 msgid "delete the glue record {host} of {domain}"
 msgstr "διαγραφή της εγγραφής glue {host} του {domain}"
+
+# needs-review
+#, python-brace-format
+msgid "delete the mail forward {address}"
+msgstr "διαγραφή της προώθησης email {address}"
+
+# needs-review
+#, python-brace-format
+msgid "delete the mailbox {address} and all its messages, for good; its slot becomes free"
+msgstr ""
+"οριστική διαγραφή του γραμματοκιβωτίου {address} και όλων των μηνυμάτων του· η θέση του "
+"ελευθερώνεται"
 
 # needs-review
 #, python-brace-format
@@ -532,6 +696,11 @@ msgstr "απενεργοποίηση DNSSEC για το {domain}"
 #, python-brace-format
 msgid "dissociate the TSIG key {key} from the zone of {domain}"
 msgstr "αποσύνδεση του κλειδιού TSIG {key} από τη ζώνη του {domain}"
+
+# needs-review
+#, python-brace-format
+msgid "give back the free slot {slot} of the domain {domain} for a refund"
+msgstr "επιστροφή της ελεύθερης θέσης {slot} του τομέα {domain} με αποζημίωση"
 
 # needs-review
 #, python-brace-format
@@ -576,6 +745,16 @@ msgid ""
 msgstr ""
 "αφαίρεση τιμών από την εγγραφή {type} του {name} στη ζώνη του {domain} (αφαιρούνται: {count}, "
 "απομένουν: {left}; αν δεν απομείνει καμία, η εγγραφή διαγράφεται)"
+
+# needs-review
+#, python-brace-format
+msgid "renew the mailbox {address} for 12 months, for {price}"
+msgstr "ανανέωση του γραμματοκιβωτίου {address} για 12 μήνες, για {price}"
+
+# needs-review
+#, python-brace-format
+msgid "renew the mailbox {address} for one month, for {price}"
+msgstr "ανανέωση του γραμματοκιβωτίου {address} για έναν μήνα, για {price}"
 
 # needs-review
 #, python-brace-format
@@ -632,6 +811,13 @@ msgstr "αντικατάσταση όλων των ετικετών του {doma
 
 # needs-review
 #, python-brace-format
+msgid "replace the destinations of the mail forward {address} with the list typed below"
+msgstr ""
+"αντικατάσταση των παραληπτών της προώθησης email {address} με τη λίστα που πληκτρολογήθηκε "
+"παρακάτω"
+
+# needs-review
+#, python-brace-format
 msgid "replace the nameservers of {domain}; a wrong list makes the domain unreachable"
 msgstr "αντικατάσταση των διακομιστών ονομάτων του {domain}· μια λάθος λίστα κάνει τον τομέα μη προσβάσιμο"
 
@@ -653,6 +839,17 @@ msgstr ""
 
 # needs-review
 #, python-brace-format
+msgid "replace the {count} alias of the mailbox {address} with the list typed below"
+msgid_plural "replace the {count} aliases of the mailbox {address} with the list typed below"
+msgstr[0] ""
+"αντικατάσταση των ψευδωνύμων του γραμματοκιβωτίου {address} (τώρα: {count}) με τη λίστα που "
+"πληκτρολογήθηκε παρακάτω"
+msgstr[1] ""
+"αντικατάσταση των ψευδωνύμων του γραμματοκιβωτίου {address} (τώρα: {count}) με τη λίστα που "
+"πληκτρολογήθηκε παρακάτω"
+
+# needs-review
+#, python-brace-format
 msgid "reset the authorization code of {domain}: the current code stops working"
 msgstr "επαναφορά του κωδικού εξουσιοδότησης του {domain}: ο τρέχων κωδικός παύει να ισχύει"
 
@@ -660,6 +857,13 @@ msgstr "επαναφορά του κωδικού εξουσιοδότησης τ
 #, python-brace-format
 msgid "restore {domain}: {price} including taxes"
 msgstr "επαναφορά του {domain}: {price} με φόρους"
+
+# needs-review
+#, python-brace-format
+msgid "set the antispam to {antispam} and DKIM to {dkim} for every mailbox of the domain {domain}"
+msgstr ""
+"ρύθμιση του antispam σε {antispam} και του DKIM σε {dkim} για όλα τα γραμματοκιβώτια του τομέα "
+"{domain}"
 
 # needs-review
 #, python-brace-format
@@ -677,6 +881,13 @@ msgid "transfer {domain} to Gandi, with {count} year of renewal: {price} includi
 msgid_plural "transfer {domain} to Gandi, with {count} years of renewal: {price} including taxes"
 msgstr[0] "μεταφορά του {domain} στην Gandi, με ανανέωση {count} έτους: {price} με φόρους"
 msgstr[1] "μεταφορά του {domain} στην Gandi, με ανανέωση {count} ετών: {price} με φόρους"
+
+# needs-review
+#, python-brace-format
+msgid "turn on the responder of the mailbox {address}, with the message typed below"
+msgstr ""
+"ενεργοποίηση της αυτόματης απάντησης του γραμματοκιβωτίου {address}, με το μήνυμα που "
+"πληκτρολογήθηκε παρακάτω"
 
 # needs-review
 #, python-brace-format

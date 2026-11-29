@@ -133,3 +133,16 @@ async def test_an_unknown_reference_lists_again_then_is_refused() -> None:
     bob = await codec.encode("id", MailReferenceKind.MAILBOX, Address("bob", DOMAIN))
 
     assert await resolver.resolve(ACCESS, "id", DOMAIN, bob) == Address("bob", DOMAIN)
+
+
+async def test_an_address_in_use_is_seen_after_a_write() -> None:
+    selector, legacy, _, _ = setup()
+    legacy.mailbox_list = [mailbox("ada")]
+    legacy.forward_list = [MailForward(Address("sales", DOMAIN), ("a@b.org",))]
+    resolver = MailReferenceResolver(selector, FakeMailReferenceCodec())
+
+    assert await resolver.in_use(ACCESS, "id", Address("ada", DOMAIN))
+    assert await resolver.in_use(ACCESS, "id", Address("sales", DOMAIN))
+    assert not await resolver.in_use(ACCESS, "id", Address("bob", DOMAIN))
+    legacy.mailbox_list.append(mailbox("bob"))
+    assert await resolver.in_use(ACCESS, "id", Address("bob", DOMAIN))

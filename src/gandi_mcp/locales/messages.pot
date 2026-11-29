@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 01:11+0100\n"
+"POT-Creation-Date: 2026-11-29 08:53+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -20,6 +20,9 @@ msgstr ""
 msgid "A contact field is missing or badly formed: correct the contact."
 msgstr ""
 
+msgid "A destination is not a valid email address: check each line."
+msgstr ""
+
 msgid "A value is out of its allowed range or format: correct it."
 msgstr ""
 
@@ -28,11 +31,23 @@ msgid ""
 "nothing was changed. Ask for the operation again."
 msgstr ""
 
+msgid "Address of the mailbox, the part before the @"
+msgstr ""
+
+msgid "Address to forward, the part before the @"
+msgstr ""
+
+msgid "Aliases, one per line, the part before the @"
+msgstr ""
+
 msgid "An account already has this name: choose another name."
 msgstr ""
 
 #, python-brace-format
 msgid "An account is already named {account}. Nothing was saved."
+msgstr ""
+
+msgid "An alias is not a valid address part: check each line."
 msgstr ""
 
 msgid "An unexpected error occurred: nothing was changed."
@@ -69,6 +84,9 @@ msgstr ""
 msgid "Create a token in the Gandi administration"
 msgstr ""
 
+msgid "Destination addresses, one per line"
+msgstr ""
+
 #, python-brace-format
 msgid "Enter the Personal Access Token of the production account {account}."
 msgstr ""
@@ -98,6 +116,11 @@ msgid ""
 msgstr ""
 
 msgid "Gandi did not find this resource."
+msgstr ""
+
+msgid ""
+"Gandi gives no price for the orders of the legacy mail offer: renew or "
+"buy from the Gandi administration. Nothing was bought."
 msgstr ""
 
 msgid "Gandi gives no price for this duration: choose another duration."
@@ -130,10 +153,25 @@ msgid ""
 " assistant to open a new page, then enter a valid token."
 msgstr ""
 
+msgid "Give at least one destination address."
+msgstr ""
+
+msgid "Mailbox password"
+msgstr ""
+
+msgid "Message of the responder"
+msgstr ""
+
 msgid "No Gandi account is configured: add one first."
 msgstr ""
 
 msgid "No account has this name: list the accounts to check the name."
+msgstr ""
+
+msgid ""
+"No free slot of this mailbox type can hold a new mailbox: buy one first "
+"(mail_slot_purchase), or delete a mailbox of this type. Nothing was "
+"changed."
 msgstr ""
 
 msgid ""
@@ -205,6 +243,11 @@ msgid ""
 "again."
 msgstr ""
 
+msgid ""
+"The mailbox password has 8 to 200 characters, with at least one upper-"
+"case letter, three digits and one special character."
+msgstr ""
+
 msgid "The operation conflicts with the current state of the resource at Gandi."
 msgstr ""
 
@@ -212,6 +255,20 @@ msgid "The operation was refused: nothing was changed."
 msgstr ""
 
 msgid "The page to enter the token could not be opened in a browser."
+msgstr ""
+
+msgid "The password has 8 to 200 characters."
+msgstr ""
+
+msgid ""
+"The password has at least one special character (neither a letter nor a "
+"digit)."
+msgstr ""
+
+msgid "The password has at least one upper-case letter."
+msgstr ""
+
+msgid "The password has at least three digits."
 msgstr ""
 
 msgid ""
@@ -234,6 +291,11 @@ msgid ""
 "finish it."
 msgstr ""
 
+msgid ""
+"The responder is badly formed: its dates are ISO 8601 dates, it ends "
+"after it starts, and it has a message when it is on."
+msgstr ""
+
 msgid "The snapshot of the zone could not be taken: nothing was changed."
 msgstr ""
 
@@ -243,6 +305,10 @@ msgid ""
 msgstr ""
 
 msgid "The value asked on the confirmation page is missing: nothing was changed."
+msgstr ""
+
+#, python-brace-format
+msgid "There are too many lines: {max} at most."
 msgstr ""
 
 msgid ""
@@ -266,6 +332,11 @@ msgstr ""
 msgid ""
 "This account was replaced or moved to another environment in the "
 "meantime: nothing was changed, check the account and try again."
+msgstr ""
+
+msgid ""
+"This address is already used in the domain by a mailbox or a mail "
+"forward: choose another one. Nothing was changed."
 msgstr ""
 
 msgid ""
@@ -308,6 +379,9 @@ msgid ""
 "administration."
 msgstr ""
 
+msgid "This is not a valid address part: use letters, digits, dots or dashes."
+msgstr ""
+
 msgid ""
 "This is not an organization identifier: use one returned by the list of "
 "organizations."
@@ -332,6 +406,11 @@ msgid ""
 msgstr ""
 
 msgid "This request was refused. Nothing was changed."
+msgstr ""
+
+msgid ""
+"This slot cannot be refunded: it is used, unknown, or past its refund "
+"delay. Nothing was changed."
 msgstr ""
 
 msgid "This tool can only be used from the Gandi app."
@@ -359,6 +438,18 @@ msgid "allow write operations on the account {account}"
 msgstr ""
 
 #, python-brace-format
+msgid "buy {count} {mailbox_type} mailbox slot paid by the month, for {price}"
+msgid_plural "buy {count} {mailbox_type} mailbox slots paid by the month, for {price}"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
+msgid "buy {count} {mailbox_type} mailbox slot paid for 12 months, for {price}"
+msgid_plural "buy {count} {mailbox_type} mailbox slots paid for 12 months, for {price}"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
 msgid "change the owner details of {domain}"
 msgstr ""
 
@@ -370,7 +461,25 @@ msgid ""
 msgstr ""
 
 #, python-brace-format
+msgid "change the password of the mailbox {address}"
+msgstr ""
+
+#, python-brace-format
+msgid "create a mail forward in the domain {domain}, as typed below"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"create a {mailbox_type} mailbox in the domain {domain}, with the address "
+"and the password typed below"
+msgstr ""
+
+#, python-brace-format
 msgid "decline the transfer of {domain} to another registrar"
+msgstr ""
+
+#, python-brace-format
+msgid "delete all the messages of the mailbox {address}, for good; it is kept"
 msgstr ""
 
 #, python-brace-format
@@ -387,6 +496,16 @@ msgstr ""
 
 #, python-brace-format
 msgid "delete the glue record {host} of {domain}"
+msgstr ""
+
+#, python-brace-format
+msgid "delete the mail forward {address}"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"delete the mailbox {address} and all its messages, for good; its slot "
+"becomes free"
 msgstr ""
 
 #, python-brace-format
@@ -422,6 +541,10 @@ msgid "dissociate the TSIG key {key} from the zone of {domain}"
 msgstr ""
 
 #, python-brace-format
+msgid "give back the free slot {slot} of the domain {domain} for a refund"
+msgstr ""
+
+#, python-brace-format
 msgid ""
 "give the domain {domain} to a new owner; Gandi may charge for it "
 "depending on the extension, and the amount is not known in advance"
@@ -452,6 +575,14 @@ msgstr ""
 msgid ""
 "remove values of the {type} record of {name} in the zone of {domain} "
 "(removed: {count}, left: {left}; with none left, the record is deleted)"
+msgstr ""
+
+#, python-brace-format
+msgid "renew the mailbox {address} for 12 months, for {price}"
+msgstr ""
+
+#, python-brace-format
+msgid "renew the mailbox {address} for one month, for {price}"
 msgstr ""
 
 #, python-brace-format
@@ -494,6 +625,12 @@ msgstr ""
 
 #, python-brace-format
 msgid ""
+"replace the destinations of the mail forward {address} with the list "
+"typed below"
+msgstr ""
+
+#, python-brace-format
+msgid ""
 "replace the nameservers of {domain}; a wrong list makes the domain "
 "unreachable"
 msgstr ""
@@ -511,11 +648,27 @@ msgid ""
 msgstr ""
 
 #, python-brace-format
+msgid ""
+"replace the {count} alias of the mailbox {address} with the list typed "
+"below"
+msgid_plural ""
+"replace the {count} aliases of the mailbox {address} with the list typed "
+"below"
+msgstr[0] ""
+msgstr[1] ""
+
+#, python-brace-format
 msgid "reset the authorization code of {domain}: the current code stops working"
 msgstr ""
 
 #, python-brace-format
 msgid "restore {domain}: {price} including taxes"
+msgstr ""
+
+#, python-brace-format
+msgid ""
+"set the antispam to {antispam} and DKIM to {dkim} for every mailbox of "
+"the domain {domain}"
 msgstr ""
 
 #, python-brace-format
@@ -537,6 +690,12 @@ msgid_plural ""
 "including taxes"
 msgstr[0] ""
 msgstr[1] ""
+
+#, python-brace-format
+msgid ""
+"turn on the responder of the mailbox {address}, with the message typed "
+"below"
+msgstr ""
 
 #, python-brace-format
 msgid "unlock {domain}: it can then be transferred to another registrar"

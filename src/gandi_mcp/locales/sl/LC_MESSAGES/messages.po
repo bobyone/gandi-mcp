@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 01:11+0100\n"
+"POT-Creation-Date: 2026-11-29 08:53+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: sl\n"
@@ -24,6 +24,10 @@ msgid "A contact field is missing or badly formed: correct the contact."
 msgstr "Polje stika manjka ali je napačno: popravite stik."
 
 # needs-review
+msgid "A destination is not a valid email address: check each line."
+msgstr "Prejemnik ni veljaven e-poštni naslov: preverite vsako vrstico."
+
+# needs-review
 msgid "A value is out of its allowed range or format: correct it."
 msgstr "Vrednost je zunaj dovoljenega obsega ali oblike: popravite jo."
 
@@ -36,6 +40,18 @@ msgstr ""
 "zahtevajte operacijo."
 
 # needs-review
+msgid "Address of the mailbox, the part before the @"
+msgstr "Naslov poštnega predala, del pred @"
+
+# needs-review
+msgid "Address to forward, the part before the @"
+msgstr "Naslov za posredovanje, del pred @"
+
+# needs-review
+msgid "Aliases, one per line, the part before the @"
+msgstr "Vzdevki, po eden v vrstici, del pred @"
+
+# needs-review
 msgid "An account already has this name: choose another name."
 msgstr "Račun s tem imenom že obstaja: izberite drugo ime."
 
@@ -43,6 +59,10 @@ msgstr "Račun s tem imenom že obstaja: izberite drugo ime."
 #, python-brace-format
 msgid "An account is already named {account}. Nothing was saved."
 msgstr "Račun z imenom {account} že obstaja. Nič ni bilo shranjeno."
+
+# needs-review
+msgid "An alias is not a valid address part: check each line."
+msgstr "Vzdevek ni veljaven del naslova: preverite vsako vrstico."
 
 # needs-review
 msgid "An unexpected error occurred: nothing was changed."
@@ -91,6 +111,10 @@ msgid "Create a token in the Gandi administration"
 msgstr "Ustvarite žeton v skrbništvu Gandi"
 
 # needs-review
+msgid "Destination addresses, one per line"
+msgstr "Naslovi prejemnikov, po eden v vrstici"
+
+# needs-review
 #, python-brace-format
 msgid "Enter the Personal Access Token of the production account {account}."
 msgstr "Vnesite Personal Access Token produkcijskega računa {account}."
@@ -128,6 +152,14 @@ msgstr "Gandi trenutno ni mogel podati cene: nič ni bilo kupljeno. Poskusite zn
 # needs-review
 msgid "Gandi did not find this resource."
 msgstr "Gandi ni našel tega vira."
+
+# needs-review
+msgid ""
+"Gandi gives no price for the orders of the legacy mail offer: renew or buy from the Gandi "
+"administration. Nothing was bought."
+msgstr ""
+"Gandi ne navaja cene za naročila stare poštne ponudbe: podaljšajte ali kupite v upravi Gandi. Nič"
+" ni bilo kupljeno."
 
 # needs-review
 msgid "Gandi gives no price for this duration: choose another duration."
@@ -168,12 +200,32 @@ msgstr ""
 "stran, nato vnesite veljaven žeton."
 
 # needs-review
+msgid "Give at least one destination address."
+msgstr "Navedite vsaj en naslov prejemnika."
+
+# needs-review
+msgid "Mailbox password"
+msgstr "Geslo poštnega predala"
+
+# needs-review
+msgid "Message of the responder"
+msgstr "Sporočilo samodejnega odgovora"
+
+# needs-review
 msgid "No Gandi account is configured: add one first."
 msgstr "Noben račun Gandi ni nastavljen: najprej ga dodajte."
 
 # needs-review
 msgid "No account has this name: list the accounts to check the name."
 msgstr "Noben račun nima tega imena: prikažite seznam računov in preverite ime."
+
+# needs-review
+msgid ""
+"No free slot of this mailbox type can hold a new mailbox: buy one first (mail_slot_purchase), or "
+"delete a mailbox of this type. Nothing was changed."
+msgstr ""
+"Nobeno prosto mesto te vrste predala ne more sprejeti novega poštnega predala: najprej kupite "
+"mesto (mail_slot_purchase) ali izbrišite predal te vrste. Nič ni bilo spremenjeno."
 
 # needs-review
 msgid ""
@@ -258,6 +310,14 @@ msgid "The keyring of the system is unavailable: unlock or install it, then try 
 msgstr "Obesek za ključe sistema ni na voljo: odklenite ga ali namestite, nato poskusite znova."
 
 # needs-review
+msgid ""
+"The mailbox password has 8 to 200 characters, with at least one upper-case letter, three digits "
+"and one special character."
+msgstr ""
+"Geslo poštnega predala ima od 8 do 200 znakov, vsaj eno veliko črko, tri števke in en poseben "
+"znak."
+
+# needs-review
 msgid "The operation conflicts with the current state of the resource at Gandi."
 msgstr "Operacija je v sporu s trenutnim stanjem vira pri Gandiju."
 
@@ -268,6 +328,22 @@ msgstr "Operacija je bila zavrnjena: nič ni bilo spremenjeno."
 # needs-review
 msgid "The page to enter the token could not be opened in a browser."
 msgstr "Strani za vnos žetona ni bilo mogoče odpreti v brskalniku."
+
+# needs-review
+msgid "The password has 8 to 200 characters."
+msgstr "Geslo ima od 8 do 200 znakov."
+
+# needs-review
+msgid "The password has at least one special character (neither a letter nor a digit)."
+msgstr "Geslo ima vsaj en poseben znak (ne črko ne števke)."
+
+# needs-review
+msgid "The password has at least one upper-case letter."
+msgstr "Geslo ima vsaj eno veliko črko."
+
+# needs-review
+msgid "The password has at least three digits."
+msgstr "Geslo ima vsaj tri števke."
 
 # needs-review
 msgid "The preferences of gandi-mcp cannot be read or saved: check the preferences file."
@@ -290,6 +366,14 @@ msgid "The removal of this account was interrupted: remove the account again to 
 msgstr "Odstranitev tega računa je bila prekinjena: znova odstranite račun, da jo dokončate."
 
 # needs-review
+msgid ""
+"The responder is badly formed: its dates are ISO 8601 dates, it ends after it starts, and it has "
+"a message when it is on."
+msgstr ""
+"Samodejni odgovor je napačno oblikovan: njegovi datumi so datumi ISO 8601, konča se po začetku in"
+" ima sporočilo, ko je vklopljen."
+
+# needs-review
 msgid "The snapshot of the zone could not be taken: nothing was changed."
 msgstr "Posnetka cone ni bilo mogoče ustvariti: nič ni bilo spremenjeno."
 
@@ -300,6 +384,11 @@ msgstr "Žeton tega računa manjka v obesku za ključe: zamenjajte žeton račun
 # needs-review
 msgid "The value asked on the confirmation page is missing: nothing was changed."
 msgstr "Manjka vrednost, zahtevana na strani za potrditev: nič ni bilo spremenjeno."
+
+# needs-review
+#, python-brace-format
+msgid "There are too many lines: {max} at most."
+msgstr "Vrstic je preveč: največ {max}."
 
 # needs-review
 msgid "This account cannot use this organization: list its organizations to choose one."
@@ -328,6 +417,14 @@ msgid ""
 msgstr ""
 "Ta račun je bil medtem zamenjan ali premaknjen v drugo okolje: nič ni bilo spremenjeno, preverite"
 " račun in poskusite znova."
+
+# needs-review
+msgid ""
+"This address is already used in the domain by a mailbox or a mail forward: choose another one. "
+"Nothing was changed."
+msgstr ""
+"Ta naslov v domeni že uporablja poštni predal ali posredovanje pošte: izberite drugega. Nič ni "
+"bilo spremenjeno."
 
 # needs-review
 msgid "This confirmation is unknown, already used or for another operation: nothing was changed."
@@ -374,6 +471,10 @@ msgid "This is not a valid Personal Access Token: copy it again from the Gandi a
 msgstr "To ni veljaven Personal Access Token: znova ga kopirajte iz skrbništva Gandi."
 
 # needs-review
+msgid "This is not a valid address part: use letters, digits, dots or dashes."
+msgstr "To ni veljaven del naslova: uporabite črke, števke, pike ali vezaje."
+
+# needs-review
 msgid "This is not an organization identifier: use one returned by the list of organizations."
 msgstr "To ni identifikator organizacije: uporabite enega od tistih, ki jih vrne seznam organizacij."
 
@@ -400,6 +501,12 @@ msgstr ""
 # needs-review
 msgid "This request was refused. Nothing was changed."
 msgstr "Ta zahteva je bila zavrnjena. Nič ni bilo spremenjeno."
+
+# needs-review
+msgid "This slot cannot be refunded: it is used, unknown, or past its refund delay. Nothing was changed."
+msgstr ""
+"Tega mesta ni mogoče vrniti za povračilo: je v uporabi, neznano ali je rok za povračilo potekel. "
+"Nič ni bilo spremenjeno."
 
 # needs-review
 msgid "This tool can only be used from the Gandi app."
@@ -431,6 +538,24 @@ msgstr "dovoliti operacije pisanja v računu {account}"
 
 # needs-review
 #, python-brace-format
+msgid "buy {count} {mailbox_type} mailbox slot paid by the month, for {price}"
+msgid_plural "buy {count} {mailbox_type} mailbox slots paid by the month, for {price}"
+msgstr[0] "kupiti mesta za predale {mailbox_type}, plačana mesečno (število: {count}), za {price}"
+msgstr[1] "kupiti mesta za predale {mailbox_type}, plačana mesečno (število: {count}), za {price}"
+msgstr[2] "kupiti mesta za predale {mailbox_type}, plačana mesečno (število: {count}), za {price}"
+msgstr[3] "kupiti mesta za predale {mailbox_type}, plačana mesečno (število: {count}), za {price}"
+
+# needs-review
+#, python-brace-format
+msgid "buy {count} {mailbox_type} mailbox slot paid for 12 months, for {price}"
+msgid_plural "buy {count} {mailbox_type} mailbox slots paid for 12 months, for {price}"
+msgstr[0] "kupiti mesta za predale {mailbox_type}, plačana za 12 mesecev (število: {count}), za {price}"
+msgstr[1] "kupiti mesta za predale {mailbox_type}, plačana za 12 mesecev (število: {count}), za {price}"
+msgstr[2] "kupiti mesta za predale {mailbox_type}, plačana za 12 mesecev (število: {count}), za {price}"
+msgstr[3] "kupiti mesta za predale {mailbox_type}, plačana za 12 mesecev (število: {count}), za {price}"
+
+# needs-review
+#, python-brace-format
 msgid "change the owner details of {domain}"
 msgstr "sprememba podatkov imetnika {domain}"
 
@@ -445,8 +570,30 @@ msgstr ""
 
 # needs-review
 #, python-brace-format
+msgid "change the password of the mailbox {address}"
+msgstr "spremeniti geslo poštnega predala {address}"
+
+# needs-review
+#, python-brace-format
+msgid "create a mail forward in the domain {domain}, as typed below"
+msgstr "ustvariti posredovanje pošte v domeni {domain}, kot je vneseno spodaj"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"create a {mailbox_type} mailbox in the domain {domain}, with the address and the password typed "
+"below"
+msgstr "ustvariti poštni predal {mailbox_type} v domeni {domain} z naslovom in geslom, vnesenima spodaj"
+
+# needs-review
+#, python-brace-format
 msgid "decline the transfer of {domain} to another registrar"
 msgstr "zavrnitev prenosa {domain} k drugemu registrarju"
+
+# needs-review
+#, python-brace-format
+msgid "delete all the messages of the mailbox {address}, for good; it is kept"
+msgstr "trajno izbrisati vsa sporočila poštnega predala {address}; predal ostane"
 
 # needs-review
 #, python-brace-format
@@ -467,6 +614,16 @@ msgstr "izbris domene {domain}: za vedno bo izgubljena"
 #, python-brace-format
 msgid "delete the glue record {host} of {domain}"
 msgstr "izbris zapisa glue {host} domene {domain}"
+
+# needs-review
+#, python-brace-format
+msgid "delete the mail forward {address}"
+msgstr "izbrisati posredovanje pošte {address}"
+
+# needs-review
+#, python-brace-format
+msgid "delete the mailbox {address} and all its messages, for good; its slot becomes free"
+msgstr "trajno izbrisati poštni predal {address} in vsa njegova sporočila; njegovo mesto postane prosto"
 
 # needs-review
 #, python-brace-format
@@ -506,6 +663,11 @@ msgstr "izklop DNSSEC za {domain}"
 #, python-brace-format
 msgid "dissociate the TSIG key {key} from the zone of {domain}"
 msgstr "odklopiti ključ TSIG {key} od cone {domain}"
+
+# needs-review
+#, python-brace-format
+msgid "give back the free slot {slot} of the domain {domain} for a refund"
+msgstr "vrniti prosto mesto {slot} domene {domain} za povračilo"
 
 # needs-review
 #, python-brace-format
@@ -552,6 +714,16 @@ msgid ""
 msgstr ""
 "odstraniti vrednosti zapisa {type} za {name} v coni {domain} (odstranjene: {count}, preostale: "
 "{left}; če ne ostane nobena, se zapis izbriše)"
+
+# needs-review
+#, python-brace-format
+msgid "renew the mailbox {address} for 12 months, for {price}"
+msgstr "podaljšati poštni predal {address} za 12 mesecev za {price}"
+
+# needs-review
+#, python-brace-format
+msgid "renew the mailbox {address} for one month, for {price}"
+msgstr "podaljšati poštni predal {address} za en mesec za {price}"
 
 # needs-review
 #, python-brace-format
@@ -606,6 +778,11 @@ msgstr "zamenjava vseh oznak domene {domain}"
 
 # needs-review
 #, python-brace-format
+msgid "replace the destinations of the mail forward {address} with the list typed below"
+msgstr "zamenjati prejemnike posredovanja pošte {address} s seznamom, vnesenim spodaj"
+
+# needs-review
+#, python-brace-format
 msgid "replace the nameservers of {domain}; a wrong list makes the domain unreachable"
 msgstr "zamenjava imenskih strežnikov {domain}; napačen seznam naredi domeno nedosegljivo"
 
@@ -623,6 +800,15 @@ msgstr "zamenjati vrednosti zapisa {type} za {name} v coni {domain} (zdaj: {coun
 
 # needs-review
 #, python-brace-format
+msgid "replace the {count} alias of the mailbox {address} with the list typed below"
+msgid_plural "replace the {count} aliases of the mailbox {address} with the list typed below"
+msgstr[0] "zamenjati vzdevke poštnega predala {address} (zdaj: {count}) s seznamom, vnesenim spodaj"
+msgstr[1] "zamenjati vzdevke poštnega predala {address} (zdaj: {count}) s seznamom, vnesenim spodaj"
+msgstr[2] "zamenjati vzdevke poštnega predala {address} (zdaj: {count}) s seznamom, vnesenim spodaj"
+msgstr[3] "zamenjati vzdevke poštnega predala {address} (zdaj: {count}) s seznamom, vnesenim spodaj"
+
+# needs-review
+#, python-brace-format
 msgid "reset the authorization code of {domain}: the current code stops working"
 msgstr "ponastavitev avtorizacijske kode {domain}: trenutna koda ne bo več delovala"
 
@@ -630,6 +816,13 @@ msgstr "ponastavitev avtorizacijske kode {domain}: trenutna koda ne bo več delo
 #, python-brace-format
 msgid "restore {domain}: {price} including taxes"
 msgstr "obnovitev {domain}: {price} z davki"
+
+# needs-review
+#, python-brace-format
+msgid "set the antispam to {antispam} and DKIM to {dkim} for every mailbox of the domain {domain}"
+msgstr ""
+"nastaviti filter neželene pošte na {antispam} in DKIM na {dkim} za vse poštne predale domene "
+"{domain}"
 
 # needs-review
 #, python-brace-format
@@ -649,6 +842,11 @@ msgstr[0] "prenos {domain} k Gandiju s podaljšanjem za {count} leto: {price} z 
 msgstr[1] "prenos {domain} k Gandiju s podaljšanjem za {count} leti: {price} z davki"
 msgstr[2] "prenos {domain} k Gandiju s podaljšanjem za {count} leta: {price} z davki"
 msgstr[3] "prenos {domain} k Gandiju s podaljšanjem za {count} let: {price} z davki"
+
+# needs-review
+#, python-brace-format
+msgid "turn on the responder of the mailbox {address}, with the message typed below"
+msgstr "vklopiti samodejni odgovor poštnega predala {address} s sporočilom, vnesenim spodaj"
 
 # needs-review
 #, python-brace-format

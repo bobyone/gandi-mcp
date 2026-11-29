@@ -7,8 +7,15 @@ from gandi_mcp.domains.page_request import PageRequest
 from gandi_mcp.gandi.exceptions import GandiNotFoundError
 from gandi_mcp.gandi.gandi_access import GandiAccess
 from gandi_mcp.gandi.gandi_client import QueryValue
-from gandi_mcp.gandi.gandi_response import GandiResponse
+from gandi_mcp.gandi.gandi_response import GandiResponse, JsonValue
 from gandi_mcp.mail.address import Address
+from gandi_mcp.mail.capabilities.mail_settings_capable import MailSettingsCapable
+from gandi_mcp.mail.capabilities.purge_capable import PurgeCapable
+from gandi_mcp.mail.capabilities.slot_refund_capable import SlotRefundCapable
+from gandi_mcp.mail.changes.mailbox_change import MailboxChange
+from gandi_mcp.mail.changes.new_mailbox import NewMailbox
+from gandi_mcp.mail.exceptions import SlotNotRefundableError
+from gandi_mcp.mail.gandi.gandi_bodies import change_body
 from gandi_mcp.mail.gandi.gandi_values import (
     Wire,
     address,
@@ -31,6 +38,8 @@ from gandi_mcp.mail.mailbox import Mailbox
 from gandi_mcp.mail.mailbox_slot import MailboxSlot
 from gandi_mcp.mail.responder import Responder
 
+FREE = "inactive"
+"""State of a free slot of the legacy offer (a used one is ``active``)."""
 TO_CONVERT = "to_convert"
 """Issue of a free mailbox that must be renewed to become a paid one."""
 
@@ -85,11 +94,13 @@ def _slot(wire: Wire) -> MailboxSlot | None:
     )
 
 
-class LegacyMailGateway(MailGateway):
+class LegacyMailGateway(MailGateway, PurgeCapable, SlotRefundCapable, MailSettingsCapable):
     """The Email API: everything is under the domain; a mailbox has a UUID.
 
     A mailbox given by its address is found by its login (exact local part), then
     read by its UUID. The API lists no domain: a legacy mail domain must be named.
+    A mail forward is designated by the local part of its source. It orders
+    nothing: Gandi gives no price for its orders (ADR 21).
     """
 
     @property
@@ -146,6 +157,71 @@ class LegacyMailGateway(MailGateway):
         data = (await self._get(access, endpoints.slots(domain.value))).data
         return parsed(items(data), _slot, "slots")
 
+    async def has_free_slot(
+        self, access: GandiAccess, domain: DomainName, mailbox_type: str, duration_months: int
+    ) -> bool:
+        """A free slot is ``inactive``; its paid period does not matter here."""
+        return any(
+            slot.state == FREE and slot.mailbox_type == mailbox_type
+            for slot in await self.slots(access, domain)
+        )
+
+    async def create_mailbox(self, access: GandiAccess, mailbox: NewMailbox) -> None:
+        body: dict[str, JsonValue] = {
+            "login": mailbox.address.local_part,
+            "mailbox_type": mailbox.mailbox_type,
+            "password": mailbox.password.reveal(),
+        }
+        if mailbox.aliases:
+            body["aliases"] = list(mailbox.aliases)
+        await self._send(access, "POST", endpoints.mailboxes(mailbox.address.domain.value), body)
+
+    async def update_mailbox(
+        self, access: GandiAccess, address: Address, change: MailboxChange
+    ) -> None:
+        found = await self.mailbox(access, address)
+        path = endpoints.mailbox(address.domain.value, found.gandi_id)
+        await self._send(access, "PATCH", path, change_body(change, "enabled"))
+
+    async def delete_mailbox(self, access: GandiAccess, address: Address) -> None:
+        found = await self.mailbox(access, address)
+        await self._send(access, "DELETE", endpoints.mailbox(address.domain.value, found.gandi_id))
+
+    async def purge_mailbox(self, access: GandiAccess, address: Address) -> None:
+        found = await self.mailbox(access, address)
+        path = endpoints.mailbox_contents(address.domain.value, found.gandi_id)
+        await self._send(access, "DELETE", path)
+
+    async def create_forward(
+        self, access: GandiAccess, source: Address, destinations: tuple[str, ...]
+    ) -> None:
+        body: JsonValue = {"source": source.local_part, "destinations": list(destinations)}
+        await self._send(access, "POST", endpoints.forwards(source.domain.value), body)
+
+    async def update_forward(
+        self, access: GandiAccess, source: Address, destinations: tuple[str, ...]
+    ) -> None:
+        path = endpoints.forward(source.domain.value, source.local_part)
+        await self._send(access, "PUT", path, {"destinations": list(destinations)})
+
+    async def delete_forward(self, access: GandiAccess, source: Address) -> None:
+        path = endpoints.forward(source.domain.value, source.local_part)
+        await self._send(access, "DELETE", path)
+
+    async def refund_slot(self, access: GandiAccess, domain: DomainName, slot_id: str) -> None:
+        slot = next(
+            (item for item in await self.slots(access, domain) if item.slot_id == slot_id), None
+        )
+        if slot is None or slot.state != FREE or slot.refundable is not True:
+            raise SlotNotRefundableError("the slot is used, unknown or not refundable")
+        await self._send(access, "DELETE", endpoints.slot(domain.value, slot_id))
+
+    async def change_settings(
+        self, access: GandiAccess, domain: DomainName, antispam: str, dkim: str
+    ) -> None:
+        body: JsonValue = {"antispam": antispam, "dkim": dkim}
+        await self._send(access, "PATCH", endpoints.offer(domain.value), body)
+
     async def _get(
         self,
         access: GandiAccess,
@@ -154,4 +230,11 @@ class LegacyMailGateway(MailGateway):
     ) -> GandiResponse:
         return await access.client.request(
             access.environment, access.token, "GET", path, query=query
+        )
+
+    async def _send(
+        self, access: GandiAccess, method: str, path: tuple[str, ...], body: JsonValue = None
+    ) -> GandiResponse:
+        return await access.client.request(
+            access.environment, access.token, method, path, body=body
         )

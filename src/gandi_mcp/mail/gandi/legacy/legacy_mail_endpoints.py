@@ -29,3 +29,18 @@ def forwards(domain: str) -> tuple[str, ...]:
 def slots(domain: str) -> tuple[str, ...]:
     """``email/slots/{domain}``."""
     return ("email", "slots", domain)
+
+
+def mailbox_contents(domain: str, mailbox_id: str) -> tuple[str, ...]:
+    """``email/mailboxes/{domain}/{mailbox_id}/contents``: purge of a mailbox."""
+    return (*mailbox(domain, mailbox_id), "contents")
+
+
+def forward(domain: str, source: str) -> tuple[str, ...]:
+    """``email/forwards/{domain}/{source}``, ``source`` being the local part."""
+    return (*forwards(domain), source)
+
+
+def slot(domain: str, slot_id: str) -> tuple[str, ...]:
+    """``email/slots/{domain}/{slot_id}``."""
+    return (*slots(domain), slot_id)

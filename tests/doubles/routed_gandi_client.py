@@ -28,10 +28,21 @@ class RoutedGandiClient(GandiClient):
     calls: list[tuple[str, tuple[str, ...], Mapping[str, QueryValue] | None]] = field(
         default_factory=list
     )
+    sent: list[tuple[str, tuple[str, ...], JsonValue, bool]] = field(default_factory=list)
+    """The method, path, body and dry run flag of each request."""
+    accept_writes: bool = False
+    """Whether a write without a route is accepted (``202``, or a successful dry run)
+    rather than a 404."""
 
     def answer(self, path: tuple[str, ...], data: JsonValue, *, total: int | None = None) -> None:
         """Answer ``GET path`` with ``data``."""
         self.routes[("GET", path)] = GandiResponse(200, data, total_count=total)
+
+    def answer_to(
+        self, method: str, path: tuple[str, ...], data: JsonValue = None, status: int = 202
+    ) -> None:
+        """Answer ``method path`` with ``data`` and ``status``."""
+        self.routes[(method, path)] = GandiResponse(status, data)
 
     async def request(
         self,
@@ -49,9 +60,16 @@ class RoutedGandiClient(GandiClient):
     ) -> GandiResponse:
         key = (method, tuple(path))
         self.calls.append((method, tuple(path), query))
+        self.sent.append((method, tuple(path), body, dry_run))
         outcome = self.routes.get(key)
         if isinstance(outcome, list):
             outcome = outcome.pop(0) if len(outcome) > 1 else outcome[0]
+        if outcome is None and self.accept_writes and method != "GET":
+            outcome = (
+                GandiResponse(200, {"status": "success"})
+                if dry_run
+                else GandiResponse(202, {"message": "accepted"})
+            )
         if outcome is None:
             raise GandiNotFoundError("the Gandi resource does not exist")
         if isinstance(outcome, Exception):

@@ -21,3 +21,18 @@ def domain(name: str) -> tuple[str, ...]:
 def mailbox(address: str) -> tuple[str, ...]:
     """``mailbox/mailboxes/{email}``; the client encodes the ``@`` of the segment."""
     return (*MAILBOXES, address)
+
+
+def renewal(address: str) -> tuple[str, ...]:
+    """``mailbox/mailboxes/{email}/renew``."""
+    return (*mailbox(address), "renew")
+
+
+def forward(source: str) -> tuple[str, ...]:
+    """``mailbox/forwards/{source}``, ``source`` being the full address."""
+    return (*FORWARDS, source)
+
+
+def validation(name: str) -> tuple[str, ...]:
+    """``mailbox/domains/{domain}/validate``."""
+    return (*domain(name), "validate")

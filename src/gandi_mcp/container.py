@@ -34,10 +34,13 @@ from gandi_mcp.mail.gandi.legacy.legacy_mail_gateway import LegacyMailGateway
 from gandi_mcp.mail.hmac.hmac_mail_reference_codec import HmacMailReferenceCodec
 from gandi_mcp.mail.mail_gateway_selector import MailGatewaySelector
 from gandi_mcp.mail.mail_reference_resolver import MailReferenceResolver
+from gandi_mcp.mail.quotes.gandi.gandi_mail_quote_provider import GandiMailQuoteProvider
+from gandi_mcp.mail.quotes.mail_quote_request import MailQuoteRequest
 from gandi_mcp.mail.views.mail_app_view import MailAppView
 from gandi_mcp.mail.views.mail_model_view import MailModelView
 from gandi_mcp.operations.mail.mail_read_factory import MailReadFactory
 from gandi_mcp.operations.mail.mail_services import MailServices
+from gandi_mcp.operations.mail.mail_write_factory import MailWriteFactory
 from gandi_mcp.operations.operation_executor import OperationExecutor
 from gandi_mcp.operations.order_executor import OrderExecutor
 from gandi_mcp.operations.text_file_exporter import TextFileExporter
@@ -72,6 +75,7 @@ from gandi_mcp.protocol.tools.livedns.verification_tools import VerificationTool
 from gandi_mcp.protocol.tools.livedns.zone_tools import ZoneTools
 from gandi_mcp.protocol.tools.livedns.zone_transfer_tools import ZoneTransferTools
 from gandi_mcp.protocol.tools.mail.mail_read_tools import MailReadTools
+from gandi_mcp.protocol.tools.mail.mail_write_tools import MailWriteTools
 from gandi_mcp.protocol.tools.organization_tools import OrganizationTools
 from gandi_mcp.quotes.composite.composite_quote_provider import CompositeQuoteProvider
 from gandi_mcp.secrets.keyring.keyring_secret_store import KeyringSecretStore
@@ -172,6 +176,8 @@ class ApplicationContainer(containers.DeclarativeContainer):
         accounts_tools,
         result_filters,
     )
+    legacy_mail_gateway = providers.Singleton(LegacyMailGateway)
+    current_mail_gateway = providers.Singleton(CurrentMailGateway)
     order_executor = providers.Singleton(
         OrderExecutor,
         account_service,
@@ -181,7 +187,12 @@ class ApplicationContainer(containers.DeclarativeContainer):
         quotes=providers.Singleton(
             CompositeQuoteProvider,
             providers.Dict(
-                {DomainQuoteRequest: providers.Singleton(GandiDomainQuoteProvider, gandi_client)}
+                {
+                    DomainQuoteRequest: providers.Singleton(GandiDomainQuoteProvider, gandi_client),
+                    MailQuoteRequest: providers.Singleton(
+                        GandiMailQuoteProvider, gandi_client, current_mail_gateway
+                    ),
+                }
             ),
         ),
         translator=translator,
@@ -205,9 +216,7 @@ class ApplicationContainer(containers.DeclarativeContainer):
     mail_gateway_selector = providers.Singleton(
         MailGatewaySelector,
         providers.Singleton(GandiMailOfferResolver),
-        providers.List(
-            providers.Singleton(LegacyMailGateway), providers.Singleton(CurrentMailGateway)
-        ),
+        providers.List(legacy_mail_gateway, current_mail_gateway),
     )
     mail_reference_codec = providers.Singleton(HmacMailReferenceCodec, secret_store)
     mail_services = providers.Singleton(
@@ -216,12 +225,14 @@ class ApplicationContainer(containers.DeclarativeContainer):
         mail_reference_codec,
         providers.Singleton(MailReferenceResolver, mail_gateway_selector, mail_reference_codec),
     )
+    mail_filters = providers.List(address_redactor, secret_field_filter, long_text_filter)
     mail_tool_runner = providers.Singleton(
-        EndpointToolRunner,
-        operation_executor,
-        accounts_tools,
-        providers.List(address_redactor, secret_field_filter, long_text_filter),
+        EndpointToolRunner, operation_executor, accounts_tools, mail_filters
     )
+    mail_order_runner = providers.Singleton(
+        DomainOrderRunner, order_executor, accounts_tools, mail_filters
+    )
+    mail_write_factory = providers.Singleton(MailWriteFactory, account_service, mail_services)
 
     tool_modules = providers.List(
         accounts_tools,
@@ -255,6 +266,9 @@ class ApplicationContainer(containers.DeclarativeContainer):
                 MailReadFactory, account_service, mail_services, providers.Singleton(MailModelView)
             ),
         ),
+        providers.Singleton(
+            MailWriteTools, mail_tool_runner, mail_order_runner, mail_write_factory
+        ),
     )
 
     accounts_app_tools = providers.Singleton(
@@ -282,6 +296,7 @@ class ApplicationContainer(containers.DeclarativeContainer):
         providers.Singleton(
             MailReadFactory, account_service, mail_services, providers.Singleton(MailAppView)
         ),
+        mail_write_factory,
     )
 
     server = providers.Singleton(

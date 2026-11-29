@@ -6,15 +6,25 @@ import hashlib
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
+from gandi_mcp.accounts.organization_id import OrganizationId
 from gandi_mcp.domains.domain_name import DomainName
 from gandi_mcp.domains.page_request import PageRequest
 from gandi_mcp.gandi.exceptions import GandiNotFoundError
 from gandi_mcp.gandi.gandi_access import GandiAccess
+from gandi_mcp.gandi.gandi_response import GandiResponse
 from gandi_mcp.mail.address import Address
+from gandi_mcp.mail.capabilities.dns_validation_capable import DnsValidationCapable
 from gandi_mcp.mail.capabilities.mail_domain_list_capable import MailDomainListCapable
+from gandi_mcp.mail.capabilities.mail_order_capable import MailOrderCapable
+from gandi_mcp.mail.capabilities.mail_settings_capable import MailSettingsCapable
 from gandi_mcp.mail.capabilities.product_catalog_capable import ProductCatalogCapable
+from gandi_mcp.mail.capabilities.purge_capable import PurgeCapable
 from gandi_mcp.mail.capabilities.slot_quota_capable import SlotQuotaCapable
-from gandi_mcp.mail.exceptions import MailDomainNotFoundError
+from gandi_mcp.mail.capabilities.slot_refund_capable import SlotRefundCapable
+from gandi_mcp.mail.changes.mailbox_change import MailboxChange
+from gandi_mcp.mail.changes.new_mailbox import NewMailbox
+from gandi_mcp.mail.changes.slot_order import SlotOrder
+from gandi_mcp.mail.exceptions import MailDomainNotFoundError, SlotNotRefundableError
 from gandi_mcp.mail.mail_domain import MailDomain
 from gandi_mcp.mail.mail_forward import MailForward
 from gandi_mcp.mail.mail_gateway import MailGateway
@@ -31,14 +41,20 @@ from gandi_mcp.mail.slot_quota import SlotQuota
 
 
 @dataclass
-class FakeLegacyGateway(MailGateway):
-    """Mailboxes and forwards kept in lists; pages are slices; calls are counted."""
+class FakeMailGateway(MailGateway):
+    """Mailboxes and forwards kept in lists; pages are slices; calls are counted.
+
+    Writes change the lists and are recorded in ``writes`` with their arguments;
+    ``free_slot`` is what ``has_free_slot`` answers.
+    """
 
     mailbox_list: list[Mailbox] = field(default_factory=list)
     forward_list: list[MailForward] = field(default_factory=list)
     slot_list: list[MailboxSlot] = field(default_factory=list)
     calls: list[str] = field(default_factory=list)
     failure: Exception | None = None
+    writes: list[tuple[str, object]] = field(default_factory=list)
+    free_slot: bool | None = True
 
     @property
     def offer(self) -> MailOffer:
@@ -76,6 +92,46 @@ class FakeLegacyGateway(MailGateway):
         self._called("slots")
         return tuple(self.slot_list)
 
+    async def has_free_slot(
+        self, access: GandiAccess, domain: DomainName, mailbox_type: str, duration_months: int
+    ) -> bool | None:
+        self._called("has_free_slot")
+        return self.free_slot
+
+    async def create_mailbox(self, access: GandiAccess, mailbox: NewMailbox) -> None:
+        self._wrote("create_mailbox", mailbox)
+        self.mailbox_list.append(Mailbox(mailbox.address, self.offer, f"id-{len(self.writes)}"))
+
+    async def update_mailbox(
+        self, access: GandiAccess, address: Address, change: MailboxChange
+    ) -> None:
+        await self.mailbox(access, address)
+        self._wrote("update_mailbox", (address, change))
+
+    async def delete_mailbox(self, access: GandiAccess, address: Address) -> None:
+        found = await self.mailbox(access, address)
+        self._wrote("delete_mailbox", address)
+        self.mailbox_list.remove(found)
+
+    async def create_forward(
+        self, access: GandiAccess, source: Address, destinations: tuple[str, ...]
+    ) -> None:
+        self._wrote("create_forward", (source, destinations))
+        self.forward_list.append(MailForward(source, destinations))
+
+    async def update_forward(
+        self, access: GandiAccess, source: Address, destinations: tuple[str, ...]
+    ) -> None:
+        self._wrote("update_forward", (source, destinations))
+        self.forward_list = [
+            MailForward(source, destinations) if item.source == source else item
+            for item in self.forward_list
+        ]
+
+    async def delete_forward(self, access: GandiAccess, source: Address) -> None:
+        self._wrote("delete_forward", source)
+        self.forward_list = [item for item in self.forward_list if item.source != source]
+
     @staticmethod
     def _page[T](listed: list[T], kept: Callable[[T], bool], page: PageRequest) -> MailPage[T]:
         """Like a Gandi search: the page is cut first, then the other domains are dropped."""
@@ -87,16 +143,53 @@ class FakeLegacyGateway(MailGateway):
             len(window),
         )
 
+    def _wrote(self, name: str, arguments: object) -> None:
+        self._called(name)
+        self.writes.append((name, arguments))
+        if self.failure is not None:  # pragma: no cover - raised by _called first
+            raise self.failure
+
+
+@dataclass
+class FakeLegacyGateway(FakeMailGateway, PurgeCapable, SlotRefundCapable, MailSettingsCapable):
+    """The common fake, with the capabilities of the legacy offer."""
+
+    async def purge_mailbox(self, access: GandiAccess, address: Address) -> None:
+        await self.mailbox(access, address)
+        self._wrote("purge_mailbox", address)
+
+    async def refund_slot(self, access: GandiAccess, domain: DomainName, slot_id: str) -> None:
+        if not any(slot.slot_id == slot_id for slot in self.slot_list):
+            raise SlotNotRefundableError("unknown")
+        self._wrote("refund_slot", slot_id)
+
+    async def change_settings(
+        self, access: GandiAccess, domain: DomainName, antispam: str, dkim: str
+    ) -> None:
+        self._wrote("change_settings", (antispam, dkim))
+
 
 @dataclass
 class FakeCurrentGateway(
-    FakeLegacyGateway, MailDomainListCapable, ProductCatalogCapable, SlotQuotaCapable
+    FakeMailGateway,
+    MailDomainListCapable,
+    ProductCatalogCapable,
+    SlotQuotaCapable,
+    DnsValidationCapable,
+    MailOrderCapable,
 ):
-    """The legacy fake, with the capabilities of the current offer."""
+    """The common fake, with the capabilities of the current offer.
+
+    Orders answer ``order_status`` (a dry run answers ``dry_run_answer``).
+    """
 
     domain_list: list[MailDomain] = field(default_factory=list)
     product_list: list[MailboxProduct] = field(default_factory=list)
     quota_list: list[SlotQuota] = field(default_factory=list)
+    order_status: int = 202
+    dry_run_answer: GandiResponse = field(
+        default_factory=lambda: GandiResponse(200, {"status": "success"})
+    )
 
     @property
     def offer(self) -> MailOffer:
@@ -113,6 +206,36 @@ class FakeCurrentGateway(
     async def slot_quotas(self, access: GandiAccess) -> tuple[SlotQuota, ...]:
         self._called("slot_quotas")
         return tuple(self.quota_list)
+
+    async def validate_dns(
+        self, access: GandiAccess, domain: DomainName, records: tuple[str, ...]
+    ) -> None:
+        self._wrote("validate_dns", records)
+
+    @property
+    def renewal_dry_run(self) -> bool:
+        return True
+
+    async def renew_mailbox(
+        self,
+        access: GandiAccess,
+        address: Address,
+        duration_months: int,
+        organization: OrganizationId | None,
+        *,
+        dry_run: bool = False,
+    ) -> GandiResponse:
+        if dry_run:
+            self._called("renew_mailbox_check")
+            return self.dry_run_answer
+        self._wrote("renew_mailbox", (address, duration_months, organization))
+        return GandiResponse(self.order_status, {"message": "ok"})
+
+    async def purchase_slots(
+        self, access: GandiAccess, order: SlotOrder, organization: OrganizationId | None
+    ) -> GandiResponse:
+        self._wrote("purchase_slots", (order, organization))
+        return GandiResponse(self.order_status, {"message": "ok"})
 
 
 @dataclass
