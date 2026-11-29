@@ -148,7 +148,9 @@ class HttpGandiClient(GandiClient):
         return GandiResponse(
             status=response.status_code,
             data=data,
-            total_count=_count(response.headers.get("total-count")),
+            total_count=_count(
+                response.headers.get("total-count", response.headers.get("x-total-count"))
+            ),
             filtered_count=_count(response.headers.get("filtered-count")),
             location=response.headers.get("location"),
         )

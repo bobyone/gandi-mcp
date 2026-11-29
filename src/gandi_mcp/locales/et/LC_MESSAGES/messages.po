@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 00:13+0100\n"
+"POT-Creation-Date: 2026-11-29 01:11+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: et\n"
@@ -173,6 +173,14 @@ msgid "No account has this name: list the accounts to check the name."
 msgstr "Selle nimega kontot pole: kuvage kontode loend ja kontrollige nime."
 
 # needs-review
+msgid ""
+"No mailbox or mail forward of this domain has this mail reference: list them again to get their "
+"references."
+msgstr ""
+"Ühelgi selle domeeni postkastil ega posti edasisuunamisel pole seda postiviidet: loetlege need "
+"uuesti, et saada nende viited."
+
+# needs-review
 msgid "Open this page to confirm or refuse the operation."
 msgstr "Avage see leht, et toiming kinnitada või tagasi lükata."
 
@@ -323,8 +331,20 @@ msgid "This confirmation is unknown, already used or for another operation: noth
 msgstr "See kinnitus on tundmatu, juba kasutatud või teise toimingu jaoks: midagi ei muudetud."
 
 # needs-review
+msgid ""
+"This domain has no Gandi mail: check the domain name, or activate its mail in the Gandi "
+"administration."
+msgstr ""
+"Sellel domeenil pole Gandi posti: kontrollige domeeninime või aktiveerige selle post Gandi "
+"halduses."
+
+# needs-review
 msgid "This domain is not available for registration: nothing was bought."
 msgstr "See domeen ei ole registreerimiseks saadaval: midagi ei ostetud."
+
+# needs-review
+msgid "This email address is not valid: check it."
+msgstr "See e-posti aadress ei ole kehtiv: kontrollige seda."
 
 # needs-review
 msgid "This file already exists in the work directory: choose another name, or ask to replace it."
@@ -361,6 +381,10 @@ msgstr ""
 # needs-review
 msgid "This name is not a valid domain name: check its spelling, e.g. example.com."
 msgstr "See nimi ei ole kehtiv domeeninimi: kontrollige õigekirja, nt example.com."
+
+# needs-review
+msgid "This operation is not available with the mail offer of this domain: nothing was changed."
+msgstr "See toiming pole selle domeeni postipakkumisega saadaval: midagi ei muudetud."
 
 # needs-review
 msgid "This page has expired or was already used. Nothing was changed."

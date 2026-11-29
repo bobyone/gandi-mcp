@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 00:13+0100\n"
+"POT-Creation-Date: 2026-11-29 01:11+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: lv\n"
@@ -176,6 +176,14 @@ msgid "No account has this name: list the accounts to check the name."
 msgstr "Nav konta ar šādu nosaukumu: parādiet kontu sarakstu, lai pārbaudītu nosaukumu."
 
 # needs-review
+msgid ""
+"No mailbox or mail forward of this domain has this mail reference: list them again to get their "
+"references."
+msgstr ""
+"Nevienai šī domēna pastkastītei vai pasta pāradresācijai nav šīs pasta atsauces: uzskaitiet tās "
+"vēlreiz, lai iegūtu to atsauces."
+
+# needs-review
 msgid "Open this page to confirm or refuse the operation."
 msgstr "Atveriet šo lapu, lai apstiprinātu vai noraidītu darbību."
 
@@ -330,8 +338,20 @@ msgid "This confirmation is unknown, already used or for another operation: noth
 msgstr "Šis apstiprinājums nav zināms, jau izmantots vai paredzēts citai darbībai: nekas netika mainīts."
 
 # needs-review
+msgid ""
+"This domain has no Gandi mail: check the domain name, or activate its mail in the Gandi "
+"administration."
+msgstr ""
+"Šim domēnam nav Gandi pasta: pārbaudiet domēna nosaukumu vai aktivizējiet tā pastu Gandi "
+"administrācijā."
+
+# needs-review
 msgid "This domain is not available for registration: nothing was bought."
 msgstr "Šis domēns nav pieejams reģistrācijai: nekas netika nopirkts."
+
+# needs-review
+msgid "This email address is not valid: check it."
+msgstr "Šī e-pasta adrese nav derīga: pārbaudiet to."
 
 # needs-review
 msgid "This file already exists in the work directory: choose another name, or ask to replace it."
@@ -366,6 +386,10 @@ msgstr "Tas nav organizācijas identifikators: izmantojiet kādu no organizācij
 # needs-review
 msgid "This name is not a valid domain name: check its spelling, e.g. example.com."
 msgstr "Šis nosaukums nav derīgs domēna vārds: pārbaudiet rakstību, piem., example.com."
+
+# needs-review
+msgid "This operation is not available with the mail offer of this domain: nothing was changed."
+msgstr "Šī darbība nav pieejama ar šī domēna pasta piedāvājumu: nekas netika mainīts."
 
 # needs-review
 msgid "This page has expired or was already used. Nothing was changed."

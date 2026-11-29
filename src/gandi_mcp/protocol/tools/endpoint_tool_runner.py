@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Shared runner of the endpoint tools: account, rules, filtering and framing."""
 
+import inspect
 from collections.abc import Awaitable, Callable, Mapping, Sequence
 from typing import Annotated, Any
 
@@ -157,17 +158,23 @@ class EndpointToolRunner:
     async def read_operation(
         self,
         ctx: Context[Any, Any],
-        operation: Callable[[], Operation],
+        operation: Callable[[], Operation | Awaitable[Operation]],
         account: str | None,
+        *,
+        page: tuple[int, int] | None = None,
     ) -> dict[str, Any]:
         """Read through an operation that is not a single endpoint (several calls).
 
-        The operation is built by a function, so that its validation errors are
-        explained like the others.
+        The operation is built by a function, possibly asynchronous, so that its
+        validation errors are explained like the others. ``page`` is the page the
+        operation reads, for a list.
         """
 
         async def run() -> dict[str, Any]:
-            return await self._read(ctx, operation(), account, None, Disclosure(), None, None)
+            built = operation()
+            ready = await built if inspect.isawaitable(built) else built
+            request = PageRequest(*page) if page is not None else None
+            return await self._read(ctx, ready, account, request, Disclosure(), None, None)
 
         return await self._accounts.guard(run)
 

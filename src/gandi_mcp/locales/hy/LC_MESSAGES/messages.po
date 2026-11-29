@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 00:13+0100\n"
+"POT-Creation-Date: 2026-11-29 01:11+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: hy\n"
@@ -179,6 +179,14 @@ msgid "No account has this name: list the accounts to check the name."
 msgstr "Այս անունով հաշիվ չկա․ ցուցադրեք հաշիվների ցանկը՝ անունը ստուգելու համար։"
 
 # needs-review
+msgid ""
+"No mailbox or mail forward of this domain has this mail reference: list them again to get their "
+"references."
+msgstr ""
+"Այս դոմենի ոչ մի փոստարկղ կամ փոստի վերահասցեավորում այս փոստային հղումը չունի. կրկին ցուցադրեք "
+"դրանք՝ դրանց հղումները ստանալու համար։"
+
+# needs-review
 msgid "Open this page to confirm or refuse the operation."
 msgstr "Բացեք այս էջը՝ գործողությունը հաստատելու կամ մերժելու համար։"
 
@@ -331,8 +339,20 @@ msgid "This confirmation is unknown, already used or for another operation: noth
 msgstr "Այս հաստատումն անհայտ է, արդեն օգտագործված է կամ այլ գործողության համար է․ ոչինչ չի փոխվել։"
 
 # needs-review
+msgid ""
+"This domain has no Gandi mail: check the domain name, or activate its mail in the Gandi "
+"administration."
+msgstr ""
+"Այս դոմենը Gandi փոստ չունի. ստուգեք դոմենի անունը կամ միացրեք դրա փոստը Gandi-ի կառավարման "
+"վահանակում։"
+
+# needs-review
 msgid "This domain is not available for registration: nothing was bought."
 msgstr "Այս դոմենը հասանելի չէ գրանցման համար. ոչինչ չի գնվել։"
+
+# needs-review
+msgid "This email address is not valid: check it."
+msgstr "Այս էլ. փոստի հասցեն վավեր չէ. ստուգեք այն։"
 
 # needs-review
 msgid "This file already exists in the work directory: choose another name, or ask to replace it."
@@ -369,6 +389,10 @@ msgstr "Սա կազմակերպության նույնացուցիչ չէ. օգ�
 # needs-review
 msgid "This name is not a valid domain name: check its spelling, e.g. example.com."
 msgstr "Այս անունը վավեր դոմենային անուն չէ. ստուգեք ուղղագրությունը, օրինակ՝ example.com։"
+
+# needs-review
+msgid "This operation is not available with the mail offer of this domain: nothing was changed."
+msgstr "Այս գործողությունը հասանելի չէ այս դոմենի փոստային առաջարկով. ոչինչ չի փոխվել։"
 
 # needs-review
 msgid "This page has expired or was already used. Nothing was changed."

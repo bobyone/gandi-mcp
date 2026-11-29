@@ -13,6 +13,7 @@ from gandi_mcp.confirmation.channels.elicitation_channel import ElicitationChann
 from gandi_mcp.confirmation.channels.local_link_channel import LocalLinkChannel
 from gandi_mcp.confirmation.confirmation_service import ConfirmationService
 from gandi_mcp.confirmation.pending_confirmations import PendingConfirmations
+from gandi_mcp.content.address_redactor import AddressRedactor
 from gandi_mcp.content.long_text_filter import LongTextFilter
 from gandi_mcp.content.secret_field_filter import SecretFieldFilter
 from gandi_mcp.domains.contacts.contact_redactor import ContactRedactor
@@ -27,6 +28,16 @@ from gandi_mcp.livedns.zone_files.zone_file_service import ZoneFileService
 from gandi_mcp.local_pages.starlette.starlette_local_page_server import (
     StarletteLocalPageServer,
 )
+from gandi_mcp.mail.gandi.current.current_mail_gateway import CurrentMailGateway
+from gandi_mcp.mail.gandi.gandi_mail_offer_resolver import GandiMailOfferResolver
+from gandi_mcp.mail.gandi.legacy.legacy_mail_gateway import LegacyMailGateway
+from gandi_mcp.mail.hmac.hmac_mail_reference_codec import HmacMailReferenceCodec
+from gandi_mcp.mail.mail_gateway_selector import MailGatewaySelector
+from gandi_mcp.mail.mail_reference_resolver import MailReferenceResolver
+from gandi_mcp.mail.views.mail_app_view import MailAppView
+from gandi_mcp.mail.views.mail_model_view import MailModelView
+from gandi_mcp.operations.mail.mail_read_factory import MailReadFactory
+from gandi_mcp.operations.mail.mail_services import MailServices
 from gandi_mcp.operations.operation_executor import OperationExecutor
 from gandi_mcp.operations.order_executor import OrderExecutor
 from gandi_mcp.operations.text_file_exporter import TextFileExporter
@@ -34,6 +45,7 @@ from gandi_mcp.preferences.json.json_preferences_store import JsonPreferencesSto
 from gandi_mcp.protocol.app.accounts_app_tools import AccountsAppTools
 from gandi_mcp.protocol.app.app_resource import load_app_html
 from gandi_mcp.protocol.app.livedns_app_tools import LiveDnsAppTools
+from gandi_mcp.protocol.app.mail_app_tools import MailAppTools
 from gandi_mcp.protocol.error_presenter import ErrorPresenter
 from gandi_mcp.protocol.server_factory import create_server
 from gandi_mcp.protocol.tools.accounts_tools import AccountsTools
@@ -59,6 +71,7 @@ from gandi_mcp.protocol.tools.livedns.snapshot_tools import SnapshotTools
 from gandi_mcp.protocol.tools.livedns.verification_tools import VerificationTools
 from gandi_mcp.protocol.tools.livedns.zone_tools import ZoneTools
 from gandi_mcp.protocol.tools.livedns.zone_transfer_tools import ZoneTransferTools
+from gandi_mcp.protocol.tools.mail.mail_read_tools import MailReadTools
 from gandi_mcp.protocol.tools.organization_tools import OrganizationTools
 from gandi_mcp.quotes.composite.composite_quote_provider import CompositeQuoteProvider
 from gandi_mcp.secrets.keyring.keyring_secret_store import KeyringSecretStore
@@ -147,6 +160,7 @@ class ApplicationContainer(containers.DeclarativeContainer):
     # Contacts and secrets first: the long text filter then sees the summarized data
     # (ADR 10), and a hidden secret never counts in the length of a text.
     result_filters = providers.List(contact_redactor, secret_field_filter, long_text_filter)
+    address_redactor = providers.Singleton(AddressRedactor)
     error_presenter = providers.Singleton(ErrorPresenter, translator, long_text_filter)
 
     accounts_tools = providers.Singleton(
@@ -186,6 +200,29 @@ class ApplicationContainer(containers.DeclarativeContainer):
         secret_store,
         providers.Singleton(GandiOrganizationDirectory, gandi_client),
     )
+    # Mail (ADR 19, ADR 20): one core for both offers; the model view and the
+    # address filter keep every address from the model.
+    mail_gateway_selector = providers.Singleton(
+        MailGatewaySelector,
+        providers.Singleton(GandiMailOfferResolver),
+        providers.List(
+            providers.Singleton(LegacyMailGateway), providers.Singleton(CurrentMailGateway)
+        ),
+    )
+    mail_reference_codec = providers.Singleton(HmacMailReferenceCodec, secret_store)
+    mail_services = providers.Singleton(
+        MailServices,
+        mail_gateway_selector,
+        mail_reference_codec,
+        providers.Singleton(MailReferenceResolver, mail_gateway_selector, mail_reference_codec),
+    )
+    mail_tool_runner = providers.Singleton(
+        EndpointToolRunner,
+        operation_executor,
+        accounts_tools,
+        providers.List(address_redactor, secret_field_filter, long_text_filter),
+    )
+
     tool_modules = providers.List(
         accounts_tools,
         providers.Singleton(OrganizationTools, organization_service, accounts_tools),
@@ -211,6 +248,13 @@ class ApplicationContainer(containers.DeclarativeContainer):
         providers.Singleton(
             ZoneTransferTools, endpoint_tool_runner, text_file_exporter, accounts_tools
         ),
+        providers.Singleton(
+            MailReadTools,
+            mail_tool_runner,
+            providers.Singleton(
+                MailReadFactory, account_service, mail_services, providers.Singleton(MailModelView)
+            ),
+        ),
     )
 
     accounts_app_tools = providers.Singleton(
@@ -223,21 +267,27 @@ class ApplicationContainer(containers.DeclarativeContainer):
 
     # The App gets the full values of the records (ADR 16): no long text filter, and
     # its results never reach the model.
-    livedns_app_tools = providers.Singleton(
-        LiveDnsAppTools,
-        providers.Singleton(
-            EndpointToolRunner,
-            operation_executor,
-            accounts_tools,
-            providers.List(secret_field_filter),
-        ),
+    app_tool_runner = providers.Singleton(
+        EndpointToolRunner,
+        operation_executor,
         accounts_tools,
+        providers.List(secret_field_filter),
+    )
+    livedns_app_tools = providers.Singleton(LiveDnsAppTools, app_tool_runner, accounts_tools)
+    # The "Mailboxes" screen shows the addresses (ADR 20): App view, no address filter.
+    mail_app_tools = providers.Singleton(
+        MailAppTools,
+        app_tool_runner,
+        accounts_tools,
+        providers.Singleton(
+            MailReadFactory, account_service, mail_services, providers.Singleton(MailAppView)
+        ),
     )
 
     server = providers.Singleton(
         create_server,
         version=config.app.version,
         tool_modules=tool_modules,
-        app_modules=providers.List(accounts_app_tools, livedns_app_tools),
+        app_modules=providers.List(accounts_app_tools, livedns_app_tools, mail_app_tools),
         closers=providers.List(gandi_client.provided.close, local_pages.provided.close),
     )

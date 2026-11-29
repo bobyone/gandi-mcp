@@ -67,3 +67,12 @@ def test_app_only_and_tool_error(presenter: ErrorPresenter) -> None:
     error = presenter.tool_error(NoAccountError("x"))
     assert isinstance(error, ToolError)
     assert "add one first" in str(error)
+
+
+def test_addresses_in_gandi_details_are_hidden(presenter: ErrorPresenter) -> None:
+    error = GandiValidationError("400", ("ada@example.com is already used",))
+
+    text = presenter.message(error)
+
+    assert "ada@example.com" not in text
+    assert text.endswith("- [address hidden] is already used")

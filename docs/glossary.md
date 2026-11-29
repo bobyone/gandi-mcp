@@ -67,7 +67,7 @@ in the UI says "not displayed".
 | Owner change | Changing the owner of a domain; may be billable. | `owner_change` | not displayed |
 | Trademark claim | The trademark notice to accept before registering some names. | `claim` | not displayed |
 | Automatic renewal | The renewal Gandi performs by itself before expiry. | `autorenew` | Automatic renewal (`column.autorenew`) |
-| Renewal | Extending the registration of a domain; a billable procedure. | `renewal` | Renew (`action.renew`) |
+| Renewal | Extending the registration of a domain, or a mailbox, for a duration; a billable procedure. | `renewal` | Renew (`action.renew`) |
 | Restore | Recovering an expired domain during its redemption period; a billable procedure. | `restore` | not displayed |
 | Registration | Buying a domain name that nobody holds yet, for a duration; a billable procedure. | `registration` | Register a domain (`action.register`) |
 | Expiry date | The date until which a domain is registered at its registry, stored in UTC. | `expires_at` | Expiry date (`column.expiry`) |
@@ -89,6 +89,25 @@ in the UI says "not displayed".
 | Zone transfer | The copy of a zone to a secondary server (AXFR). | `zone_transfer` | not displayed |
 | TSIG key | A shared secret authenticating a zone transfer; its secret never reaches the model. | `tsig_key` | not displayed |
 | Configuration sample | The configuration of a secondary server software (bind, knot, nsd, powerdns) for a TSIG key, given by Gandi; it holds the secret of the key. | `configuration` (`livedns_tsig_config`) | not displayed |
+| Mail domain | A domain whose mail is hosted by Gandi, registered at Gandi or elsewhere. | `mail_domain` | not displayed |
+| Mail offer | The generation hosting the mailboxes of a mail domain: the legacy offer or the current offer; all the mailboxes of a domain belong to one. | `mail_offer` | not displayed |
+| Legacy offer | The mail offer reached through the deprecated Gandi Email API (offer versions 1 to 3). | `MailOffer.LEGACY` (`legacy`) | not displayed |
+| Current offer | The mail offer reached through the Gandi Mailbox API (offer version 4), also for domains registered elsewhere. | `MailOffer.CURRENT` (`current`) | not displayed |
+| Mailbox | A mail box of a mail domain, designated by its address. | `mailbox` | not displayed |
+| Address | A local part and a mail domain (`name@domain`); personal data, never sent to the model (ADR 20). | `address` | not displayed |
+| Mailbox type | The formula of a mailbox (size, options) as Gandi names it (`standard`, `premium`...). | `mailbox_type` | not displayed |
+| Alias | Another address of the same domain delivering into a mailbox. | `alias` | not displayed |
+| Mail forward | An address of the domain sending its mail to one or more destinations, without a mailbox; distinct from a web redirection. | `mail_forward` | not displayed |
+| Forward destination | An address receiving the mail of a mail forward, possibly of another domain; personal data of a third party. | `forward_destination` | not displayed |
+| Responder | A message sent in reply to the mail a mailbox receives, optionally between two dates. | `responder` | not displayed |
+| Mailbox password | The access secret of a mailbox; always a secret input, never through the model. | `mailbox_password` | not displayed |
+| Mailbox slot | A paid right to host one mailbox of a type for a duration; free or used; per domain on the legacy offer, per organization on the current offer. | `mailbox_slot` | not displayed |
+| Slot quota | The number of mailbox slots of each type an organization may hold (current offer). | `slot_quota` | not displayed |
+| Purge | Deleting all the content of a mailbox, which is kept (legacy offer); a destructive operation. | `purge` | not displayed |
+| Refund | Giving back a free mailbox slot for a refund, within the delay set by Gandi (legacy offer); a destructive operation. | `refund` | not displayed |
+| DNS validation | Gandi's check that the zone of a mail domain publishes the records its mail needs (MX, SPF, DKIM, verification TXT) (current offer). | `dns_validation` | not displayed |
+| Mail settings | The antispam and DKIM settings of a domain (legacy offer). | `mail_settings` | not displayed |
+| Mail reference | An opaque identifier of a mailbox (`mbx-...`) or a mail forward (`fwd-...`) given to the model instead of its address; specific to an account, it does not reveal the address (ADR 20). | `mail_reference` | not displayed |
 | Domain verification | A TXT or CNAME validation value published by Gandi, for example for an ACME DNS-01 challenge. | `domain_verification` | not displayed |
 
 ## UI labels by language

@@ -1,0 +1,81 @@
+# SPDX-FileCopyrightText: 2026 bobyone
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Finding the address a mail reference designates."""
+
+import logging
+
+from gandi_mcp.domains.domain_name import DomainName
+from gandi_mcp.domains.page_request import PageRequest
+from gandi_mcp.gandi.gandi_access import GandiAccess
+from gandi_mcp.mail.address import Address
+from gandi_mcp.mail.exceptions import MailReferenceNotFoundError
+from gandi_mcp.mail.mail_gateway import MailGateway
+from gandi_mcp.mail.mail_gateway_selector import MailGatewaySelector
+from gandi_mcp.mail.mail_reference import MailReference
+from gandi_mcp.mail.mail_reference_codec import MailReferenceCodec
+from gandi_mcp.mail.mail_reference_kind import MailReferenceKind
+
+PER_PAGE = 100
+MAX_PAGES = 50
+"""A domain with more than 5,000 mailboxes or forwards is searched in part only."""
+
+type Key = tuple[str, str, MailReferenceKind]
+
+logger = logging.getLogger(__name__)
+
+
+class MailReferenceResolver:
+    """List the mailboxes or the mail forwards of the domain and encode each address.
+
+    What was found is kept for the life of the process, per account, domain and
+    kind; an unknown reference lists the domain again once.
+    """
+
+    def __init__(self, selector: MailGatewaySelector, codec: MailReferenceCodec) -> None:
+        self._selector = selector
+        self._codec = codec
+        self._known: dict[Key, dict[MailReference, Address]] = {}
+
+    async def resolve(
+        self, access: GandiAccess, identity: str, domain: DomainName, reference: MailReference
+    ) -> Address:
+        """The address of the mailbox or mail forward the reference designates.
+
+        Raises:
+            MailReferenceNotFoundError: if no item of the domain has this reference.
+            MailDomainNotFoundError, GandiError: from the gateway.
+        """
+        key = (identity, domain.value, reference.kind)
+        found = self._known.get(key, {}).get(reference)
+        if found is None:
+            self._known[key] = await self._listed(access, identity, domain, reference.kind)
+            found = self._known[key].get(reference)
+        if found is None:
+            raise MailReferenceNotFoundError("no item of the domain has this mail reference")
+        return found
+
+    async def _listed(
+        self, access: GandiAccess, identity: str, domain: DomainName, kind: MailReferenceKind
+    ) -> dict[MailReference, Address]:
+        listed: dict[MailReference, Address] = {}
+        for number in range(1, MAX_PAGES + 1):
+            page = PageRequest(number, PER_PAGE)
+
+            async def read(gateway: MailGateway, page: PageRequest = page) -> list[Address]:
+                if kind is MailReferenceKind.MAILBOX:
+                    return [
+                        item.address
+                        for item in (await gateway.mailboxes(access, domain, page)).items
+                    ]
+                return [
+                    item.source for item in (await gateway.forwards(access, domain, page)).items
+                ]
+
+            addresses = await self._selector.run(access, domain, read)
+            for address in addresses:
+                listed[await self._codec.encode(identity, kind, address)] = address
+            if len(addresses) < PER_PAGE:
+                break
+        else:
+            logger.warning("mail references searched in the first %d pages only", MAX_PAGES)
+        return listed

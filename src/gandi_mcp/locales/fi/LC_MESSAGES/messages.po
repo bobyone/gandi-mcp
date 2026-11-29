@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 00:13+0100\n"
+"POT-Creation-Date: 2026-11-29 01:11+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: fi\n"
@@ -175,6 +175,14 @@ msgid "No account has this name: list the accounts to check the name."
 msgstr "Millään tilillä ei ole tätä nimeä: listaa tilit ja tarkista nimi."
 
 # needs-review
+msgid ""
+"No mailbox or mail forward of this domain has this mail reference: list them again to get their "
+"references."
+msgstr ""
+"Millään tämän verkkotunnuksen postilaatikolla tai sähköpostin edelleenlähetyksellä ei ole tätä "
+"sähköpostiviitettä: listaa ne uudelleen saadaksesi niiden viitteet."
+
+# needs-review
 msgid "Open this page to confirm or refuse the operation."
 msgstr "Avaa tämä sivu vahvistaaksesi tai hylätäksesi toiminnon."
 
@@ -329,8 +337,20 @@ msgid "This confirmation is unknown, already used or for another operation: noth
 msgstr "Tämä vahvistus on tuntematon, jo käytetty tai toiselle toiminnolle: mitään ei muutettu."
 
 # needs-review
+msgid ""
+"This domain has no Gandi mail: check the domain name, or activate its mail in the Gandi "
+"administration."
+msgstr ""
+"Tällä verkkotunnuksella ei ole Gandi-sähköpostia: tarkista verkkotunnuksen nimi tai ota sen "
+"sähköposti käyttöön Gandin hallinnassa."
+
+# needs-review
 msgid "This domain is not available for registration: nothing was bought."
 msgstr "Tätä verkkotunnusta ei voi rekisteröidä: mitään ei ostettu."
+
+# needs-review
+msgid "This email address is not valid: check it."
+msgstr "Tämä sähköpostiosoite ei ole kelvollinen: tarkista se."
 
 # needs-review
 msgid "This file already exists in the work directory: choose another name, or ask to replace it."
@@ -367,6 +387,12 @@ msgstr "Tämä ei ole organisaation tunniste: käytä organisaatioluettelon pala
 # needs-review
 msgid "This name is not a valid domain name: check its spelling, e.g. example.com."
 msgstr "Tämä nimi ei ole kelvollinen verkkotunnus: tarkista kirjoitusasu, esim. example.com."
+
+# needs-review
+msgid "This operation is not available with the mail offer of this domain: nothing was changed."
+msgstr ""
+"Tämä toiminto ei ole käytettävissä tämän verkkotunnuksen sähköpostitarjouksella: mitään ei "
+"muutettu."
 
 # needs-review
 msgid "This page has expired or was already used. Nothing was changed."

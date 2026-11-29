@@ -92,6 +92,13 @@ All notable changes are documented here. The format follows
 - MCP App: a "DNS zone" screen to browse the records of a LiveDNS domain
   (type filter, pages, full values), add, edit and delete a record, and create
   or restore a snapshot, confirmed by the server. (#6)
+- Mail reads over both Gandi mail offers (legacy Email API, current Mailbox
+  API), with one set of tools (ADR 19): `mail_domains`, `mail_domain` (offer,
+  DNS validation or mail settings), `mail_mailboxes`, `mail_mailbox`,
+  `mail_forwards`, `mail_slots`, `mail_products`, `mail_slot_quota`, and the
+  app-only `app_mail_mailboxes`, `app_mail_mailbox`, `app_mail_forwards`. No
+  mail address nor responder message reaches the model: mail references
+  (`mbx-...`, `fwd-...`) stand for them (ADR 20). (#19)
 
 ### Changed
 
@@ -102,6 +109,8 @@ All notable changes are documented here. The format follows
   a message), typed on the local page and never returned to the model
   (ADR 17); quotes cover any kind of product, not only domains (ADR 18). No
   change of tools nor results. (#19)
+- Addresses quoted by Gandi in error details are hidden for every tool
+  (ADR 20). (#19)
 
 ### Fixed
 

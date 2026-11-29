@@ -28,12 +28,14 @@ flowchart LR
   their common rules), `confirmation` (chain of confirmation channels),
   `token_entry` (token entry sessions), `interaction` (elicitation, browser),
   `i18n` (translation), `quotes` (prices of billable operations, whatever the
-  product), `domains` and `livedns` (values and rules of each Gandi API),
+  product), `domains`, `livedns` and `mail` (values and rules of each Gandi
+  API; `mail` covers two APIs, ADR 19),
   `content` (filters of the results shown to the model), `files`
   (work directory).
 - **Technical implementations**: `secrets/keyring`, `preferences/json`,
   `gandi/http`, `local_pages/starlette`, `interaction/system`, `i18n/babel`,
-  `files/local`.
+  `files/local`, `mail/gandi` (the two mail APIs), `mail/hmac` (mail
+  references).
 
 Source tree and tests mirror each other (`src/gandi_mcp/<notion>/`,
 `tests/<notion>/`).
@@ -332,6 +334,64 @@ work_directory, max_zone_file_size)` also reads the zone file of an import:
 `read(relative_path)` returns a `ZoneFile` (`relative_path`, `text`,
 `record_count`), bounded by `files.max_zone_file_size`.
 
+### Mail gateway: `gandi_mcp.mail.mail_gateway.MailGateway`
+
+The adapter of one mail offer (ADR 19), on core entities (`Mailbox`,
+`MailForward`, `MailboxSlot`, `MailDomain`), never raw JSON. Each method takes a
+`GandiAccess` (`gandi/gandi_access.py`: client, environment, token) and raises
+`GandiError` (`GandiNotFoundError` for an unknown resource); an item Gandi
+describes badly is skipped and counted in the log.
+
+| Operation | Contract |
+| --- | --- |
+| `offer` | The `MailOffer` reached: `legacy` or `current`. |
+| `domain(access, domain)` | `MailDomain`: offer, DNS state (current) or mail settings (legacy). |
+| `mailboxes(access, domain, page)` | `MailPage[Mailbox]`: a page and the total when Gandi gives it. |
+| `mailbox(access, address)` | The `Mailbox` with its aliases and responder. |
+| `forwards(access, domain, page)` | `MailPage[MailForward]`. |
+| `slots(access, domain)` | The `MailboxSlot`s usable by the domain (the domain's on the legacy offer, the organization's on the current offer). |
+
+Capabilities of one offer only (`mail/capabilities/`), implemented by its
+gateway: `MailDomainListCapable.mail_domains(access)`,
+`ProductCatalogCapable.products(access)` (`MailboxProduct` with `ProductPrice`
+bands) and `SlotQuotaCapable.slot_quotas(access)` (`SlotQuota`), all on the
+current offer.
+
+`MailOfferResolver.offer(access, domain)` tells the offer of a domain
+(`MailDomainNotFoundError` when none); `forget(access, domain)` drops it.
+`MailGatewaySelector(resolver, gateways)` gives `gateway(access, domain)`,
+`for_offer(offer)` and `capability(gateway, kind)`
+(`OfferOperationUnavailableError` when the offer lacks it). `run(access, domain,
+action)` runs an action on the gateway of the domain, and a refusal (not found,
+invalid) detects the offer again, once.
+
+`MailReferenceCodec.encode(identity, kind, address)` gives the `MailReference`
+of an address for an account (`mbx-` or `fwd-` and 26 characters, ADR 20);
+`MailReferenceResolver(selector, codec).resolve(access, identity, domain,
+reference)` finds its address by listing the domain (50 pages of 100 at most),
+keeps it for the process, lists again once for an unknown reference and raises
+`MailReferenceNotFoundError` otherwise.
+
+`MailView` renders entities for a tool result (template method):
+`MailModelView` shows no address nor message (references, counts, whether the
+responder is on), `MailAppView` adds them for the app-only tools. Domains, slots,
+products and quotas, which hold no personal data, are rendered the same way.
+
+`MailRead` (`operations/mail/mail_read.py`) is the abstract read operation:
+category `read`, `execute` builds the `GandiAccess` and calls `read(access)`,
+which returns the data and the total. Its implementations
+(`operations/mail/reads/`) are `MailDomainsRead`, `MailDomainRead`,
+`MailboxesRead`, `MailboxRead`, `MailForwardsRead`, `MailboxSlotsRead`,
+`MailboxProductsRead` and `SlotQuotasRead`. `MailReadFactory(accounts,
+services, view)` builds them from tool arguments, with the identity of the
+account (its reference fingerprint) and the validated values; `MailServices`
+groups the selector, the codec and the resolver.
+
+Exceptions derive from `MailError`: `InvalidMailInputError` (with
+`InvalidAddressError`), `MailDomainNotFoundError`,
+`OfferOperationUnavailableError`, `MailReferenceNotFoundError`. Their messages
+never hold an address.
+
 ### Zone changes: `gandi_mcp.operations.livedns.zone_change.ZoneChange`
 
 A destructive change of the records of a zone, an `EndpointOperation`
@@ -417,7 +477,10 @@ Behavior and limits:
 - calls run in a worker thread, since a keyring may block on an unlock prompt;
 - any keyring failure (no backend, locked keyring, D-Bus error) raises
   `SecretStoreUnavailableError`; there is no plaintext fallback (ADR 3);
-- a stored value that is not a valid token raises `InvalidTokenFormatError`.
+- a stored value that is not a valid token raises `InvalidTokenFormatError`;
+- `get_secret(key)` and `put_secret(key, secret)` keep internal secrets of
+  gandi-mcp under keys that never collide with the account keys: the mail
+  reference key (`mail-reference-key`, ADR 20).
 
 ### Preferences store: `gandi_mcp.preferences.json.json_preferences_store.JsonPreferencesStore`
 
@@ -684,6 +747,26 @@ Several matching bands with different prices (registration phases) raise
 `AmbiguousPriceError` instead of guessing.
 Prices are read as `Decimal` from their textual form.
 
+### Mail gateways: `gandi_mcp.mail.gandi`
+
+| Implementation | Behavior and limits |
+| --- | --- |
+| `legacy.legacy_mail_gateway.LegacyMailGateway` | Email API (`/v5/email`, deprecated): `email/offers/{domain}` for the mail settings, `email/mailboxes/{domain}` (pages), a mailbox found by its login then read by its UUID (`email/mailboxes/{domain}/{id}`), `email/forwards/{domain}` (a bare local part is completed with the domain), `email/slots/{domain}`. No domain list. A free mailbox to convert gets the issue `to_convert`. |
+| `current.current_mail_gateway.CurrentMailGateway` | Mailbox API (`/v5/mailbox`): `mailbox/domains` (all pages, 20 at most, with the free slots), `mailbox/domains/{domain}` (DNS state and expected records), `mailbox/mailboxes?domain_part=` sorted by local part, `mailbox/mailboxes/{email}` (the `@` is encoded in the segment), `mailbox/forwards?search=` kept by the domain of their source (the total is dropped when some were not of the domain), `mailbox/slots` of the organization, `mailbox/products`, `mailbox/quotas`. A responder absent from a mailbox detail is off. The total of a list comes from `X-Total-Count`. |
+| `gandi_mail_offer_resolver.GandiMailOfferResolver` | `email/offers/{domain}`: active with version 1 to 3 is the legacy offer, a later version the current one; otherwise `mailbox/domains/{domain}` known is the current offer; otherwise `MailDomainNotFoundError`. Kept per environment and domain for the life of the process. |
+| `gandi_values` | Reads untrusted values: a value of the wrong type is unknown (`None`); amounts become `Money`. |
+
+### Mail references: `gandi_mcp.mail.hmac.hmac_mail_reference_codec.HmacMailReferenceCodec`
+
+| Parameter | Type | Default | Required | Description |
+| --- | --- | --- | --- | --- |
+| `store` | `SecretStore` | none | yes | Where the key is kept (`mail-reference-key`). |
+
+The reference is `mbx-` or `fwd-` and the lower-case base32 of the first 16
+bytes of HMAC-SHA-256 over the kind, the account identity and the case-folded
+address. The key is 32 random bytes (URL-safe text), created on first use, read
+once per process under a lock. Without a keyring, `SecretStoreUnavailableError`.
+
 ### Result filters: `gandi_mcp.content.result_filter.ResultFilter`
 
 Abstraction of a filter rewriting Gandi data before it reaches the model
@@ -714,6 +797,15 @@ field, or with a `name` next to an `email`) keeps only
 whose name ends with `email`, and `domain_owner`, become `"hidden"` unless
 contact details are requested; `authinfo` becomes `"hidden"` unless the
 authorization code is requested.
+
+### Addresses: `gandi_mcp.content.address_redactor.AddressRedactor`
+
+Replaces every `local@domain.tld` found in a key or a text, at any depth, with
+`[address hidden]` (ADR 20). `hide_addresses(text)` scans around each `@` once,
+without regular expression (linear time); an internationalized domain written in
+Unicode is cut at its first non-ASCII character. First filter of the mail model
+tools; the `ErrorPresenter` applies `hide_addresses` to the Gandi details of
+every tool.
 
 ### Long texts: `gandi_mcp.content.long_text_filter.LongTextFilter`
 
@@ -796,7 +888,8 @@ conversation and never to invent a confirmation identifier.
 | `tools.domains.nameserver_tools.NameserverTools` | `domain_nameservers`, `domain_livedns_status`, `domain_dnssec_status`, `domain_dnssec_keys`, `domain_glue_records`, `domain_glue_record`. |
 | `tools.domains.redirection_tools.RedirectionTools` | `domain_web_redirections`, `domain_web_redirection`. |
 | `tools.endpoint_tool_runner.EndpointToolRunner.write_operation` | `write_operation(ctx, operation, account, confirmation_id=None)`: a write through an operation built by an async function (it may read a file first), confirmed like the others; the zone changes use it. |
-| `tools.endpoint_tool_runner.EndpointToolRunner.read_operation` | `read_operation(ctx, operation, account)`: the same read for an operation built by a function and made of several calls (`TsigConfiguration`). |
+| `tools.endpoint_tool_runner.EndpointToolRunner.read_operation` | `read_operation(ctx, operation, account, *, page=None)`: the same read for an operation built by a function, possibly asynchronous, and made of several calls (`TsigConfiguration`, the mail reads); `page` frames a list. |
+| `tools.mail.mail_read_tools.MailReadTools` | `mail_domains`, `mail_domain`, `mail_mailboxes` (page), `mail_mailbox` (domain and mailbox reference), `mail_forwards` (page), `mail_slots`, `mail_products`, `mail_slot_quota`: `MailRead` operations of the model view, run by a runner whose first filter is `AddressRedactor`. No tool takes an address. |
 | `tools.livedns.domain_tools.LiveDnsDomainTools` | `livedns_record_types`, `livedns_domains` (page, `organization_id` sent as `sharing_id`), `livedns_domain`, `livedns_nameservers`, `livedns_public_nameservers` (nameservers LiveDNS would give any name). |
 | `tools.livedns.record_read_tools.RecordReadTools` | `livedns_records` (`record_type` filter, `sort_by` by name or type, `-` to reverse, page), `livedns_name_records`, `livedns_record`. Names are `RecordName` values, types `RecordType` values (`InvalidRecordError`). |
 | `tools.livedns.domain_tools.LiveDnsDomainTools` (writes) | `livedns_domain_add` (optional first records, `organization_id`), `livedns_automatic_snapshots_update`. |
@@ -820,7 +913,7 @@ conversation and never to invent a confirmation identifier.
 | `tools.domains.transfer_tools.TransferTools` | `domain_owner_change_status`, `domain_transfer_in_status`, `domain_transfer_in_check` (sends no authorization code). |
 | `tools.organization_tools.OrganizationTools` | `list_organizations` (read-only; identifier, name and type, framed as untrusted data) and `set_paying_organization` (local preference, allowed on a read-only account; omitting `organization_id` clears it). |
 | `McpUserInteraction` | `UserInteraction` over MCP elicitation for one call. From protocol revision 2026-07-28 (no request from the server during a call), elicitation is treated as unavailable, so confirmations use the local page (ADR 4). |
-| `ErrorPresenter` | Maps each business exception (including `InvalidDomainNameError` and `InvalidDomainInputError`) to a translated explanation with its remedy (system language); Gandi details are appended and marked as untrusted, a detail longer than `content.max_free_input` being replaced by a notice of its length; unknown exceptions are logged and shown as a generic error. |
+| `ErrorPresenter` | Maps each business exception (including `InvalidDomainNameError`, `InvalidDomainInputError` and the `MailError`s) to a translated explanation with its remedy (system language); Gandi details are appended and marked as untrusted, their addresses hidden (ADR 20), a detail longer than `content.max_free_input` being replaced by a notice of its length; unknown exceptions are logged and shown as a generic error. |
 
 ### MCP App: `gandi_mcp.protocol.app` and `ui/`
 
@@ -829,6 +922,7 @@ conversation and never to invent a confirmation identifier.
 | `AppModule` | Abstraction: `register(apps)` adds UI resources and UI-bound tools to the MCP Apps extension. |
 | `app.app_resource` | Serves `ui://gandi/app.html` (`text/html;profile=mcp-app`, empty CSP domains) from `protocol/app/static/app.html`, built from `ui/` and committed (ADR 5); `AppResourceMissingError` when missing. |
 | `app.accounts_app_tools.AccountsAppTools` | `open_gandi_app` (model and app) and the app-only tools `app_list_accounts`, `app_add_account`, `app_update_account`, `app_replace_account_token`, `app_change_account_environment`, `app_remove_account`. Only these receive a token. They refuse clients that did not negotiate MCP Apps. Removing an account and allowing writes are confirmed through the same chain as for the model (elicitation, else local page); `app_update_account` and `app_remove_account` accept the `confirmation_id` of a pending confirmation. |
+| `app.mail_app_tools.MailAppTools` | The app-only `app_mail_mailboxes`, `app_mail_mailbox` and `app_mail_forwards`: the same reads with the `MailAppView` (addresses, aliases, destinations, responder message), presented with the secret filter only. Refused unless the client negotiated MCP Apps. |
 | `app.livedns_app_tools.LiveDnsAppTools` | The app-only `app_livedns_records`: a page of records of a zone with their full values, for the "DNS zone" screen (ADR 16). Same parameters as `livedns_records`; its own `EndpointToolRunner` presents results with the secret filter only, without the long text filter. Refused unless the client negotiated MCP Apps. |
 
 The UI (`ui/src/`, TypeScript, React-Bootstrap) has the same layering:
@@ -880,7 +974,11 @@ Every component is a container singleton. The entry point adds `app.version`
 and `app.locale` (the system language, from `gandi_mcp.i18n.system_locale`) to
 the validated configuration. `tool_modules` lists the account tools, then the
 domain tool modules, then the LiveDNS tool modules, which share one
-`EndpointToolRunner`; `LocalWorkDirectory` (`files.work_directory`),
+`EndpointToolRunner`, then the mail read tools with their own runner
+(`AddressRedactor`, `SecretFieldFilter`, `LongTextFilter`); the mail gateways,
+the offer resolver, the selector, the reference codec and resolver are
+singletons shared by the model and App reads; the app-only tools share one
+runner with the secret filter only; `LocalWorkDirectory` (`files.work_directory`),
 `TextFileExporter` and `ZoneFileService` are singletons used by the export
 tools. The confirmation channels are wired in the order
 `ElicitationChannel`, `LocalLinkChannel`; the local page server

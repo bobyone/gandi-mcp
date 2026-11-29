@@ -63,6 +63,17 @@ description: Diagnose gandi-mcp problems (server not starting or not connected, 
      directory, without `..` nor a drive letter; "already exists": choose
      another name or ask to replace it; "could not be read or written": check
      that the user can write the work directory (`files.work_directory`).
-7. Logs contain no token nor personal data by design. Still check a log line
+7. Mail:
+   - "This domain has no Gandi mail": neither mail offer knows the domain;
+     check its name (a domain of the legacy offer is not listed by
+     `mail_domains`, name it);
+   - "No mailbox or mail forward of this domain has this mail reference": list
+     them again; references are specific to the account and change if the
+     `mail-reference-key` keyring entry was deleted;
+   - "not available with the mail offer of this domain": the operation exists
+     on the other offer only;
+   - `[address hidden]` in a message is on purpose: addresses never reach the
+     model.
+8. Logs contain no token nor personal data by design. Still check a log line
    before quoting it in an issue.
-8. If the problem persists, use the `gandi-mcp-report-issue` skill.
+9. If the problem persists, use the `gandi-mcp-report-issue` skill.

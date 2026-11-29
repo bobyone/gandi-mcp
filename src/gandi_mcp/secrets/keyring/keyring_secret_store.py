@@ -13,6 +13,7 @@ from keyring.errors import KeyringError, PasswordDeleteError
 from gandi_mcp.secrets.exceptions import SecretNotFoundError, SecretStoreUnavailableError
 from gandi_mcp.secrets.personal_access_token import PersonalAccessToken
 from gandi_mcp.secrets.secret_store import SecretStore
+from gandi_mcp.secrets.secret_value import SecretValue
 
 DEFAULT_SERVICE = "gandi-mcp"
 NOT_FOUND = "no token is stored for this account"
@@ -31,7 +32,7 @@ class KeyringBackend(Protocol):
 
 
 class KeyringSecretStore(SecretStore):
-    """Keep tokens in the OS keyring under one service name.
+    """Keep tokens and internal secrets in the OS keyring under one service name.
 
     The keyring is the Windows Credential Manager, the macOS Keychain or the Secret
     Service on Linux. Keyring calls may block (an unlock prompt, for example): they
@@ -69,6 +70,15 @@ class KeyringSecretStore(SecretStore):
 
     async def put(self, key: str, token: PersonalAccessToken) -> None:
         await self._call(lambda backend: backend.set_password(self._service, key, token.reveal()))
+
+    async def get_secret(self, key: str) -> SecretValue:
+        value = await self._call(lambda backend: backend.get_password(self._service, key))
+        if value is None:
+            raise SecretNotFoundError("no secret is stored under this key")
+        return SecretValue(value)
+
+    async def put_secret(self, key: str, secret: SecretValue) -> None:
+        await self._call(lambda backend: backend.set_password(self._service, key, secret.reveal()))
 
     async def delete(self, key: str) -> None:
         await self._call(lambda backend: backend.delete_password(self._service, key))

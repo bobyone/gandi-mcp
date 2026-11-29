@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 # Privacy policy (draft)
 
 > Draft to be validated by a legal professional; not legal advice. Version
-> 0.6, 2026-11-28. **The [French version](privacy-policy.fr.md) is
+> 0.7, 2026-11-29. **The [French version](privacy-policy.fr.md) is
 > authoritative**; this English text and the other languages are
 > translations. It will be made accessible from the MCP App UI.
 >
@@ -54,6 +54,12 @@ organization) remain responsible for the data you process with it.
   size and number of records. A configuration sample holds the secret of its
   key: its file is readable by you only, and that secret is never shown to the
   model.
+- **Your mail** (addresses of your mailboxes and aliases, mail forwards and
+  their destinations, responder messages): read from Gandi when a tool needs
+  it, never stored, and **never sent to the AI model**. The model sees an
+  opaque mail reference instead of each address; the addresses are shown to
+  you alone in the app. A random key, which holds no address, is kept in your
+  keyring to compute these references.
 - **The zone files you import**: read from the work directory and sent to
   Gandi only, to replace the records of the zone; the model only learns their
   name, size and number of records.
@@ -62,7 +68,7 @@ organization) remain responsible for the data you process with it.
 
 - **Gandi**, to perform the operations you request.
 - **The provider of your AI assistant** (for example Anthropic or OpenAI):
-  tool results are sent to the model you use. Their handling is governed by
+  tool results are sent to the model you use, without your mail addresses. Their handling is governed by
   that provider's privacy policy and by your client settings.
 
 ## Your rights

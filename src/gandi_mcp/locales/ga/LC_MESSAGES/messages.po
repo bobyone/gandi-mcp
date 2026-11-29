@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 00:13+0100\n"
+"POT-Creation-Date: 2026-11-29 01:11+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ga\n"
@@ -184,6 +184,14 @@ msgid "No account has this name: list the accounts to check the name."
 msgstr "Níl an t-ainm seo ar aon chuntas: liostaigh na cuntais chun an t-ainm a sheiceáil."
 
 # needs-review
+msgid ""
+"No mailbox or mail forward of this domain has this mail reference: list them again to get their "
+"references."
+msgstr ""
+"Níl an tagairt ríomhphoist seo ag aon bhosca poist ná atreorú ríomhphoist den fhearann seo: "
+"liostaigh arís iad chun a dtagairtí a fháil."
+
+# needs-review
 msgid "Open this page to confirm or refuse the operation."
 msgstr "Oscail an leathanach seo chun an oibríocht a dheimhniú nó a dhiúltú."
 
@@ -342,8 +350,20 @@ msgid "This confirmation is unknown, already used or for another operation: noth
 msgstr "Tá an deimhniú seo anaithnid, úsáidte cheana nó d'oibríocht eile: níor athraíodh aon rud."
 
 # needs-review
+msgid ""
+"This domain has no Gandi mail: check the domain name, or activate its mail in the Gandi "
+"administration."
+msgstr ""
+"Níl ríomhphost Gandi ag an bhfearann seo: seiceáil ainm an fhearainn, nó gníomhachtaigh a "
+"ríomhphost i riarachán Gandi."
+
+# needs-review
 msgid "This domain is not available for registration: nothing was bought."
 msgstr "Níl an fearann seo ar fáil le clárú: níor ceannaíodh aon rud."
+
+# needs-review
+msgid "This email address is not valid: check it."
+msgstr "Níl an seoladh ríomhphoist seo bailí: seiceáil é."
 
 # needs-review
 msgid "This file already exists in the work directory: choose another name, or ask to replace it."
@@ -382,6 +402,10 @@ msgstr "Ní aitheantóir eagraíochta é seo: úsáid ceann a thugann liosta na 
 # needs-review
 msgid "This name is not a valid domain name: check its spelling, e.g. example.com."
 msgstr "Ní ainm fearainn bailí é an t-ainm seo: seiceáil an litriú, m.sh. example.com."
+
+# needs-review
+msgid "This operation is not available with the mail offer of this domain: nothing was changed."
+msgstr "Níl an oibríocht seo ar fáil le tairiscint ríomhphoist an fhearainn seo: níor athraíodh aon rud."
 
 # needs-review
 msgid "This page has expired or was already used. Nothing was changed."

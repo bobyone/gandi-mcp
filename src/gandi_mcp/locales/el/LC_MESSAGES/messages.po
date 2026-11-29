@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gandi-mcp VERSION\n"
 "Report-Msgid-Bugs-To: https://github.com/bobyone/gandi-mcp/issues\n"
-"POT-Creation-Date: 2026-11-29 00:13+0100\n"
+"POT-Creation-Date: 2026-11-29 01:11+0100\n"
 "PO-Revision-Date: 2026-11-26 10:51+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: el\n"
@@ -177,6 +177,14 @@ msgid "No account has this name: list the accounts to check the name."
 msgstr "Κανένας λογαριασμός δεν έχει αυτό το όνομα: εμφανίστε τους λογαριασμούς για να ελέγξετε το όνομα."
 
 # needs-review
+msgid ""
+"No mailbox or mail forward of this domain has this mail reference: list them again to get their "
+"references."
+msgstr ""
+"Κανένα γραμματοκιβώτιο ή προώθηση αλληλογραφίας αυτού του τομέα δεν έχει αυτή την αναφορά "
+"αλληλογραφίας: εμφανίστε τα ξανά για να λάβετε τις αναφορές τους."
+
+# needs-review
 msgid "Open this page to confirm or refuse the operation."
 msgstr "Ανοίξτε αυτή τη σελίδα για να επιβεβαιώσετε ή να απορρίψετε τη λειτουργία."
 
@@ -339,8 +347,20 @@ msgstr ""
 "τίποτα."
 
 # needs-review
+msgid ""
+"This domain has no Gandi mail: check the domain name, or activate its mail in the Gandi "
+"administration."
+msgstr ""
+"Αυτός ο τομέας δεν έχει αλληλογραφία Gandi: ελέγξτε το όνομα του τομέα ή ενεργοποιήστε την "
+"αλληλογραφία του στη διαχείριση της Gandi."
+
+# needs-review
 msgid "This domain is not available for registration: nothing was bought."
 msgstr "Αυτός ο τομέας δεν είναι διαθέσιμος για καταχώριση: δεν αγοράστηκε τίποτα."
+
+# needs-review
+msgid "This email address is not valid: check it."
+msgstr "Αυτή η διεύθυνση email δεν είναι έγκυρη: ελέγξτε την."
 
 # needs-review
 msgid "This file already exists in the work directory: choose another name, or ask to replace it."
@@ -381,6 +401,12 @@ msgstr ""
 # needs-review
 msgid "This name is not a valid domain name: check its spelling, e.g. example.com."
 msgstr "Αυτό το όνομα δεν είναι έγκυρο όνομα τομέα: ελέγξτε την ορθογραφία του, π.χ. example.com."
+
+# needs-review
+msgid "This operation is not available with the mail offer of this domain: nothing was changed."
+msgstr ""
+"Αυτή η λειτουργία δεν είναι διαθέσιμη με την προσφορά αλληλογραφίας αυτού του τομέα: δεν άλλαξε "
+"τίποτα."
 
 # needs-review
 msgid "This page has expired or was already used. Nothing was changed."
