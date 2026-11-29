@@ -34,6 +34,7 @@ def change_body(change: MailboxChange, responder_flag: str) -> dict[str, JsonVal
     if change.responder is not None:
         body["responder"] = responder_body(change.responder, responder_flag)
     if change.autorenew is not None:
+        # Both APIs write it ``activated`` (even the Email API, which reads it ``enabled``).
         body["autorenew"] = {
             "activated": change.autorenew.activated,
             "duration": change.autorenew.duration,

@@ -392,6 +392,21 @@ async def test_the_legacy_offer_orders_nothing_and_purges(setup: Setup) -> None:
     assert sent(setup, "DELETE")[-1][0][-1] == "contents"
 
 
+async def test_the_app_turns_a_responder_off_without_erasing_its_message(setup: Setup) -> None:
+    mailbox = await mailbox_reference(setup)
+
+    result = await call(
+        setup,
+        "app_mail_mailbox_responder_set",
+        {"domain": CURRENT, "mailbox": mailbox, "activated": False},
+        app=True,
+    )
+
+    assert structured(result)["status"] == "done"
+    [(_, body, _)] = sent(setup, "PATCH")
+    assert body == {"responder": {"activated": False}}
+
+
 async def test_mail_forwards_are_managed_with_typed_or_given_values(setup: Setup) -> None:
     _, created = await confirmed(
         setup,

@@ -242,7 +242,8 @@ class MailAppTools(AppModule):
                 activated=activated,
                 starts_at=starts_at,
                 ends_at=ends_at,
-                message=message or "",
+                # An empty message is refused when turning it on; none is sent to turn it off.
+                message=(message or "") if activated else None,
             ),
             account,
         )
