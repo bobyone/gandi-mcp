@@ -363,6 +363,11 @@ msgstr ""
 msgid "This file does not exist in the work directory: check its name."
 msgstr ""
 
+msgid ""
+"This file does not hold one PEM certificate signing request (CSR): give "
+"the CSR file, never the private key."
+msgstr ""
+
 msgid "This file is too large to be read: nothing was changed."
 msgstr ""
 

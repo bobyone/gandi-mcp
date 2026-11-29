@@ -85,6 +85,14 @@ description: Diagnose gandi-mcp problems (server not starting or not connected, 
      names the mailbox and is never shown in the conversation;
    - `[address hidden]` in a message is on purpose: addresses never reach the
      model.
-8. Logs contain no token nor personal data by design. Still check a log line
+8. Certificates:
+   - "does not hold one PEM certificate signing request": the CSR file is not
+     a `CERTIFICATE REQUEST` PEM block of at most 64 KiB (a private key or a
+     certificate was given): put the `.csr` file in the work directory;
+   - `hidden` contacts and withheld certificate texts are on purpose (ADR 25):
+     download the certificate to a file;
+   - a pending certificate shows its `step_nb`: 4 means that the domain control
+     validation is waiting (see `certificate_dcv_details`).
+9. Logs contain no token nor personal data by design. Still check a log line
    before quoting it in an issue.
-9. If the problem persists, use the `gandi-mcp-report-issue` skill.
+10. If the problem persists, use the `gandi-mcp-report-issue` skill.

@@ -465,6 +465,14 @@ msgid "This file does not exist in the work directory: check its name."
 msgstr "Цього файлу немає в робочому каталозі: перевірте його ім'я."
 
 # needs-review
+msgid ""
+"This file does not hold one PEM certificate signing request (CSR): give the CSR file, never the "
+"private key."
+msgstr ""
+"Цей файл не містить одного запиту на підпис сертифіката PEM (CSR): вкажіть файл CSR, ніколи не "
+"закритий ключ."
+
+# needs-review
 msgid "This file is too large to be read: nothing was changed."
 msgstr "Цей файл завеликий для читання: нічого не змінено."
 

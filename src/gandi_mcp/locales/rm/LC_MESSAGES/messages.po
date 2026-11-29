@@ -466,6 +466,14 @@ msgid "This file does not exist in the work directory: check its name."
 msgstr "Questa datoteca n'exista betg en il register da lavur: controllai ses num."
 
 # needs-review
+msgid ""
+"This file does not hold one PEM certificate signing request (CSR): give the CSR file, never the "
+"private key."
+msgstr ""
+"Questa datoteca na cuntegna betg ina dumonda PEM da suttascriver in certificat (CSR): indicai la "
+"datoteca CSR, mai la clav privata."
+
+# needs-review
 msgid "This file is too large to be read: nothing was changed."
 msgstr "Questa datoteca è memia gronda per vegnir legida: nagut n'è vegnì midà."
 

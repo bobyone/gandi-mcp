@@ -121,6 +121,14 @@ All notable changes are documented here. The format follows
   mailbox; add, edit and delete a mail forward; refund a legacy slot; validate
   the DNS or set the mail settings. Its results never reach the model; renewing
   and buying stay at Gandi while the mail orders are behind their flag. (#19)
+- SSL certificates (reads): `certificate_list`, `certificate_details`,
+  `certificate_packages`, `certificate_package`, `certificate_tags`, the DCV
+  parameters of a planned or existing certificate (`certificate_dcv_parameters`,
+  `certificate_dcv_details`, CSR read from the work directory), and the
+  downloads of a certificate and its intermediate certificate to files
+  (`certificate_download`, `certificate_intermediate_download`). Certificate
+  contacts and PEM texts never reach the model (ADR 25). Privacy policy 0.9.
+  (#19)
 
 ### Changed
 

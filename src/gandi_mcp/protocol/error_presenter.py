@@ -20,6 +20,7 @@ from gandi_mcp.accounts.exceptions import (
     UnknownOrganizationError,
     WritesNotConfirmedError,
 )
+from gandi_mcp.certificates.exceptions import InvalidCertificateInputError, InvalidCsrError
 from gandi_mcp.confirmation.exceptions import (
     ConfirmationExpiredError,
     ConfirmationMismatchError,
@@ -174,6 +175,10 @@ FILE_EXISTS = N_(
 )
 FILE_NOT_FOUND = N_("This file does not exist in the work directory: check its name.")
 FILE_TOO_LARGE = N_("This file is too large to be read: nothing was changed.")
+INVALID_CSR = N_(
+    "This file does not hold one PEM certificate signing request (CSR): give the CSR "
+    "file, never the private key."
+)
 WORK_FILE = N_(
     "The file could not be read or written in the work directory: check its permissions "
     "and that it is UTF-8 text."
@@ -279,6 +284,8 @@ MESSAGES: Mapping[type[Exception], Message] = {
     InvalidMailboxPasswordError: INVALID_PASSWORD,
     InvalidResponderError: INVALID_RESPONDER,
     InvalidMailInputError: INVALID_INPUT,
+    InvalidCsrError: INVALID_CSR,
+    InvalidCertificateInputError: INVALID_INPUT,
     InvalidSecretValueError: INVALID_INPUT,
     OutsideWorkDirectoryError: OUTSIDE_WORK_DIRECTORY,
     FileExistsInWorkDirectoryError: FILE_EXISTS,

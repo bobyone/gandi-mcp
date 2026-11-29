@@ -456,6 +456,12 @@ msgid "This file does not exist in the work directory: check its name."
 msgstr "Bu fayl iş qovluğunda mövcud deyil: adını yoxlayın."
 
 # needs-review
+msgid ""
+"This file does not hold one PEM certificate signing request (CSR): give the CSR file, never the "
+"private key."
+msgstr "Bu fayl bir PEM sertifikat imza sorğusu (CSR) saxlamır: şəxsi açarı yox, CSR faylını verin."
+
+# needs-review
 msgid "This file is too large to be read: nothing was changed."
 msgstr "Bu fayl oxunmaq üçün çox böyükdür: heç nə dəyişdirilmədi."
 

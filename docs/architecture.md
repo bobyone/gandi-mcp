@@ -28,8 +28,8 @@ flowchart LR
   their common rules), `confirmation` (chain of confirmation channels),
   `token_entry` (token entry sessions), `interaction` (elicitation, browser),
   `i18n` (translation), `quotes` (prices of billable operations, whatever the
-  product), `domains`, `livedns` and `mail` (values and rules of each Gandi
-  API; `mail` covers two APIs, ADR 19),
+  product), `domains`, `livedns`, `mail` and `certificates` (values and rules
+  of each Gandi API; `mail` covers two APIs, ADR 19),
   `content` (filters of the results shown to the model), `files`
   (work directory).
 - **Technical implementations**: `secrets/keyring`, `preferences/json`,
@@ -338,6 +338,20 @@ returns a `ZoneFileExport` (`file`, `record_count`). `ZoneFileService(exporter,
 work_directory, max_zone_file_size)` also reads the zone file of an import:
 `read(relative_path)` returns a `ZoneFile` (`relative_path`, `text`,
 `record_count`), bounded by `files.max_zone_file_size`.
+
+### Certificate values: `gandi_mcp.certificates`
+
+| Value | Rule |
+| --- | --- |
+| `CertificateId` | A UUID, in its canonical lower-case form (`InvalidCertificateInputError`). |
+| `PackageName` | 1 to 64 lower-case letters, digits or `_`, such as `cert_std_1_0_0` (`InvalidCertificateInputError`). |
+| `DcvMethod` | `email`, `dns`, `file`, `http` or `https` (`DcvMethod.parse`). |
+| `CertificateStatus` | `pending`, `valid`, `revoked`, `replaced`, `replaced_rev` or `expired` (`CertificateStatus.parse`). |
+| `CertificateName` | A domain name (`DomainName`, ASCII form), possibly prefixed with `*.` (`wildcard`). `certificate_names(texts)` keeps the distinct ones, at most 100. |
+| `Csr` | One PEM `CERTIFICATE REQUEST` (or `NEW CERTIFICATE REQUEST`) block, at most 64 KiB, base64 lines only (`InvalidCsrError`); `repr` hides it. Gandi checks its content. |
+
+Exceptions derive from `CertificateError`; `InvalidCsrError` derives from
+`InvalidCertificateInputError`. No private key is read: the user keeps it.
 
 ### Mail gateway: `gandi_mcp.mail.mail_gateway.MailGateway`
 
@@ -884,6 +898,13 @@ Unicode is hidden whole. First filter of the mail model
 tools; the `ErrorPresenter` applies `hide_addresses` to the Gandi details of
 every tool.
 
+### Certificate contacts: `gandi_mcp.content.certificate_redactor.CertificateRedactor`
+
+A `ResultFilter` (ADR 25), first filter of the certificate tools. At any depth,
+it replaces the values of `contact`, `ida`, `joi`, `owner`, `middleman` and
+`assumed_name` with `hidden`, and those of `cert`, `csr` and `trustlogo_token`
+with a notice pointing to `certificate_download`. No disclosure lifts it.
+
 ### Long texts: `gandi_mcp.content.long_text_filter.LongTextFilter`
 
 A `ResultFilter`; no disclosure lifts it.
@@ -933,6 +954,18 @@ then hides the secret wherever the sample repeats it. With `secret_required`
 details carry no non-empty secret, or the sample does not contain it, it raises
 `GandiUnexpectedResponseError` (no detail) instead of returning the sample. The
 `file` path sets it to `False` and writes the full sample.
+`operations/certificate/certificate_endpoints.py` lists the Certificate API
+reads: `certificate_list`, `certificate_details`, `certificate_packages`,
+`certificate_package`, `certificate_tags`, the two DCV parameter routes (`POST`
+routes that Gandi documents as changing nothing, so reads), and three text
+routes written to files (`certificate_text`, `certificate_intermediate_file`,
+`certificate_intermediate_download`).
+`operations/certificate/certificate_download.CertificateDownloader(executor,
+work_directory, exporter)` reads the details of a certificate (its common name
+names the files, `*.` written `_wildcard.`; its `intermediate` field names the
+intermediate file, used only when it is a plain file name), checks both targets
+before writing anything, then exports the certificate and its intermediate
+certificate through the `TextFileExporter`.
 
 `EndpointOperation(endpoint, path_values, query=None, body=None,
 description_params=None)` (`operations/endpoint/endpoint_operation.py`) runs a
@@ -967,6 +1000,7 @@ conversation and never to invent a confirmation identifier.
 | `tools.endpoint_tool_runner.EndpointToolRunner.write_operation` | `write_operation(ctx, operation, account, confirmation_id=None)`: a write through an operation built by an async function (it may read a file first), confirmed like the others; the zone changes use it. |
 | `tools.endpoint_tool_runner.EndpointToolRunner.read_operation` | `read_operation(ctx, operation, account, *, page=None)`: the same read for an operation built by a function, possibly asynchronous, and made of several calls (`TsigConfiguration`, the mail reads); `page` frames a list. |
 | `tools.mail.mail_write_tools.MailWriteTools` | `mail_mailbox_create`, `mail_mailbox_aliases_set`, `mail_mailbox_responder_set`, `mail_mailbox_autorenew_set`, `mail_mailbox_password_set`, `mail_mailbox_delete`, `mail_mailbox_purge`, `mail_forward_create`, `mail_forward_update`, `mail_forward_delete`, `mail_slot_refund`, `mail_dns_validate`, `mail_settings_set` (through `EndpointToolRunner.write_operation`), `mail_mailbox_renew` and `mail_slot_purchase` (through a `DomainOrderRunner`, which accepts an asynchronous builder; registered only with `orders_enabled`, from `features.mail_orders`, ADR 23): `MailWriteFactory` operations, objects designated by mail reference, private values typed on the local page; no tool takes an address, a password nor a message. |
+| `tools.certificates.certificate_read_tools.CertificateReadTools` | `certificate_list` (status, common or covered name, package, sort, page, organization), `certificate_details`, `certificate_packages` (wildcard, number of names, page), `certificate_package`, `certificate_dcv_parameters` (a CSR file, required because Gandi refuses this route without one; alternative names, package, DCV method), `certificate_dcv_details` (certificate, optional DCV method and CSR file), `certificate_tags`, `certificate_download` (certificate and intermediate files, optional paths, `overwrite`) and `certificate_intermediate_download` (`cert_std` or `cert_pro`, provider, file). The CSR is read from the work directory (`Csr`, 64 KiB). All are reads, allowed on a read-only account; the downloads write in the work directory only (ADR 25). |
 | `tools.mail.mail_read_tools.MailReadTools` | `mail_domains`, `mail_domain`, `mail_mailboxes` (page), `mail_mailbox` (domain and mailbox reference), `mail_forwards` (page), `mail_slots`, `mail_products`, `mail_slot_quota`: `MailRead` operations of the model view, run by a runner whose first filter is `AddressRedactor`. No tool takes an address. |
 | `tools.livedns.domain_tools.LiveDnsDomainTools` | `livedns_record_types`, `livedns_domains` (page, `organization_id` sent as `sharing_id`), `livedns_domain`, `livedns_nameservers`, `livedns_public_nameservers` (nameservers LiveDNS would give any name). |
 | `tools.livedns.record_read_tools.RecordReadTools` | `livedns_records` (`record_type` filter, `sort_by` by name or type, `-` to reverse, page), `livedns_name_records`, `livedns_record`. Names are `RecordName` values, types `RecordType` values (`InvalidRecordError`). |
@@ -1070,7 +1104,9 @@ domain tool modules, then the LiveDNS tool modules, which share one
 runners (`AddressRedactor`, `SecretFieldFilter`, `LongTextFilter`), an
 `EndpointToolRunner` and a `DomainOrderRunner` sharing the `OrderExecutor`,
 whose composite quote provider prices `DomainQuoteRequest` and
-`MailQuoteRequest` (the latter with the current mail gateway); the mail gateways,
+`MailQuoteRequest` (the latter with the current mail gateway); the certificate
+read tools have their own runner (`CertificateRedactor`, `SecretFieldFilter`,
+`LongTextFilter`) and the `CertificateDownloader`; the mail gateways,
 the offer resolver, the selector, the reference codec and resolver are
 singletons shared by the model and App reads; the app-only tools share one
 runner with the secret filter only; `LocalWorkDirectory` (`files.work_directory`),

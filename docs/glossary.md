@@ -111,6 +111,18 @@ in the UI says "not displayed".
 | DNS validation | Gandi's check that the zone of a mail domain publishes the records its mail needs (MX, SPF, DKIM, verification TXT) (current offer). | `dns_validation` | DNS validation (`mail.dnsValidation`) |
 | Mail settings | The antispam and DKIM settings of a domain (legacy offer). | `mail_settings` | Mail settings (`mail.settings`) |
 | Mail reference | An opaque identifier of a mailbox (`mbx-...`) or a mail forward (`fwd-...`) given to the model instead of its address; specific to an account, it does not reveal the address (ADR 20). | `mail_reference` | not displayed |
+| Certificate | An SSL certificate issued by Gandi for a common name and alternative names, under a certificate package, valid one year. | `certificate` | not displayed |
+| Common name | The main name a certificate covers. | `common_name` (`cn` at Gandi) | not displayed |
+| Alternative name | Another name covered by the same certificate. | `alternative_name` (`altnames` at Gandi) | not displayed |
+| Certificate package | The formula of a certificate: provider, most names, wildcard, warranty (`cert_std_1_0_0`...). | `certificate_package` | not displayed |
+| CSR | The certificate signing request, read from a file of the work directory; the private key stays with the user and is never read. | `csr` | not displayed |
+| Domain control validation (DCV) | Proving control of the names of a certificate, by email, DNS, file, HTTP or HTTPS. | `dcv` (`dcv_method`) | not displayed |
+| DCV parameters | What to publish for that proof: DNS records, a file, email addresses. | `dcv_parameters` | not displayed |
+| Certificate status | `pending`, `valid`, `revoked`, `replaced`, `replaced_rev` or `expired`, with the current step (`step_nb`) while pending. | `certificate_status` | not displayed |
+| Intermediate certificate | The certificate of the authority that completes the chain of a certificate. | `intermediate_certificate` | not displayed |
+| Certificate update | Replacing a certificate with a new one (CSR, names or DCV method changed). | `certificate_update` | not displayed |
+| Revocation | Cancelling a valid certificate for good; a destructive operation. | `revocation` | not displayed |
+| Certificate contact | The contact details attached to a certificate; personal data, never shown to the model (ADR 25). | `certificate_contact` | not displayed |
 | Domain verification | A TXT or CNAME validation value published by Gandi, for example for an ACME DNS-01 challenge. | `domain_verification` | not displayed |
 
 ## UI labels by language

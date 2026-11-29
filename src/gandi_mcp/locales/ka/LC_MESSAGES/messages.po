@@ -456,6 +456,14 @@ msgid "This file does not exist in the work directory: check its name."
 msgstr "ეს ფაილი არ არსებობს სამუშაო საქაღალდეში: შეამოწმეთ მისი სახელი."
 
 # needs-review
+msgid ""
+"This file does not hold one PEM certificate signing request (CSR): give the CSR file, never the "
+"private key."
+msgstr ""
+"ეს ფაილი არ შეიცავს ერთ PEM სერტიფიკატის ხელმოწერის მოთხოვნას (CSR): მიუთითეთ CSR ფაილი, არასოდეს"
+" პირადი გასაღები."
+
+# needs-review
 msgid "This file is too large to be read: nothing was changed."
 msgstr "ეს ფაილი ზედმეტად დიდია წასაკითხად: არაფერი შეცვლილა."
 

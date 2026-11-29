@@ -14,6 +14,7 @@ from gandi_mcp.confirmation.channels.local_link_channel import LocalLinkChannel
 from gandi_mcp.confirmation.confirmation_service import ConfirmationService
 from gandi_mcp.confirmation.pending_confirmations import PendingConfirmations
 from gandi_mcp.content.address_redactor import AddressRedactor
+from gandi_mcp.content.certificate_redactor import CertificateRedactor
 from gandi_mcp.content.long_text_filter import LongTextFilter
 from gandi_mcp.content.secret_field_filter import SecretFieldFilter
 from gandi_mcp.domains.contacts.contact_redactor import ContactRedactor
@@ -38,6 +39,7 @@ from gandi_mcp.mail.quotes.gandi.gandi_mail_quote_provider import GandiMailQuote
 from gandi_mcp.mail.quotes.mail_quote_request import MailQuoteRequest
 from gandi_mcp.mail.views.mail_app_view import MailAppView
 from gandi_mcp.mail.views.mail_model_view import MailModelView
+from gandi_mcp.operations.certificate.certificate_download import CertificateDownloader
 from gandi_mcp.operations.mail.mail_read_factory import MailReadFactory
 from gandi_mcp.operations.mail.mail_services import MailServices
 from gandi_mcp.operations.mail.mail_write_factory import MailWriteFactory
@@ -52,6 +54,7 @@ from gandi_mcp.protocol.app.mail_app_tools import MailAppTools
 from gandi_mcp.protocol.error_presenter import ErrorPresenter
 from gandi_mcp.protocol.server_factory import create_server
 from gandi_mcp.protocol.tools.accounts_tools import AccountsTools
+from gandi_mcp.protocol.tools.certificates.certificate_read_tools import CertificateReadTools
 from gandi_mcp.protocol.tools.domains.availability_tools import AvailabilityTools
 from gandi_mcp.protocol.tools.domains.contact_tools import ContactTools
 from gandi_mcp.protocol.tools.domains.domain_order_runner import DomainOrderRunner
@@ -233,6 +236,16 @@ class ApplicationContainer(containers.DeclarativeContainer):
         DomainOrderRunner, order_executor, accounts_tools, mail_filters
     )
     mail_write_factory = providers.Singleton(MailWriteFactory, account_service, mail_services)
+    # Certificates (ADR 25): contacts and PEM texts never reach the model.
+    certificate_filters = providers.List(
+        providers.Singleton(CertificateRedactor), secret_field_filter, long_text_filter
+    )
+    certificate_tool_runner = providers.Singleton(
+        EndpointToolRunner, operation_executor, accounts_tools, certificate_filters
+    )
+    certificate_downloader = providers.Singleton(
+        CertificateDownloader, operation_executor, work_directory, text_file_exporter
+    )
 
     tool_modules = providers.List(
         accounts_tools,
@@ -265,6 +278,14 @@ class ApplicationContainer(containers.DeclarativeContainer):
             providers.Singleton(
                 MailReadFactory, account_service, mail_services, providers.Singleton(MailModelView)
             ),
+        ),
+        providers.Singleton(
+            CertificateReadTools,
+            certificate_tool_runner,
+            accounts_tools,
+            work_directory,
+            certificate_downloader,
+            text_file_exporter,
         ),
         providers.Singleton(
             MailWriteTools,

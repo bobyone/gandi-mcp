@@ -457,6 +457,14 @@ msgid "This file does not exist in the work directory: check its name."
 msgstr "Ova datoteka ne postoji u radnom direktoriju: provjerite njen naziv."
 
 # needs-review
+msgid ""
+"This file does not hold one PEM certificate signing request (CSR): give the CSR file, never the "
+"private key."
+msgstr ""
+"Ova datoteka ne sadrži jedan PEM zahtjev za potpisivanje certifikata (CSR): navedite CSR "
+"datoteku, nikad privatni ključ."
+
+# needs-review
 msgid "This file is too large to be read: nothing was changed."
 msgstr "Ova datoteka je prevelika za čitanje: ništa nije promijenjeno."
 

@@ -458,6 +458,14 @@ msgid "This file does not exist in the work directory: check its name."
 msgstr "Tätä tiedostoa ei ole työhakemistossa: tarkista sen nimi."
 
 # needs-review
+msgid ""
+"This file does not hold one PEM certificate signing request (CSR): give the CSR file, never the "
+"private key."
+msgstr ""
+"Tässä tiedostossa ei ole yhtä PEM-muotoista varmenteen allekirjoituspyyntöä (CSR): anna CSR-"
+"tiedosto, älä koskaan yksityistä avainta."
+
+# needs-review
 msgid "This file is too large to be read: nothing was changed."
 msgstr "Tämä tiedosto on liian suuri luettavaksi: mitään ei muutettu."
 

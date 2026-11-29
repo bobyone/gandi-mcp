@@ -28,6 +28,7 @@ operating system keyring and never reaches the model.
   [export and import a zone](docs/how-to/export-and-import-a-zone.md),
   [set up zone transfers](docs/how-to/set-up-zone-transfers.md),
   [manage your mailboxes](docs/how-to/manage-mailboxes.md),
+  [manage your SSL certificates](docs/how-to/manage-certificates.md),
   [add a Gandi operation](docs/how-to/add-an-operation.md),
   [run the checks](docs/how-to/run-the-checks.md),
   [build and test the MCP App](docs/how-to/build-the-ui.md),

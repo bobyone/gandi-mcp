@@ -464,6 +464,14 @@ msgid "This file does not exist in the work directory: check its name."
 msgstr "Aquest fitxer no existeix al directori de treball: comproveu-ne el nom."
 
 # needs-review
+msgid ""
+"This file does not hold one PEM certificate signing request (CSR): give the CSR file, never the "
+"private key."
+msgstr ""
+"Aquest fitxer no conté una sol·licitud de signatura de certificat PEM (CSR): doneu el fitxer CSR,"
+" mai la clau privada."
+
+# needs-review
 msgid "This file is too large to be read: nothing was changed."
 msgstr "Aquest fitxer és massa gran per llegir-lo: no s'ha canviat res."
 

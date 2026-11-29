@@ -72,3 +72,17 @@ generated and held in server memory. Neither is sent to a recipient or logged.
 | Transfers outside the EU | Mail data: none (Gandi processes data in the EU). Non-personal attributes: depending on the LLM provider, as in P1. |
 | Retention | The software stores no mail data: it fetches it on demand. It keeps in memory, for the life of the process, the offer of each domain read and the addresses matching the mail references used. The key of the mail references (`mail-reference-key`, random, without any address) is kept in the OS keyring until the user deletes it (uninstall skill). |
 | Security measures | The model view lists the fields it shows (ADR 20); `AddressRedactor` hides any address left in a result shown to the model, and the error messages hide the addresses quoted by Gandi; mail references are HMAC-SHA-256 with a key kept in the OS keyring, specific to an account; the mail model tools take no address; the app-only tools are refused to clients that do not render the App; logs hold no address. The addresses, aliases, destinations and responder messages of a change are typed on the local page (private inputs, ADR 17) or in the MCP App, kept in memory until the change runs and hidden from its result; a confirmation naming an address is shown on the local page only (ADR 22); destructive and billable mail operations are confirmed, orders at their quoted price (ADR 7, ADR 21). |
+
+## P5. Management of the SSL certificates
+
+| Field | Description |
+| --- | --- |
+| Controller | [Same as P1] |
+| Purpose | Let the user read their Gandi SSL certificates and their packages, prepare the domain control validation and download the certificates (sub-batch 2b, ADR 25). |
+| Legal basis | [Same as P1] |
+| Data subjects | The people named as contacts of a certificate (often the user or their organization); the people named in the subject of a CSR. |
+| Data categories | Names covered by a certificate (domain names), status, dates, package, DCV method and parameters; certificate contacts (name, email, phone, organization, jurisdiction), which only transit; CSR files and certificates (public PEM texts). No private key. |
+| Recipients | Gandi SAS, which issues the certificates. The provider of the LLM receives the names, statuses, dates and DCV parameters, never a certificate contact nor a CSR or certificate text (`CertificateRedactor`). |
+| Transfers outside the EU | Certificate data: none by the software (Gandi works with certificate authorities, see its own policy). Non-personal attributes: depending on the LLM provider, as in P1. |
+| Retention | The software stores no certificate data: it fetches it on demand. The certificates downloaded at the user's request are kept in the work directory until the user deletes them (P3). |
+| Security measures | `CertificateRedactor` hides the contacts and withholds the PEM texts of every result shown to the model, at any depth; the CSR is read from the work directory only (bounded, checked format); downloads are checked against the work directory before writing and replace no file unless asked; logs hold no contact nor PEM text. |

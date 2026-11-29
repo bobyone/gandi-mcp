@@ -469,6 +469,14 @@ msgid "This file does not exist in the work directory: check its name."
 msgstr "Acest fișier nu există în directorul de lucru: verificați-i numele."
 
 # needs-review
+msgid ""
+"This file does not hold one PEM certificate signing request (CSR): give the CSR file, never the "
+"private key."
+msgstr ""
+"Acest fișier nu conține o cerere de semnare a certificatului PEM (CSR): indicați fișierul CSR, "
+"niciodată cheia privată."
+
+# needs-review
 msgid "This file is too large to be read: nothing was changed."
 msgstr "Acest fișier este prea mare pentru a fi citit: nu s-a modificat nimic."
 

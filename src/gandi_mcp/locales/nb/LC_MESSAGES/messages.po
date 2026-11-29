@@ -460,6 +460,14 @@ msgid "This file does not exist in the work directory: check its name."
 msgstr "Denne filen finnes ikke i arbeidsmappen: kontroller navnet."
 
 # needs-review
+msgid ""
+"This file does not hold one PEM certificate signing request (CSR): give the CSR file, never the "
+"private key."
+msgstr ""
+"Denne filen inneholder ikke én PEM-forespørsel om sertifikatsignering (CSR): oppgi CSR-filen, "
+"aldri den private nøkkelen."
+
+# needs-review
 msgid "This file is too large to be read: nothing was changed."
 msgstr "Denne filen er for stor til å leses: ingenting ble endret."
 

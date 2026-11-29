@@ -454,6 +454,14 @@ msgid "This file does not exist in the work directory: check its name."
 msgstr "Tento soubor v pracovním adresáři neexistuje: zkontrolujte jeho název."
 
 # needs-review
+msgid ""
+"This file does not hold one PEM certificate signing request (CSR): give the CSR file, never the "
+"private key."
+msgstr ""
+"Tento soubor neobsahuje jednu žádost o podpis certifikátu PEM (CSR): zadejte soubor CSR, nikdy "
+"soukromý klíč."
+
+# needs-review
 msgid "This file is too large to be read: nothing was changed."
 msgstr "Tento soubor je příliš velký na to, aby mohl být přečten: nic nebylo změněno."
 
