@@ -3,6 +3,7 @@
 """In-memory mail gateways of each offer, an offer resolver and a reference codec."""
 
 import hashlib
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from gandi_mcp.domains.domain_name import DomainName
@@ -56,9 +57,7 @@ class FakeLegacyGateway(MailGateway):
         self, access: GandiAccess, domain: DomainName, page: PageRequest
     ) -> MailPage[Mailbox]:
         self._called("mailboxes")
-        start = (page.page - 1) * page.per_page
-        found = [item for item in self.mailbox_list if item.address.domain == domain]
-        return MailPage(tuple(found[start : start + page.per_page]), len(found))
+        return self._page(self.mailbox_list, lambda item: item.address.domain == domain, page)
 
     async def mailbox(self, access: GandiAccess, address: Address) -> Mailbox:
         self._called("mailbox")
@@ -71,13 +70,22 @@ class FakeLegacyGateway(MailGateway):
         self, access: GandiAccess, domain: DomainName, page: PageRequest
     ) -> MailPage[MailForward]:
         self._called("forwards")
-        start = (page.page - 1) * page.per_page
-        found = [item for item in self.forward_list if item.source.domain == domain]
-        return MailPage(tuple(found[start : start + page.per_page]), len(found))
+        return self._page(self.forward_list, lambda item: item.source.domain == domain, page)
 
     async def slots(self, access: GandiAccess, domain: DomainName) -> tuple[MailboxSlot, ...]:
         self._called("slots")
         return tuple(self.slot_list)
+
+    @staticmethod
+    def _page[T](listed: list[T], kept: Callable[[T], bool], page: PageRequest) -> MailPage[T]:
+        """Like a Gandi search: the page is cut first, then the other domains are dropped."""
+        start = (page.page - 1) * page.per_page
+        window = listed[start : start + page.per_page]
+        return MailPage(
+            tuple(item for item in window if kept(item)),
+            sum(1 for item in listed if kept(item)),
+            len(window),
+        )
 
 
 @dataclass

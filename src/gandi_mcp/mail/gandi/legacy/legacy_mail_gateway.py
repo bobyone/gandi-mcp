@@ -107,8 +107,9 @@ class LegacyMailGateway(MailGateway):
         self, access: GandiAccess, domain: DomainName, page: PageRequest
     ) -> MailPage[Mailbox]:
         response = await self._get(access, endpoints.mailboxes(domain.value), dict(page.query()))
-        found = parsed(items(response.data), lambda wire: _mailbox(wire, domain), "mailboxes")
-        return MailPage(found, response.total_count)
+        wires = items(response.data)
+        found = parsed(wires, lambda wire: _mailbox(wire, domain), "mailboxes")
+        return MailPage(found, response.total_count, len(wires))
 
     async def mailbox(self, access: GandiAccess, address: Address) -> Mailbox:
         domain = address.domain
@@ -138,9 +139,8 @@ class LegacyMailGateway(MailGateway):
                 return None
             return MailForward(source, texts(wire.get("destinations")))
 
-        return MailPage(
-            parsed(items(response.data), forward, "mail forwards"), response.total_count
-        )
+        wires = items(response.data)
+        return MailPage(parsed(wires, forward, "mail forwards"), response.total_count, len(wires))
 
     async def slots(self, access: GandiAccess, domain: DomainName) -> tuple[MailboxSlot, ...]:
         data = (await self._get(access, endpoints.slots(domain.value))).data

@@ -61,20 +61,20 @@ class MailReferenceResolver:
         for number in range(1, MAX_PAGES + 1):
             page = PageRequest(number, PER_PAGE)
 
-            async def read(gateway: MailGateway, page: PageRequest = page) -> list[Address]:
+            async def read(
+                gateway: MailGateway, page: PageRequest = page
+            ) -> tuple[list[Address], int]:
+                """The addresses kept on the page, and the number of items Gandi returned."""
                 if kind is MailReferenceKind.MAILBOX:
-                    return [
-                        item.address
-                        for item in (await gateway.mailboxes(access, domain, page)).items
-                    ]
-                return [
-                    item.source for item in (await gateway.forwards(access, domain, page)).items
-                ]
+                    mailboxes = await gateway.mailboxes(access, domain, page)
+                    return [item.address for item in mailboxes.items], mailboxes.returned
+                forwards = await gateway.forwards(access, domain, page)
+                return [item.source for item in forwards.items], forwards.returned
 
-            addresses = await self._selector.run(access, domain, read)
+            addresses, returned = await self._selector.run(access, domain, read)
             for address in addresses:
                 listed[await self._codec.encode(identity, kind, address)] = address
-            if len(addresses) < PER_PAGE:
+            if returned < PER_PAGE:
                 break
         else:
             logger.warning("mail references searched in the first %d pages only", MAX_PAGES)

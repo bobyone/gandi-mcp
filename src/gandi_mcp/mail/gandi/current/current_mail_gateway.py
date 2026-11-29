@@ -188,9 +188,12 @@ class CurrentMailGateway(
             endpoints.MAILBOXES,
             {"domain_part": domain.value, "sort_by": "local_part", **page.query()},
         )
-        found = parsed(items(response.data), _mailbox, "mailboxes")
+        wires = items(response.data)
+        found = parsed(wires, _mailbox, "mailboxes")
         return MailPage(
-            tuple(item for item in found if item.address.domain == domain), response.total_count
+            tuple(item for item in found if item.address.domain == domain),
+            response.total_count,
+            len(wires),
         )
 
     async def mailbox(self, access: GandiAccess, address: Address) -> Mailbox:
@@ -215,9 +218,10 @@ class CurrentMailGateway(
                 return None
             return MailForward(source, texts(wire.get("destinations")))
 
-        found = parsed(items(response.data), forward, "mail forwards")
+        wires = items(response.data)
+        found = parsed(wires, forward, "mail forwards")
         kept = tuple(item for item in found if item.source.domain == domain)
-        return MailPage(kept, response.total_count if len(kept) == len(found) else None)
+        return MailPage(kept, response.total_count if len(kept) == len(found) else None, len(wires))
 
     async def slots(self, access: GandiAccess, domain: DomainName) -> tuple[MailboxSlot, ...]:
         return parsed(await self._all(access, endpoints.SLOTS), _slot, "slots")

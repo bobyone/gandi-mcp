@@ -346,7 +346,7 @@ describes badly is skipped and counted in the log.
 | --- | --- |
 | `offer` | The `MailOffer` reached: `legacy` or `current`. |
 | `domain(access, domain)` | `MailDomain`: offer, DNS state (current) or mail settings (legacy). |
-| `mailboxes(access, domain, page)` | `MailPage[Mailbox]`: a page and the total when Gandi gives it. |
+| `mailboxes(access, domain, page)` | `MailPage[Mailbox]`: a page, the total when Gandi gives it, and the number of items Gandi returned before those of another domain or described badly were dropped (`returned`, which tells whether another page may follow). |
 | `mailbox(access, address)` | The `Mailbox` with its aliases and responder. |
 | `forwards(access, domain, page)` | `MailPage[MailForward]`. |
 | `slots(access, domain)` | The `MailboxSlot`s usable by the domain (the domain's on the legacy offer, the organization's on the current offer). |
@@ -802,8 +802,9 @@ authorization code is requested.
 
 Replaces every `local@domain.tld` found in a key or a text, at any depth, with
 `[address hidden]` (ADR 20). `hide_addresses(text)` scans around each `@` once,
-without regular expression (linear time); an internationalized domain written in
-Unicode is cut at its first non-ASCII character. First filter of the mail model
+without regular expression (linear time); the letters, marks and digits of any
+script count as part of an address, so an internationalized address written in
+Unicode is hidden whole. First filter of the mail model
 tools; the `ErrorPresenter` applies `hide_addresses` to the Gandi details of
 every tool.
 

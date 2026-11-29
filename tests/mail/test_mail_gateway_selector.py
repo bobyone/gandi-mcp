@@ -104,6 +104,22 @@ async def test_references_are_resolved_across_pages_and_kept() -> None:
     assert legacy.calls == ["mailboxes", "mailboxes", "forwards"]
 
 
+async def test_a_full_page_with_items_of_another_domain_is_followed() -> None:
+    selector, legacy, _, _ = setup()
+    other = DomainName("sub.example.com")
+    legacy.forward_list = [
+        MailForward(Address(f"f{index:03}", other if index < 3 else DOMAIN), ("a@b.org",))
+        for index in range(101)
+    ]
+    codec = FakeMailReferenceCodec()
+    resolver = MailReferenceResolver(selector, codec)
+    last = legacy.forward_list[-1].source
+    wanted = await codec.encode("id", MailReferenceKind.FORWARD, last)
+
+    assert await resolver.resolve(ACCESS, "id", DOMAIN, wanted) == last
+    assert legacy.calls == ["forwards", "forwards"]
+
+
 async def test_an_unknown_reference_lists_again_then_is_refused() -> None:
     selector, legacy, _, _ = setup()
     legacy.mailbox_list = [mailbox("ada")]
