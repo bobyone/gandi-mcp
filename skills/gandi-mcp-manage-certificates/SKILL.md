@@ -75,3 +75,7 @@ certificates are written there.
    `certificate_renew` with the `certificate_id` and an optional new `csr_file`.
    One year each, optional `paying_organization`; the price is shown on the
    confirmation page. Then follow the validation (step 4).
+9. **The Gandi app**: when the client renders the MCP App, its read-only
+   "Certificates" screen lists the certificates, their status and step, and
+   for a pending one what to publish. Suggest it to browse many certificates;
+   changes and orders stay with these tools.

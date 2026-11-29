@@ -30,7 +30,7 @@ import { MailboxDialog } from "./mailbox-dialog";
 import { MailboxEditDialog } from "./mailbox-edit-dialog";
 import { MailboxTable } from "./mailbox-table";
 import { PasswordDialog } from "./password-dialog";
-import { Pager } from "./pager";
+import { Pager } from "../pager";
 import { SlotsPanel } from "./slots-panel";
 
 export const PER_PAGE = 25;
@@ -485,7 +485,7 @@ export function MailScreen({ mail, accounts }: MailScreenProps) {
                       }}
                     />
                     <Pager
-                      listing={mailboxListing}
+                      listing={{ ...mailboxListing, shown: mailboxListing.items.length }}
                       label={t("pagination.mailboxes")}
                       onPage={setMailboxPage}
                     />

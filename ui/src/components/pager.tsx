@@ -2,10 +2,17 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 import Pagination from "react-bootstrap/Pagination";
 import { useTranslation } from "react-i18next";
-import type { Page } from "../../api/mail";
+
+/** Where a list stands: its page, the page size, the total when known, the items shown. */
+export interface Listing {
+  readonly page: number;
+  readonly perPage: number;
+  readonly total: number | null;
+  readonly shown: number;
+}
 
 export interface PagerProps {
-  readonly listing: Page<unknown>;
+  readonly listing: Listing;
   /** Names the list the pages belong to, for assistive technologies. */
   readonly label: string;
   readonly onPage: (page: number) => void;
@@ -16,7 +23,7 @@ export function Pager({ listing, label, onPage }: PagerProps) {
   const { t } = useTranslation();
   const { page, perPage, total } = listing;
   const pages = total !== null ? Math.max(1, Math.ceil(total / perPage)) : null;
-  const hasNext = pages !== null ? page < pages : listing.items.length === perPage;
+  const hasNext = pages !== null ? page < pages : listing.shown === perPage;
   if (page <= 1 && !hasNext) return null;
   return (
     <nav aria-label={label}>

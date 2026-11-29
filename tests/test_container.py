@@ -59,6 +59,8 @@ APP_CALLED_TOOLS = {
     "mail_slot_refund",
     "mail_dns_validate",
     "mail_settings_set",
+    "certificate_list",
+    "certificate_dcv_details",
 }
 
 

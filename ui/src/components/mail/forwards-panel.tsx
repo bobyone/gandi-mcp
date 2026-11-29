@@ -5,7 +5,7 @@ import Spinner from "react-bootstrap/Spinner";
 import Table from "react-bootstrap/Table";
 import { useTranslation } from "react-i18next";
 import type { MailForward, Page } from "../../api/mail";
-import { Pager } from "./pager";
+import { Pager } from "../pager";
 
 export interface ForwardsPanelProps {
   /** Null while loading or when the forwards could not be read. */
@@ -101,7 +101,11 @@ export function ForwardsPanel(props: ForwardsPanelProps) {
               })}
             </tbody>
           </Table>
-          <Pager listing={listing} label={t("pagination.forwards")} onPage={props.onPage} />
+          <Pager
+            listing={{ ...listing, shown: listing.items.length }}
+            label={t("pagination.forwards")}
+            onPage={props.onPage}
+          />
         </>
       )}
     </section>
