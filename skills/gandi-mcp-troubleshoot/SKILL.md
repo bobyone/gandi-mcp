@@ -92,7 +92,15 @@ description: Diagnose gandi-mcp problems (server not starting or not connected, 
    - `hidden` contacts and withheld certificate texts are on purpose (ADR 25):
      download the certificate to a file;
    - a pending certificate shows its `step_nb`: 4 means that the domain control
-     validation is waiting (see `certificate_dcv_details`).
+     validation is waiting (see `certificate_dcv_details`);
+   - "do not fit the certificate package": the CSR and the names need more
+     names or a wildcard than the package covers: choose another package;
+   - "does not offer to renew" or "to update": Gandi reports the certificate as
+     not renewable or not reissuable now; "Only a valid certificate can be
+     revoked": check its status;
+   - `certificate_order` or `certificate_renew` missing: the
+     `features.certificate_orders` flag is off (ADR 24);
+   - "not found" on the sandbox: the Gandi sandbox has no Certificate API.
 9. Logs contain no token nor personal data by design. Still check a log line
    before quoting it in an issue.
 10. If the problem persists, use the `gandi-mcp-report-issue` skill.

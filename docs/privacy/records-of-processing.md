@@ -78,7 +78,7 @@ generated and held in server memory. Neither is sent to a recipient or logged.
 | Field | Description |
 | --- | --- |
 | Controller | [Same as P1] |
-| Purpose | Let the user read their Gandi SSL certificates and their packages, prepare the domain control validation and download the certificates (sub-batch 2b, ADR 25). |
+| Purpose | Let the user read their Gandi SSL certificates and their packages, prepare the domain control validation, download, tag, update, revoke, order and renew the certificates (sub-batch 2b, ADR 24, ADR 25). |
 | Legal basis | [Same as P1] |
 | Data subjects | The people named as contacts of a certificate (often the user or their organization); the people named in the subject of a CSR. |
 | Data categories | Names covered by a certificate (domain names), status, dates, package, DCV method and parameters; certificate contacts (name, email, phone, organization, jurisdiction), which only transit; CSR files and certificates (public PEM texts). No private key. |

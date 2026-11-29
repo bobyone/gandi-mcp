@@ -518,6 +518,7 @@ Command line: `gandi-mcp [--config PATH] [--version]`.
 | `content.max_free_input` | integer, 1 to 10000 | `280` | no | Longest free input or Gandi text passed to the model as is; longer Gandi texts are withheld. |
 | `files.work_directory` | path (`~` expanded) | `<user data directory>/gandi-mcp/files` | no | Work directory: the only directory where zone files and TSIG configuration samples are written (ADR 15). |
 | `features.mail_orders` | boolean | `false` | no | Feature flag: lists the mail orders `mail_mailbox_renew` and `mail_slot_purchase`, whose quote is not yet checked against what Gandi charges (ADR 23). |
+| `features.certificate_orders` | boolean | `false` | no | Feature flag: lists the certificate orders `certificate_order` and `certificate_renew`, whose quote from the Billing catalogue is not yet checked against what Gandi charges (ADR 24). |
 
 Behavior and limits:
 
@@ -827,6 +828,10 @@ Several matching bands with different prices (registration phases) raise
 `AmbiguousPriceError` instead of guessing.
 Prices are read as `Decimal` from their textual form.
 
+### Certificate quotes: `gandi_mcp.certificates.quotes`
+
+`CertificateQuoteRequest(package, process, paying_organization=None, years=1)`, with `CertificateProcess.CREATE` or `RENEW`. `gandi.gandi_certificate_quote_provider.GandiCertificateQuoteProvider(client)` reads `GET /billing/price/issued-cert?name=<package>&processes=<process>` (and `sharing_id`). It takes the product of that name and process, then the one band covering the duration, in years (`y`) or months (`m`). No product or currency: `QuoteUnavailableError`. No band: `NoPriceForDurationError`. Several prices: `AmbiguousPriceError` (ADR 24).
+
 ### Mail quotes: `gandi_mcp.mail.quotes`
 
 `MailQuoteRequest(mailbox_type, duration_months, quantity=1,
@@ -966,6 +971,8 @@ names the files, `*.` written `_wildcard.`; its `intermediate` field names the
 intermediate file, used only when it is a plain file name), checks both targets
 before writing anything, then exports the certificate and its intermediate
 certificate through the `TextFileExporter`.
+The changes are `certificate_tags_replace` (`PUT`), `certificate_tags_update` (`PATCH`, `add` and `remove`), `certificate_dcv_method_set`, `certificate_dcv_resend` (writes), `certificate_update` (destructive, dry run) and `certificate_revoke` (destructive). `operations/certificate/certificate_change.CertificateChange(endpoint, certificate, body=None, requirement=None, sharing_id=None)` runs one of them. Its `requirement` checks the details Gandi reports, in `prepare` (before the confirmation, which names the certificate by its validated common name) and again in `execute`, so that a resumed or unconfirmed change is checked too: `replaceable` (`reissuable`, `CertificateNotReplaceableError`), `revocable` (status `valid`, `CertificateNotRevocableError`), `email_validated` (DCV method `email`, `DcvResendUnavailableError`).
+`operations/certificate/billable/` holds the orders (ADR 24). `CertificateOrder(package, csr, alternative_names=(), dcv_method=None)` reads the package and the names of the CSR (DCV parameters) in `prepare`. Its names must fit the package (`max_domains`, `wildcard`; `TooManyNamesError`) and are listed in the confirmation. `CertificateRenewal(certificate, csr=None, dcv_method=None)` reads the certificate: it must be renewable (`CertificateNotRenewableError`), and its package is priced. Both order one year with a dry run and follow up with `certificate_details`.
 
 `EndpointOperation(endpoint, path_values, query=None, body=None,
 description_params=None)` (`operations/endpoint/endpoint_operation.py`) runs a
@@ -1000,6 +1007,8 @@ conversation and never to invent a confirmation identifier.
 | `tools.endpoint_tool_runner.EndpointToolRunner.write_operation` | `write_operation(ctx, operation, account, confirmation_id=None)`: a write through an operation built by an async function (it may read a file first), confirmed like the others; the zone changes use it. |
 | `tools.endpoint_tool_runner.EndpointToolRunner.read_operation` | `read_operation(ctx, operation, account, *, page=None)`: the same read for an operation built by a function, possibly asynchronous, and made of several calls (`TsigConfiguration`, the mail reads); `page` frames a list. |
 | `tools.mail.mail_write_tools.MailWriteTools` | `mail_mailbox_create`, `mail_mailbox_aliases_set`, `mail_mailbox_responder_set`, `mail_mailbox_autorenew_set`, `mail_mailbox_password_set`, `mail_mailbox_delete`, `mail_mailbox_purge`, `mail_forward_create`, `mail_forward_update`, `mail_forward_delete`, `mail_slot_refund`, `mail_dns_validate`, `mail_settings_set` (through `EndpointToolRunner.write_operation`), `mail_mailbox_renew` and `mail_slot_purchase` (through a `DomainOrderRunner`, which accepts an asynchronous builder; registered only with `orders_enabled`, from `features.mail_orders`, ADR 23): `MailWriteFactory` operations, objects designated by mail reference, private values typed on the local page; no tool takes an address, a password nor a message. |
+| `tools.certificates.certificate_write_tools.CertificateWriteTools` | `certificate_tags_add`, `certificate_tags_remove`, `certificate_tags_replace` (`CertificateTag`, 1 to 100 characters, at most 100), `certificate_dcv_method_set`, `certificate_dcv_resend` (email method only), `certificate_update` (a CSR file, alternative names and/or a DCV method; confirmed, dry run first) and `certificate_revoke` (confirmed; valid certificates only), each a `CertificateChange` run by `EndpointToolRunner.write_operation`. |
+| `tools.certificates.certificate_order_tools.CertificateOrderTools` | `certificate_order` (package, CSR file, alternative names, DCV method, paying organization) and `certificate_renew` (certificate, optional CSR file and DCV method), through a `DomainOrderRunner`; registered only with `orders_enabled`, from `features.certificate_orders` (ADR 24). |
 | `tools.certificates.certificate_read_tools.CertificateReadTools` | `certificate_list` (status, common or covered name, package, sort, page, organization), `certificate_details`, `certificate_packages` (wildcard, number of names, page), `certificate_package`, `certificate_dcv_parameters` (a CSR file, required because Gandi refuses this route without one; alternative names, package, DCV method), `certificate_dcv_details` (certificate, optional DCV method and CSR file), `certificate_tags`, `certificate_download` (certificate and intermediate files, optional paths, `overwrite`) and `certificate_intermediate_download` (`cert_std` or `cert_pro`, provider, file). The CSR is read from the work directory (`Csr`, 64 KiB). All are reads, allowed on a read-only account; the downloads write in the work directory only (ADR 25). |
 | `tools.mail.mail_read_tools.MailReadTools` | `mail_domains`, `mail_domain`, `mail_mailboxes` (page), `mail_mailbox` (domain and mailbox reference), `mail_forwards` (page), `mail_slots`, `mail_products`, `mail_slot_quota`: `MailRead` operations of the model view, run by a runner whose first filter is `AddressRedactor`. No tool takes an address. |
 | `tools.livedns.domain_tools.LiveDnsDomainTools` | `livedns_record_types`, `livedns_domains` (page, `organization_id` sent as `sharing_id`), `livedns_domain`, `livedns_nameservers`, `livedns_public_nameservers` (nameservers LiveDNS would give any name). |
@@ -1105,8 +1114,8 @@ runners (`AddressRedactor`, `SecretFieldFilter`, `LongTextFilter`), an
 `EndpointToolRunner` and a `DomainOrderRunner` sharing the `OrderExecutor`,
 whose composite quote provider prices `DomainQuoteRequest` and
 `MailQuoteRequest` (the latter with the current mail gateway); the certificate
-read tools have their own runner (`CertificateRedactor`, `SecretFieldFilter`,
-`LongTextFilter`) and the `CertificateDownloader`; the mail gateways,
+tools have their own runner and order runner (`CertificateRedactor`, `SecretFieldFilter`,
+`LongTextFilter`), the `CertificateDownloader`, and the `CertificateQuoteRequest` provider in the composite quote provider; the mail gateways,
 the offer resolver, the selector, the reference codec and resolver are
 singletons shared by the model and App reads; the app-only tools share one
 runner with the secret filter only; `LocalWorkDirectory` (`files.work_directory`),

@@ -153,6 +153,14 @@ msgid "Gandi did not find this resource."
 msgstr "Gandi ei löytänyt tätä resurssia."
 
 # needs-review
+msgid "Gandi does not offer to renew this certificate now. Nothing was ordered."
+msgstr "Gandi ei tarjoa tämän varmenteen uusimista nyt. Mitään ei tilattu."
+
+# needs-review
+msgid "Gandi does not offer to update this certificate now. Nothing was changed."
+msgstr "Gandi ei tarjoa tämän varmenteen päivittämistä nyt. Mitään ei muutettu."
+
+# needs-review
 msgid ""
 "Gandi gives no price for the orders of the legacy mail offer: renew or buy from the Gandi "
 "administration. Nothing was bought."
@@ -233,6 +241,10 @@ msgid ""
 msgstr ""
 "Millään tämän verkkotunnuksen postilaatikolla tai sähköpostin edelleenlähetyksellä ei ole tätä "
 "sähköpostiviitettä: listaa ne uudelleen saadaksesi niiden viitteet."
+
+# needs-review
+msgid "Only a valid certificate can be revoked. Nothing was changed."
+msgstr "Vain voimassa olevan varmenteen voi peruuttaa. Mitään ei muutettu."
 
 # needs-review
 msgid "Open this page to confirm or refuse the operation."
@@ -383,6 +395,14 @@ msgid "The token of this account is missing from the keyring: replace the token 
 msgstr "Tämän tilin token puuttuu avainnipusta: korvaa tilin token."
 
 # needs-review
+msgid ""
+"The validation email can be sent again only with the email method: change the method, or publish "
+"what certificate_dcv_details gives."
+msgstr ""
+"Vahvistussähköpostin voi lähettää uudelleen vain sähköpostimenetelmällä: vaihda menetelmä tai "
+"julkaise se, mitä certificate_dcv_details antaa."
+
+# needs-review
 msgid "The value asked on the confirmation page is missing: nothing was changed."
 msgstr "Vahvistussivulla pyydetty arvo puuttuu: mitään ei muutettu."
 
@@ -390,6 +410,14 @@ msgstr "Vahvistussivulla pyydetty arvo puuttuu: mitään ei muutettu."
 #, python-brace-format
 msgid "There are too many lines: {max} at most."
 msgstr "Rivejä on liikaa: enintään {max}."
+
+# needs-review
+msgid ""
+"These names do not fit the certificate package (number of names or wildcard): choose another "
+"package. Nothing was ordered."
+msgstr ""
+"Nämä nimet eivät sovi varmennepakettiin (nimien määrä tai jokerimerkki): valitse toinen paketti. "
+"Mitään ei tilattu."
 
 # needs-review
 msgid "This account cannot use this organization: list its organizations to choose one."
@@ -700,6 +728,11 @@ msgstr ""
 " eikä summaa tiedetä etukäteen"
 
 # needs-review
+#, python-brace-format
+msgid "order a {package} certificate for {names}, for one year: {price} including taxes"
+msgstr "tilaa {package}-varmenne nimille {names} vuodeksi: {price} sis. verot"
+
+# needs-review
 msgid "read the identity of the account"
 msgstr "tilin identiteetin lukeminen"
 
@@ -733,6 +766,11 @@ msgid ""
 msgstr ""
 "poista arvoja nimen {name} {type}-tietueesta vyöhykkeessä {domain} (poistettu: {count}, jäljellä:"
 " {left}; jos yhtään ei jää, tietue poistetaan)"
+
+# needs-review
+#, python-brace-format
+msgid "renew the certificate {name} for one year: {price} including taxes"
+msgstr "uusi varmenne {name} vuodeksi: {price} sis. verot"
 
 # needs-review
 #, python-brace-format
@@ -842,6 +880,11 @@ msgstr "palauta {domain}: {price} sis. verot"
 
 # needs-review
 #, python-brace-format
+msgid "revoke the certificate {name} for good"
+msgstr "peruuta varmenne {name} pysyvästi"
+
+# needs-review
+#, python-brace-format
 msgid "set the antispam to {antispam} and DKIM to {dkim} for every mailbox of the domain {domain}"
 msgstr ""
 "aseta roskapostisuodatus tilaan {antispam} ja DKIM tilaan {dkim} kaikille verkkotunnuksen "
@@ -878,6 +921,11 @@ msgstr "avaa verkkotunnuksen {domain} lukitus: sen voi sitten siirtää toiselle
 #, python-brace-format
 msgid "update the authorization code of the pending transfer of {domain}"
 msgstr "päivitä verkkotunnuksen {domain} keskeneräisen siirron valtuutuskoodi"
+
+# needs-review
+#, python-brace-format
+msgid "update the certificate {name}: Gandi replaces it with a new one"
+msgstr "päivitä varmenne {name}: Gandi korvaa sen uudella"
 
 # needs-review
 #, python-brace-format

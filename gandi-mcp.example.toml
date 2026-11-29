@@ -49,3 +49,6 @@ max_zone_file_size = 1048576
 # Mail orders (mail_mailbox_renew, mail_slot_purchase): their quoted price is not
 # yet checked against what Gandi charges (ADR 23). Turn on only to test them.
 mail_orders = false
+# Certificate orders (certificate_order, certificate_renew): their quote from the
+# Billing catalogue is not yet checked against what Gandi charges (ADR 24).
+certificate_orders = false

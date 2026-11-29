@@ -154,6 +154,14 @@ msgid "Gandi did not find this resource."
 msgstr "Gandi ni našel tega vira."
 
 # needs-review
+msgid "Gandi does not offer to renew this certificate now. Nothing was ordered."
+msgstr "Gandi trenutno ne ponuja podaljšanja tega potrdila. Nič ni bilo naročeno."
+
+# needs-review
+msgid "Gandi does not offer to update this certificate now. Nothing was changed."
+msgstr "Gandi trenutno ne ponuja posodobitve tega potrdila. Nič ni bilo spremenjeno."
+
+# needs-review
 msgid ""
 "Gandi gives no price for the orders of the legacy mail offer: renew or buy from the Gandi "
 "administration. Nothing was bought."
@@ -234,6 +242,10 @@ msgid ""
 msgstr ""
 "Noben poštni predal ali posredovanje pošte te domene nima tega poštnega sklica: znova jih "
 "izpišite, da dobite njihove sklice."
+
+# needs-review
+msgid "Only a valid certificate can be revoked. Nothing was changed."
+msgstr "Preklicati je mogoče le veljavno potrdilo. Nič ni bilo spremenjeno."
 
 # needs-review
 msgid "Open this page to confirm or refuse the operation."
@@ -382,6 +394,14 @@ msgid "The token of this account is missing from the keyring: replace the token 
 msgstr "Žeton tega računa manjka v obesku za ključe: zamenjajte žeton računa."
 
 # needs-review
+msgid ""
+"The validation email can be sent again only with the email method: change the method, or publish "
+"what certificate_dcv_details gives."
+msgstr ""
+"Potrditveno e-pošto je mogoče znova poslati le z metodo e-pošte: spremenite metodo ali objavite, "
+"kar navaja certificate_dcv_details."
+
+# needs-review
 msgid "The value asked on the confirmation page is missing: nothing was changed."
 msgstr "Manjka vrednost, zahtevana na strani za potrditev: nič ni bilo spremenjeno."
 
@@ -389,6 +409,14 @@ msgstr "Manjka vrednost, zahtevana na strani za potrditev: nič ni bilo spremenj
 #, python-brace-format
 msgid "There are too many lines: {max} at most."
 msgstr "Vrstic je preveč: največ {max}."
+
+# needs-review
+msgid ""
+"These names do not fit the certificate package (number of names or wildcard): choose another "
+"package. Nothing was ordered."
+msgstr ""
+"Ta imena ne ustrezajo paketu potrdila (število imen ali nadomestni znak): izberite drug paket. "
+"Nič ni bilo naročeno."
 
 # needs-review
 msgid "This account cannot use this organization: list its organizations to choose one."
@@ -687,6 +715,11 @@ msgstr ""
 "vnaprej ni znan"
 
 # needs-review
+#, python-brace-format
+msgid "order a {package} certificate for {names}, for one year: {price} including taxes"
+msgstr "naročiti potrdilo {package} za {names} za eno leto: {price} z davki"
+
+# needs-review
 msgid "read the identity of the account"
 msgstr "branje identitete računa"
 
@@ -722,6 +755,11 @@ msgid ""
 msgstr ""
 "odstraniti vrednosti zapisa {type} za {name} v coni {domain} (odstranjene: {count}, preostale: "
 "{left}; če ne ostane nobena, se zapis izbriše)"
+
+# needs-review
+#, python-brace-format
+msgid "renew the certificate {name} for one year: {price} including taxes"
+msgstr "podaljšati potrdilo {name} za eno leto: {price} z davki"
 
 # needs-review
 #, python-brace-format
@@ -827,6 +865,11 @@ msgstr "obnovitev {domain}: {price} z davki"
 
 # needs-review
 #, python-brace-format
+msgid "revoke the certificate {name} for good"
+msgstr "trajno preklicati potrdilo {name}"
+
+# needs-review
+#, python-brace-format
 msgid "set the antispam to {antispam} and DKIM to {dkim} for every mailbox of the domain {domain}"
 msgstr ""
 "nastaviti filter neželene pošte na {antispam} in DKIM na {dkim} za vse poštne predale domene "
@@ -865,6 +908,11 @@ msgstr "odklep {domain}: nato jo bo mogoče prenesti k drugemu registrarju"
 #, python-brace-format
 msgid "update the authorization code of the pending transfer of {domain}"
 msgstr "posodobitev avtorizacijske kode prenosa {domain}, ki je v teku"
+
+# needs-review
+#, python-brace-format
+msgid "update the certificate {name}: Gandi replaces it with a new one"
+msgstr "posodobiti potrdilo {name}: Gandi ga zamenja z novim"
 
 # needs-review
 #, python-brace-format

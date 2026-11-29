@@ -154,6 +154,14 @@ msgid "Gandi did not find this resource."
 msgstr "Gandi nerado šio ištekliaus."
 
 # needs-review
+msgid "Gandi does not offer to renew this certificate now. Nothing was ordered."
+msgstr "Gandi šiuo metu nesiūlo pratęsti šio sertifikato. Nieko neužsakyta."
+
+# needs-review
+msgid "Gandi does not offer to update this certificate now. Nothing was changed."
+msgstr "Gandi šiuo metu nesiūlo atnaujinti šio sertifikato. Niekas nepakeista."
+
+# needs-review
 msgid ""
 "Gandi gives no price for the orders of the legacy mail offer: renew or buy from the Gandi "
 "administration. Nothing was bought."
@@ -236,6 +244,10 @@ msgid ""
 msgstr ""
 "Nė viena šio domeno pašto dėžutė ar pašto peradresavimas neturi šios pašto nuorodos: išvardykite "
 "juos iš naujo, kad gautumėte jų nuorodas."
+
+# needs-review
+msgid "Only a valid certificate can be revoked. Nothing was changed."
+msgstr "Atšaukti galima tik galiojantį sertifikatą. Niekas nepakeista."
 
 # needs-review
 msgid "Open this page to confirm or refuse the operation."
@@ -386,6 +398,14 @@ msgid "The token of this account is missing from the keyring: replace the token 
 msgstr "Šios paskyros rakto nėra raktinėje: pakeiskite paskyros raktą."
 
 # needs-review
+msgid ""
+"The validation email can be sent again only with the email method: change the method, or publish "
+"what certificate_dcv_details gives."
+msgstr ""
+"Patvirtinimo laišką galima išsiųsti dar kartą tik el. pašto būdu: pakeiskite būdą arba "
+"paskelbkite tai, ką pateikia certificate_dcv_details."
+
+# needs-review
 msgid "The value asked on the confirmation page is missing: nothing was changed."
 msgstr "Trūksta patvirtinimo puslapyje prašytos reikšmės: niekas nepakeista."
 
@@ -393,6 +413,14 @@ msgstr "Trūksta patvirtinimo puslapyje prašytos reikšmės: niekas nepakeista.
 #, python-brace-format
 msgid "There are too many lines: {max} at most."
 msgstr "Per daug eilučių: daugiausia {max}."
+
+# needs-review
+msgid ""
+"These names do not fit the certificate package (number of names or wildcard): choose another "
+"package. Nothing was ordered."
+msgstr ""
+"Šie vardai netinka sertifikato paketui (vardų skaičius ar pakaitos simbolis): pasirinkite kitą "
+"paketą. Nieko neužsakyta."
 
 # needs-review
 msgid "This account cannot use this organization: list its organizations to choose one."
@@ -693,6 +721,11 @@ msgstr ""
 "plėtinio, o suma iš anksto nežinoma"
 
 # needs-review
+#, python-brace-format
+msgid "order a {package} certificate for {names}, for one year: {price} including taxes"
+msgstr "užsakyti {package} sertifikatą vardams {names} vieneriems metams: {price} su mokesčiais"
+
+# needs-review
 msgid "read the identity of the account"
 msgstr "nuskaityti paskyros tapatybę"
 
@@ -727,6 +760,11 @@ msgid ""
 msgstr ""
 "pašalinti reikšmes iš {name} {type} įrašo zonoje {domain} (pašalinta: {count}, liko: {left}; jei "
 "neliko nė vienos, įrašas ištrinamas)"
+
+# needs-review
+#, python-brace-format
+msgid "renew the certificate {name} for one year: {price} including taxes"
+msgstr "pratęsti sertifikatą {name} vieneriems metams: {price} su mokesčiais"
 
 # needs-review
 #, python-brace-format
@@ -832,6 +870,11 @@ msgstr "atkurti {domain}: {price} su mokesčiais"
 
 # needs-review
 #, python-brace-format
+msgid "revoke the certificate {name} for good"
+msgstr "galutinai atšaukti sertifikatą {name}"
+
+# needs-review
+#, python-brace-format
 msgid "set the antispam to {antispam} and DKIM to {dkim} for every mailbox of the domain {domain}"
 msgstr "nustatyti šlamšto filtrą į {antispam} ir DKIM į {dkim} visoms domeno {domain} pašto dėžutėms"
 
@@ -867,6 +910,11 @@ msgstr "atrakinti {domain}: tada jį bus galima perkelti kitam registratoriui"
 #, python-brace-format
 msgid "update the authorization code of the pending transfer of {domain}"
 msgstr "atnaujinti vykdomo {domain} perkėlimo autorizacijos kodą"
+
+# needs-review
+#, python-brace-format
+msgid "update the certificate {name}: Gandi replaces it with a new one"
+msgstr "atnaujinti sertifikatą {name}: Gandi jį pakeičia nauju"
 
 # needs-review
 #, python-brace-format

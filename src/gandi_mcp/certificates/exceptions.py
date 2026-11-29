@@ -13,3 +13,23 @@ class InvalidCertificateInputError(CertificateError):
 
 class InvalidCsrError(InvalidCertificateInputError):
     """A file does not hold one PEM certificate signing request, or is too large."""
+
+
+class TooManyNamesError(InvalidCertificateInputError):
+    """The names exceed what the certificate package covers (number or wildcard)."""
+
+
+class CertificateNotRenewableError(CertificateError):
+    """Gandi does not offer to renew this certificate now."""
+
+
+class CertificateNotReplaceableError(CertificateError):
+    """Gandi does not offer to update (reissue) this certificate now."""
+
+
+class CertificateNotRevocableError(CertificateError):
+    """Only a valid certificate can be revoked."""
+
+
+class DcvResendUnavailableError(CertificateError):
+    """The DCV email can be sent again only when the DCV method is email."""

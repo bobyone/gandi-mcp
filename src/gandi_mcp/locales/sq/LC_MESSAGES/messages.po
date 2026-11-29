@@ -153,6 +153,14 @@ msgid "Gandi did not find this resource."
 msgstr "Gandi nuk e gjeti këtë burim."
 
 # needs-review
+msgid "Gandi does not offer to renew this certificate now. Nothing was ordered."
+msgstr "Gandi nuk ofron tani rinovimin e kësaj certifikate. Nuk u porosit asgjë."
+
+# needs-review
+msgid "Gandi does not offer to update this certificate now. Nothing was changed."
+msgstr "Gandi nuk ofron tani përditësimin e kësaj certifikate. Nuk u ndryshua asgjë."
+
+# needs-review
 msgid ""
 "Gandi gives no price for the orders of the legacy mail offer: renew or buy from the Gandi "
 "administration. Nothing was bought."
@@ -235,6 +243,10 @@ msgid ""
 msgstr ""
 "Asnjë kuti postare apo ridrejtim poste i këtij domeni nuk e ka këtë referencë poste: listojini "
 "përsëri për të marrë referencat e tyre."
+
+# needs-review
+msgid "Only a valid certificate can be revoked. Nothing was changed."
+msgstr "Vetëm një certifikatë e vlefshme mund të revokohet. Nuk u ndryshua asgjë."
 
 # needs-review
 msgid "Open this page to confirm or refuse the operation."
@@ -385,6 +397,14 @@ msgid "The token of this account is missing from the keyring: replace the token 
 msgstr "Tokeni i kësaj llogarie mungon në mbajtësen e çelësave: zëvendësoni tokenin e llogarisë."
 
 # needs-review
+msgid ""
+"The validation email can be sent again only with the email method: change the method, or publish "
+"what certificate_dcv_details gives."
+msgstr ""
+"Emaili i vërtetimit mund të ridërgohet vetëm me metodën email: ndryshoni metodën ose publikoni "
+"atë që jep certificate_dcv_details."
+
+# needs-review
 msgid "The value asked on the confirmation page is missing: nothing was changed."
 msgstr "Mungon vlera e kërkuar në faqen e konfirmimit: nuk u ndryshua asgjë."
 
@@ -392,6 +412,14 @@ msgstr "Mungon vlera e kërkuar në faqen e konfirmimit: nuk u ndryshua asgjë."
 #, python-brace-format
 msgid "There are too many lines: {max} at most."
 msgstr "Ka shumë rreshta: më së shumti {max}."
+
+# needs-review
+msgid ""
+"These names do not fit the certificate package (number of names or wildcard): choose another "
+"package. Nothing was ordered."
+msgstr ""
+"Këta emra nuk përputhen me paketën e certifikatës (numri i emrave ose karakteri i zëvendësimit): "
+"zgjidhni një paketë tjetër. Nuk u porosit asgjë."
 
 # needs-review
 msgid "This account cannot use this organization: list its organizations to choose one."
@@ -698,6 +726,11 @@ msgstr ""
 "dihet paraprakisht"
 
 # needs-review
+#, python-brace-format
+msgid "order a {package} certificate for {names}, for one year: {price} including taxes"
+msgstr "porosit një certifikatë {package} për {names}, për një vit: {price} me taksa"
+
+# needs-review
 msgid "read the identity of the account"
 msgstr "leximi i identitetit të llogarisë"
 
@@ -731,6 +764,11 @@ msgid ""
 msgstr ""
 "të hiqen vlera nga regjistrimi {type} i {name} në zonën e {domain} (të hequra: {count}, të "
 "mbetura: {left}; nëse nuk mbetet asnjë, regjistrimi fshihet)"
+
+# needs-review
+#, python-brace-format
+msgid "renew the certificate {name} for one year: {price} including taxes"
+msgstr "rinovo certifikatën {name} për një vit: {price} me taksa"
 
 # needs-review
 #, python-brace-format
@@ -842,6 +880,11 @@ msgstr "rikthe {domain}: {price} me taksa"
 
 # needs-review
 #, python-brace-format
+msgid "revoke the certificate {name} for good"
+msgstr "revoko përgjithmonë certifikatën {name}"
+
+# needs-review
+#, python-brace-format
 msgid "set the antispam to {antispam} and DKIM to {dkim} for every mailbox of the domain {domain}"
 msgstr ""
 "vendosje e antispam-it në {antispam} dhe e DKIM-it në {dkim} për të gjitha kutitë postare të "
@@ -878,6 +921,11 @@ msgstr "zhblloko {domain}: pastaj mund të transferohet te një regjistrues tjet
 #, python-brace-format
 msgid "update the authorization code of the pending transfer of {domain}"
 msgstr "përditëso kodin e autorizimit të transferimit në pritje të {domain}"
+
+# needs-review
+#, python-brace-format
+msgid "update the certificate {name}: Gandi replaces it with a new one"
+msgstr "përditëso certifikatën {name}: Gandi e zëvendëson me një të re"
 
 # needs-review
 #, python-brace-format

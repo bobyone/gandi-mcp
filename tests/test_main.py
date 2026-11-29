@@ -43,7 +43,7 @@ def test_defaults_without_configuration_file() -> None:
         "token_entry": {"timeout_seconds": 600},
         "content": {"max_free_input": 280},
         "files": {"work_directory": default_work_directory(), "max_zone_file_size": 1_048_576},
-        "features": {"mail_orders": False},
+        "features": {"mail_orders": False, "certificate_orders": False},
     }
 
 

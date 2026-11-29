@@ -1,9 +1,9 @@
 ---
 name: gandi-mcp-manage-certificates
-description: Look up the Gandi SSL certificates with gandi-mcp - list and show certificates (status, names, dates, package, renewable), certificate packages, the domain control validation (DCV) parameters of a planned or existing certificate, certificate tags, and download a certificate and its intermediate certificate to files. Use when the user asks about their Gandi SSL/TLS certificates, their expiry, their validation, the available certificate packages, or wants the certificate files.
+description: Look up and change the Gandi SSL certificates with gandi-mcp - list and show certificates (status, names, dates, package, renewable), certificate packages, the domain control validation (DCV) parameters of a planned or existing certificate, certificate tags, and download a certificate and its intermediate certificate to files. Use when the user asks about their Gandi SSL/TLS certificates, their expiry, their validation, the available certificate packages, or wants the certificate files; also to tag, update (reissue), revoke, order or renew a certificate, or change or resend its domain control validation.
 ---
 
-# Look up the Gandi SSL certificates
+# Look up and change the Gandi SSL certificates
 
 Use the gandi-mcp `certificate_*` tools; never call the Gandi API yourself.
 Every tool takes an optional `account` (the default account when omitted): call
@@ -54,5 +54,24 @@ certificates are written there.
    `.csr` file (never the key) in the work directory. "already exists": ask
    before passing `overwrite`.
 
-Ordering, renewing, updating and revoking certificates come with a later
-version of gandi-mcp.
+7. **Changes** (refused on a read-only account; the Gandi sandbox has no
+   Certificate API):
+   - tags: `certificate_tags_add`, `certificate_tags_remove`,
+     `certificate_tags_replace` (an empty list removes them all);
+   - validation: `certificate_dcv_method_set` (`dcv_method`), then
+     `certificate_dcv_details`; `certificate_dcv_resend` with the email method
+     only;
+   - `certificate_update`: a new `csr_file`, alternative `names` and/or a
+     `dcv_method`, for a reissuable certificate;
+   - `certificate_revoke`: a valid certificate, for good. Make sure the user
+     means it.
+
+   The update and the revocation return `confirmation_pending`: tell the user
+   to answer on the page, then call again with the same arguments and the
+   `confirmation_id`.
+8. **Orders** (only when the `features.certificate_orders` flag is on, ADR 24;
+   otherwise send the user to the Gandi administration): `certificate_order`
+   with `package`, `csr_file`, optional `names` and `dcv_method`, and
+   `certificate_renew` with the `certificate_id` and an optional new `csr_file`.
+   One year each, optional `paying_organization`; the price is shown on the
+   confirmation page. Then follow the validation (step 4).

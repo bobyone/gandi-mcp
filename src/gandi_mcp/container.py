@@ -9,6 +9,10 @@ from gandi_mcp.accounts.environment import Environment
 from gandi_mcp.accounts.gandi.gandi_organization_directory import GandiOrganizationDirectory
 from gandi_mcp.accounts.gandi.gandi_token_verifier import GandiTokenVerifier
 from gandi_mcp.accounts.organization_service import OrganizationService
+from gandi_mcp.certificates.quotes.certificate_quote_request import CertificateQuoteRequest
+from gandi_mcp.certificates.quotes.gandi.gandi_certificate_quote_provider import (
+    GandiCertificateQuoteProvider,
+)
 from gandi_mcp.confirmation.channels.elicitation_channel import ElicitationChannel
 from gandi_mcp.confirmation.channels.local_link_channel import LocalLinkChannel
 from gandi_mcp.confirmation.confirmation_service import ConfirmationService
@@ -54,7 +58,11 @@ from gandi_mcp.protocol.app.mail_app_tools import MailAppTools
 from gandi_mcp.protocol.error_presenter import ErrorPresenter
 from gandi_mcp.protocol.server_factory import create_server
 from gandi_mcp.protocol.tools.accounts_tools import AccountsTools
+from gandi_mcp.protocol.tools.certificates.certificate_order_tools import CertificateOrderTools
 from gandi_mcp.protocol.tools.certificates.certificate_read_tools import CertificateReadTools
+from gandi_mcp.protocol.tools.certificates.certificate_write_tools import (
+    CertificateWriteTools,
+)
 from gandi_mcp.protocol.tools.domains.availability_tools import AvailabilityTools
 from gandi_mcp.protocol.tools.domains.contact_tools import ContactTools
 from gandi_mcp.protocol.tools.domains.domain_order_runner import DomainOrderRunner
@@ -195,6 +203,9 @@ class ApplicationContainer(containers.DeclarativeContainer):
                     MailQuoteRequest: providers.Singleton(
                         GandiMailQuoteProvider, gandi_client, current_mail_gateway
                     ),
+                    CertificateQuoteRequest: providers.Singleton(
+                        GandiCertificateQuoteProvider, gandi_client
+                    ),
                 }
             ),
         ),
@@ -243,6 +254,9 @@ class ApplicationContainer(containers.DeclarativeContainer):
     certificate_tool_runner = providers.Singleton(
         EndpointToolRunner, operation_executor, accounts_tools, certificate_filters
     )
+    certificate_order_runner = providers.Singleton(
+        DomainOrderRunner, order_executor, accounts_tools, certificate_filters
+    )
     certificate_downloader = providers.Singleton(
         CertificateDownloader, operation_executor, work_directory, text_file_exporter
     )
@@ -286,6 +300,13 @@ class ApplicationContainer(containers.DeclarativeContainer):
             work_directory,
             certificate_downloader,
             text_file_exporter,
+        ),
+        providers.Singleton(CertificateWriteTools, certificate_tool_runner, work_directory),
+        providers.Singleton(
+            CertificateOrderTools,
+            certificate_order_runner,
+            work_directory,
+            orders_enabled=config.features.certificate_orders,
         ),
         providers.Singleton(
             MailWriteTools,

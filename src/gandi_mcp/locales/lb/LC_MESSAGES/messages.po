@@ -155,6 +155,14 @@ msgid "Gandi did not find this resource."
 msgstr "Gandi huet dës Ressource net fonnt."
 
 # needs-review
+msgid "Gandi does not offer to renew this certificate now. Nothing was ordered."
+msgstr "Gandi bitt de Moment net un, dëse Zertifikat ze verlängeren. Et gouf näischt bestallt."
+
+# needs-review
+msgid "Gandi does not offer to update this certificate now. Nothing was changed."
+msgstr "Gandi bitt de Moment net un, dëse Zertifikat ze aktualiséieren. Et gouf näischt geännert."
+
+# needs-review
 msgid ""
 "Gandi gives no price for the orders of the legacy mail offer: renew or buy from the Gandi "
 "administration. Nothing was bought."
@@ -239,6 +247,10 @@ msgid ""
 msgstr ""
 "Keng Mailbox a keng Mailweiderleedung vun dëser Domain huet dës Mailreferenz: lëscht se nach eng "
 "Kéier op, fir hir Referenzen ze kréien."
+
+# needs-review
+msgid "Only a valid certificate can be revoked. Nothing was changed."
+msgstr "Nëmmen e gëltege Zertifikat ka zréckgeruff ginn. Et gouf näischt geännert."
 
 # needs-review
 msgid "Open this page to confirm or refuse the operation."
@@ -395,6 +407,14 @@ msgid "The token of this account is missing from the keyring: replace the token 
 msgstr "Den Token vun dësem Kont feelt am Schlësselbund: ersetzt den Token vum Kont."
 
 # needs-review
+msgid ""
+"The validation email can be sent again only with the email method: change the method, or publish "
+"what certificate_dcv_details gives."
+msgstr ""
+"D'Validéierungs-E-Mail kann nëmme mat der E-Mail-Method nach eng Kéier geschéckt ginn: ännert "
+"d'Method oder publizéiert dat, wat certificate_dcv_details ugëtt."
+
+# needs-review
 msgid "The value asked on the confirmation page is missing: nothing was changed."
 msgstr "De Wäert, deen op der Bestätegungssäit gefrot gouf, feelt: näischt gouf geännert."
 
@@ -402,6 +422,14 @@ msgstr "De Wäert, deen op der Bestätegungssäit gefrot gouf, feelt: näischt g
 #, python-brace-format
 msgid "There are too many lines: {max} at most."
 msgstr "Et sinn ze vill Zeilen: héchstens {max}."
+
+# needs-review
+msgid ""
+"These names do not fit the certificate package (number of names or wildcard): choose another "
+"package. Nothing was ordered."
+msgstr ""
+"Dës Nimm passen net an de Zertifikatspak (Zuel vun Nimm oder Wildcard): wielt en anere Pak. Et "
+"gouf näischt bestallt."
 
 # needs-review
 msgid "This account cannot use this organization: list its organizations to choose one."
@@ -710,6 +738,11 @@ msgstr ""
 "Betrag ass am Viraus net bekannt"
 
 # needs-review
+#, python-brace-format
+msgid "order a {package} certificate for {names}, for one year: {price} including taxes"
+msgstr "en {package}-Zertifikat fir {names} fir ee Joer bestellen: {price} mat Steieren"
+
+# needs-review
 msgid "read the identity of the account"
 msgstr "d'Identitéit vum Kont liesen"
 
@@ -743,6 +776,11 @@ msgid ""
 msgstr ""
 "Wäerter vum {type}-Agrag vun {name} an der Zon vun {domain} ewechhuelen (ewechgeholl: {count}, "
 "iwwreg: {left}; wann der keen iwwreg bleift, gëtt den Agrag geläscht)"
+
+# needs-review
+#, python-brace-format
+msgid "renew the certificate {name} for one year: {price} including taxes"
+msgstr "den Zertifikat {name} fir ee Joer verlängeren: {price} mat Steieren"
 
 # needs-review
 #, python-brace-format
@@ -850,6 +888,11 @@ msgstr "{domain} restauréieren: {price} inkl. Steieren"
 
 # needs-review
 #, python-brace-format
+msgid "revoke the certificate {name} for good"
+msgstr "den Zertifikat {name} definitiv zréckruffen"
+
+# needs-review
+#, python-brace-format
 msgid "set the antispam to {antispam} and DKIM to {dkim} for every mailbox of the domain {domain}"
 msgstr "Antispam op {antispam} an DKIM op {dkim} fir all d’Mailboxe vum Domain {domain} setzen"
 
@@ -884,6 +927,11 @@ msgstr "{domain} entspären: si kann dann op en anere Registrar transferéiert g
 #, python-brace-format
 msgid "update the authorization code of the pending transfer of {domain}"
 msgstr "den Autorisatiounscode vum lafenden Transfert vun {domain} aktualiséieren"
+
+# needs-review
+#, python-brace-format
+msgid "update the certificate {name}: Gandi replaces it with a new one"
+msgstr "den Zertifikat {name} aktualiséieren: Gandi ersetzt en duerch en neien"
 
 # needs-review
 #, python-brace-format

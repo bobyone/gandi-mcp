@@ -20,7 +20,15 @@ from gandi_mcp.accounts.exceptions import (
     UnknownOrganizationError,
     WritesNotConfirmedError,
 )
-from gandi_mcp.certificates.exceptions import InvalidCertificateInputError, InvalidCsrError
+from gandi_mcp.certificates.exceptions import (
+    CertificateNotRenewableError,
+    CertificateNotReplaceableError,
+    CertificateNotRevocableError,
+    DcvResendUnavailableError,
+    InvalidCertificateInputError,
+    InvalidCsrError,
+    TooManyNamesError,
+)
 from gandi_mcp.confirmation.exceptions import (
     ConfirmationExpiredError,
     ConfirmationMismatchError,
@@ -175,6 +183,17 @@ FILE_EXISTS = N_(
 )
 FILE_NOT_FOUND = N_("This file does not exist in the work directory: check its name.")
 FILE_TOO_LARGE = N_("This file is too large to be read: nothing was changed.")
+TOO_MANY_NAMES = N_(
+    "These names do not fit the certificate package (number of names or wildcard): "
+    "choose another package. Nothing was ordered."
+)
+NOT_RENEWABLE = N_("Gandi does not offer to renew this certificate now. Nothing was ordered.")
+NOT_REPLACEABLE = N_("Gandi does not offer to update this certificate now. Nothing was changed.")
+NOT_REVOCABLE = N_("Only a valid certificate can be revoked. Nothing was changed.")
+DCV_RESEND = N_(
+    "The validation email can be sent again only with the email method: change the "
+    "method, or publish what certificate_dcv_details gives."
+)
 INVALID_CSR = N_(
     "This file does not hold one PEM certificate signing request (CSR): give the CSR "
     "file, never the private key."
@@ -285,6 +304,11 @@ MESSAGES: Mapping[type[Exception], Message] = {
     InvalidResponderError: INVALID_RESPONDER,
     InvalidMailInputError: INVALID_INPUT,
     InvalidCsrError: INVALID_CSR,
+    TooManyNamesError: TOO_MANY_NAMES,
+    CertificateNotRenewableError: NOT_RENEWABLE,
+    CertificateNotReplaceableError: NOT_REPLACEABLE,
+    CertificateNotRevocableError: NOT_REVOCABLE,
+    DcvResendUnavailableError: DCV_RESEND,
     InvalidCertificateInputError: INVALID_INPUT,
     InvalidSecretValueError: INVALID_INPUT,
     OutsideWorkDirectoryError: OUTSIDE_WORK_DIRECTORY,

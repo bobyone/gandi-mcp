@@ -129,6 +129,13 @@ All notable changes are documented here. The format follows
   (`certificate_download`, `certificate_intermediate_download`). Certificate
   contacts and PEM texts never reach the model (ADR 25). Privacy policy 0.9.
   (#19)
+- SSL certificate changes: `certificate_tags_add`, `certificate_tags_remove`,
+  `certificate_tags_replace`, `certificate_dcv_method_set`,
+  `certificate_dcv_resend` (email method only), `certificate_update` (confirmed,
+  dry run) and `certificate_revoke` (confirmed, valid certificates only), and the
+  orders `certificate_order` and `certificate_renew` (one year, priced by the
+  Billing catalogue), disabled behind the new `features.certificate_orders`
+  configuration flag until their price is checked (ADR 24). (#19)
 
 ### Changed
 

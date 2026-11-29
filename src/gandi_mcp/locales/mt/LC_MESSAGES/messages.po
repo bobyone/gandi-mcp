@@ -154,6 +154,14 @@ msgid "Gandi did not find this resource."
 msgstr "Gandi ma sabx din ir-riżorsa."
 
 # needs-review
+msgid "Gandi does not offer to renew this certificate now. Nothing was ordered."
+msgstr "Gandi ma toffrix li ġġedded dan iċ-ċertifikat bħalissa. Ma ġie ordnat xejn."
+
+# needs-review
+msgid "Gandi does not offer to update this certificate now. Nothing was changed."
+msgstr "Gandi ma toffrix li taġġorna dan iċ-ċertifikat bħalissa. Ma nbidel xejn."
+
+# needs-review
 msgid ""
 "Gandi gives no price for the orders of the legacy mail offer: renew or buy from the Gandi "
 "administration. Nothing was bought."
@@ -236,6 +244,10 @@ msgid ""
 msgstr ""
 "L-ebda kaxxa postali jew trażmissjoni tal-posta ta’ dan id-dominju m’għandha din ir-referenza "
 "tal-posta: erġa’ elenkahom biex tikseb ir-referenzi tagħhom."
+
+# needs-review
+msgid "Only a valid certificate can be revoked. Nothing was changed."
+msgstr "Ċertifikat validu biss jista' jiġi revokat. Ma nbidel xejn."
 
 # needs-review
 msgid "Open this page to confirm or refuse the operation."
@@ -384,6 +396,14 @@ msgid "The token of this account is missing from the keyring: replace the token 
 msgstr "It-token ta' dan il-kont nieqes miċ-ċirku taċ-ċwievet: ibdel it-token tal-kont."
 
 # needs-review
+msgid ""
+"The validation email can be sent again only with the email method: change the method, or publish "
+"what certificate_dcv_details gives."
+msgstr ""
+"L-email tal-validazzjoni tista' terġa' tintbagħat biss bil-metodu tal-email: biddel il-metodu, "
+"jew ippubblika dak li jagħti certificate_dcv_details."
+
+# needs-review
 msgid "The value asked on the confirmation page is missing: nothing was changed."
 msgstr "Il-valur mitlub fil-paġna ta' konferma huwa nieqes: ma nbidel xejn."
 
@@ -391,6 +411,14 @@ msgstr "Il-valur mitlub fil-paġna ta' konferma huwa nieqes: ma nbidel xejn."
 #, python-brace-format
 msgid "There are too many lines: {max} at most."
 msgstr "Hemm wisq linji: {max} l-aktar."
+
+# needs-review
+msgid ""
+"These names do not fit the certificate package (number of names or wildcard): choose another "
+"package. Nothing was ordered."
+msgstr ""
+"Dawn l-ismijiet ma jaqblux mal-pakkett taċ-ċertifikat (numru ta' ismijiet jew wildcard): agħżel "
+"pakkett ieħor. Ma ġie ordnat xejn."
 
 # needs-review
 msgid "This account cannot use this organization: list its organizations to choose one."
@@ -723,6 +751,11 @@ msgstr ""
 "l-ammont mhuwiex magħruf minn qabel"
 
 # needs-review
+#, python-brace-format
+msgid "order a {package} certificate for {names}, for one year: {price} including taxes"
+msgstr "tordna ċertifikat {package} għal {names}, għal sena: {price} bit-taxxi"
+
+# needs-review
 msgid "read the identity of the account"
 msgstr "taqra l-identità tal-kont"
 
@@ -759,6 +792,11 @@ msgid ""
 msgstr ""
 "tneħħi valuri mir-rekord {type} ta' {name} fiż-żona ta' {domain} (imneħħija: {count}, li jibqgħu:"
 " {left}; jekk ma jibqa' xejn, ir-rekord jitħassar)"
+
+# needs-review
+#, python-brace-format
+msgid "renew the certificate {name} for one year: {price} including taxes"
+msgstr "iġġedded iċ-ċertifikat {name} għal sena: {price} bit-taxxi"
 
 # needs-review
 #, python-brace-format
@@ -874,6 +912,11 @@ msgstr "irrestawra {domain}: {price} inklużi t-taxxi"
 
 # needs-review
 #, python-brace-format
+msgid "revoke the certificate {name} for good"
+msgstr "tirrevoka ċ-ċertifikat {name} għal dejjem"
+
+# needs-review
+#, python-brace-format
 msgid "set the antispam to {antispam} and DKIM to {dkim} for every mailbox of the domain {domain}"
 msgstr ""
 "tissettja l-antispam għal {antispam} u d-DKIM għal {dkim} għall-kaxxi tal-posta kollha tad-"
@@ -913,6 +956,11 @@ msgstr "iftaħ {domain}: imbagħad ikun jista' jiġi ttrasferit lil reġistratur
 #, python-brace-format
 msgid "update the authorization code of the pending transfer of {domain}"
 msgstr "aġġorna l-kodiċi ta' awtorizzazzjoni tat-trasferiment pendenti ta' {domain}"
+
+# needs-review
+#, python-brace-format
+msgid "update the certificate {name}: Gandi replaces it with a new one"
+msgstr "taġġorna ċ-ċertifikat {name}: Gandi tissostitwih b'wieħed ġdid"
 
 # needs-review
 #, python-brace-format
