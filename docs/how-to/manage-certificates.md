@@ -6,11 +6,10 @@ SPDX-License-Identifier: GPL-2.0-or-later
 # Manage your SSL certificates
 
 Look up your Gandi SSL certificates and their packages, prepare the domain
-control validation (DCV) of a certificate, and download a certificate with its
-intermediate certificate. gandi-mcp uses the Gandi Certificate API.
-
-Ordering, renewing, updating and revoking a certificate come with a later
-pull request of issue #19.
+control validation (DCV) of a certificate, download a certificate with its
+intermediate certificate, and change, update, revoke, order or renew a
+certificate. gandi-mcp uses the Gandi Certificate API. The Gandi sandbox has no
+Certificate API: these tools work in production only.
 
 ## What the assistant never sees
 
@@ -76,3 +75,32 @@ certificate type (`cert_std` or `cert_pro`) and provider (`Sectigo` or
 `Digicert`) to a file. It needs no certificate of your own.
 
 These reads work on a read-only account.
+
+## Change a certificate
+
+These need a write account:
+
+- `certificate_tags_add`, `certificate_tags_remove` and `certificate_tags_replace`
+  change its tags;
+- `certificate_dcv_method_set` changes the DCV method of a pending certificate,
+  and `certificate_dcv_resend` sends the validation email again (email method
+  only);
+- `certificate_update` replaces a reissuable certificate with a new one: a new
+  CSR file, other alternative names or another DCV method. Gandi checks it
+  first, then you confirm it on a page that names the certificate;
+- `certificate_revoke` revokes a valid certificate for good, after the same
+  kind of confirmation.
+
+## Order or renew a certificate
+
+`certificate_order` (a package, a CSR file, optional alternative names and DCV
+method) and `certificate_renew` order one year, at the price shown on the
+confirmation page (ADR 7). They are listed only when the feature flag
+`certificate_orders` of the `[features]` section of the configuration is
+`true`: their price, read from the Gandi Billing catalogue, is not yet checked
+against what Gandi charges (ADR 24). Otherwise, order and renew from the Gandi
+administration.
+
+An order checks first that the names of the CSR fit the package (number of
+names, wildcard), and lists them on the confirmation page. Then follow the
+validation with `certificate_details` and `certificate_dcv_details`.

@@ -121,6 +121,7 @@ SETTINGS = (
     Setting("files", "work_directory", default_work_directory, _path),
     Setting("files", "max_zone_file_size", lambda: 1_048_576, _bounded_integer(1024, 16_777_216)),
     Setting("features", "mail_orders", lambda: False, _boolean),
+    Setting("features", "certificate_orders", lambda: False, _boolean),
 )
 
 

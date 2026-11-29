@@ -153,6 +153,14 @@ msgid "Gandi did not find this resource."
 msgstr "Gandi-ն չգտավ այս ռեսուրսը։"
 
 # needs-review
+msgid "Gandi does not offer to renew this certificate now. Nothing was ordered."
+msgstr "Gandi-ն այժմ չի առաջարկում երկարաձգել այս վկայականը։ Ոչինչ չի պատվիրվել։"
+
+# needs-review
+msgid "Gandi does not offer to update this certificate now. Nothing was changed."
+msgstr "Gandi-ն այժմ չի առաջարկում թարմացնել այս վկայականը։ Ոչինչ չի փոխվել։"
+
+# needs-review
 msgid ""
 "Gandi gives no price for the orders of the legacy mail offer: renew or buy from the Gandi "
 "administration. Nothing was bought."
@@ -237,6 +245,10 @@ msgid ""
 msgstr ""
 "Այս դոմենի ոչ մի փոստարկղ կամ փոստի վերահասցեավորում այս փոստային հղումը չունի. կրկին ցուցադրեք "
 "դրանք՝ դրանց հղումները ստանալու համար։"
+
+# needs-review
+msgid "Only a valid certificate can be revoked. Nothing was changed."
+msgstr "Կարելի է չեղարկել միայն վավեր վկայական։ Ոչինչ չի փոխվել։"
 
 # needs-review
 msgid "Open this page to confirm or refuse the operation."
@@ -383,6 +395,14 @@ msgid "The token of this account is missing from the keyring: replace the token 
 msgstr "Այս հաշվի token-ը բացակայում է բանալիների պահոցից․ փոխարինեք հաշվի token-ը։"
 
 # needs-review
+msgid ""
+"The validation email can be sent again only with the email method: change the method, or publish "
+"what certificate_dcv_details gives."
+msgstr ""
+"Ստուգման նամակը կարելի է կրկին ուղարկել միայն էլփոստի մեթոդով. փոխեք մեթոդը կամ հրապարակեք այն, "
+"ինչ տալիս է certificate_dcv_details-ը։"
+
+# needs-review
 msgid "The value asked on the confirmation page is missing: nothing was changed."
 msgstr "Հաստատման էջում պահանջված արժեքը բացակայում է. ոչինչ չի փոխվել։"
 
@@ -390,6 +410,14 @@ msgstr "Հաստատման էջում պահանջված արժեքը բացակ
 #, python-brace-format
 msgid "There are too many lines: {max} at most."
 msgstr "Տողերը չափազանց շատ են. առավելագույնը {max}։"
+
+# needs-review
+msgid ""
+"These names do not fit the certificate package (number of names or wildcard): choose another "
+"package. Nothing was ordered."
+msgstr ""
+"Այս անունները չեն համապատասխանում վկայականի փաթեթին (անունների քանակ կամ փոխարինող նշան). ընտրեք "
+"այլ փաթեթ։ Ոչինչ չի պատվիրվել։"
 
 # needs-review
 msgid "This account cannot use this organization: list its organizations to choose one."
@@ -688,6 +716,11 @@ msgstr ""
 "գումարը նախապես հայտնի չէ"
 
 # needs-review
+#, python-brace-format
+msgid "order a {package} certificate for {names}, for one year: {price} including taxes"
+msgstr "պատվիրել {package} վկայական {names} անունների համար մեկ տարով՝ {price} հարկերով"
+
+# needs-review
 msgid "read the identity of the account"
 msgstr "կարդալ հաշվի ինքնությունը"
 
@@ -721,6 +754,11 @@ msgid ""
 msgstr ""
 "հեռացնել արժեքներ {name}-ի {type} գրառումից {domain} գոտում (հեռացված՝ {count}, մնացած՝ {left}. "
 "եթե ոչ մեկը չմնա, գրառումը ջնջվում է)"
+
+# needs-review
+#, python-brace-format
+msgid "renew the certificate {name} for one year: {price} including taxes"
+msgstr "երկարաձգել {name} վկայականը մեկ տարով՝ {price} հարկերով"
 
 # needs-review
 #, python-brace-format
@@ -828,6 +866,11 @@ msgstr "վերականգնել {domain}-ը՝ {price} հարկերով"
 
 # needs-review
 #, python-brace-format
+msgid "revoke the certificate {name} for good"
+msgstr "վերջնականապես չեղարկել {name} վկայականը"
+
+# needs-review
+#, python-brace-format
 msgid "set the antispam to {antispam} and DKIM to {dkim} for every mailbox of the domain {domain}"
 msgstr "սահմանել հակասպամը {antispam} և DKIM-ը {dkim} {domain} տիրույթի բոլոր փոստարկղերի համար"
 
@@ -862,6 +905,11 @@ msgstr "ապակողպել {domain}-ը. այն այնուհետև կարող է 
 #, python-brace-format
 msgid "update the authorization code of the pending transfer of {domain}"
 msgstr "թարմացնել {domain}-ի սպասվող փոխանցման թույլտվության կոդը"
+
+# needs-review
+#, python-brace-format
+msgid "update the certificate {name}: Gandi replaces it with a new one"
+msgstr "թարմացնել {name} վկայականը. Gandi-ն այն փոխարինում է նորով"
 
 # needs-review
 #, python-brace-format

@@ -153,6 +153,14 @@ msgid "Gandi did not find this resource."
 msgstr "Gandi fann ekki þessa auðlind."
 
 # needs-review
+msgid "Gandi does not offer to renew this certificate now. Nothing was ordered."
+msgstr "Gandi býður ekki upp á að endurnýja þetta skilríki eins og er. Ekkert var pantað."
+
+# needs-review
+msgid "Gandi does not offer to update this certificate now. Nothing was changed."
+msgstr "Gandi býður ekki upp á að uppfæra þetta skilríki eins og er. Engu var breytt."
+
+# needs-review
 msgid ""
 "Gandi gives no price for the orders of the legacy mail offer: renew or buy from the Gandi "
 "administration. Nothing was bought."
@@ -235,6 +243,10 @@ msgid ""
 msgstr ""
 "Ekkert pósthólf eða póstframsending þessa léns er með þessa póstvísun: listaðu þau aftur til að "
 "fá vísanir þeirra."
+
+# needs-review
+msgid "Only a valid certificate can be revoked. Nothing was changed."
+msgstr "Aðeins gilt skilríki er hægt að afturkalla. Engu var breytt."
 
 # needs-review
 msgid "Open this page to confirm or refuse the operation."
@@ -383,6 +395,14 @@ msgid "The token of this account is missing from the keyring: replace the token 
 msgstr "Tóka þessa reiknings vantar í lyklakippuna: skiptu um tóka reikningsins."
 
 # needs-review
+msgid ""
+"The validation email can be sent again only with the email method: change the method, or publish "
+"what certificate_dcv_details gives."
+msgstr ""
+"Aðeins er hægt að senda staðfestingarpóstinn aftur með tölvupóstaðferðinni: breyttu aðferðinni "
+"eða birtu það sem certificate_dcv_details gefur."
+
+# needs-review
 msgid "The value asked on the confirmation page is missing: nothing was changed."
 msgstr "Gildið sem beðið var um á staðfestingarsíðunni vantar: engu var breytt."
 
@@ -390,6 +410,14 @@ msgstr "Gildið sem beðið var um á staðfestingarsíðunni vantar: engu var b
 #, python-brace-format
 msgid "There are too many lines: {max} at most."
 msgstr "Línurnar eru of margar: í mesta lagi {max}."
+
+# needs-review
+msgid ""
+"These names do not fit the certificate package (number of names or wildcard): choose another "
+"package. Nothing was ordered."
+msgstr ""
+"Þessi heiti passa ekki við pakka skilríkisins (fjöldi heita eða algildisstafur): veldu annan "
+"pakka. Ekkert var pantað."
 
 # needs-review
 msgid "This account cannot use this organization: list its organizations to choose one."
@@ -688,6 +716,11 @@ msgstr ""
 "ekki þekkt fyrirfram"
 
 # needs-review
+#, python-brace-format
+msgid "order a {package} certificate for {names}, for one year: {price} including taxes"
+msgstr "panta {package}-skilríki fyrir {names} í eitt ár: {price} með sköttum"
+
+# needs-review
 msgid "read the identity of the account"
 msgstr "lesa auðkenni reikningsins"
 
@@ -721,6 +754,11 @@ msgid ""
 msgstr ""
 "fjarlægja gildi úr {type}-færslu {name} í svæði {domain} (fjarlægð: {count}, eftir: {left}; ef "
 "ekkert er eftir er færslunni eytt)"
+
+# needs-review
+#, python-brace-format
+msgid "renew the certificate {name} for one year: {price} including taxes"
+msgstr "endurnýja skilríkið {name} í eitt ár: {price} með sköttum"
 
 # needs-review
 #, python-brace-format
@@ -830,6 +868,11 @@ msgstr "endurheimta {domain}: {price} með sköttum"
 
 # needs-review
 #, python-brace-format
+msgid "revoke the certificate {name} for good"
+msgstr "afturkalla skilríkið {name} endanlega"
+
+# needs-review
+#, python-brace-format
 msgid "set the antispam to {antispam} and DKIM to {dkim} for every mailbox of the domain {domain}"
 msgstr "stilla ruslpóstsvörn á {antispam} og DKIM á {dkim} fyrir öll pósthólf lénsins {domain}"
 
@@ -864,6 +907,11 @@ msgstr "opna {domain}: þá er hægt að flytja það til annars skráningaraði
 #, python-brace-format
 msgid "update the authorization code of the pending transfer of {domain}"
 msgstr "uppfæra heimildarkóða flutnings {domain} sem er í bið"
+
+# needs-review
+#, python-brace-format
+msgid "update the certificate {name}: Gandi replaces it with a new one"
+msgstr "uppfæra skilríkið {name}: Gandi skiptir því út fyrir nýtt"
 
 # needs-review
 #, python-brace-format

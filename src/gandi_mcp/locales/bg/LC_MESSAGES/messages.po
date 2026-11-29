@@ -153,6 +153,14 @@ msgid "Gandi did not find this resource."
 msgstr "Gandi не намери този ресурс."
 
 # needs-review
+msgid "Gandi does not offer to renew this certificate now. Nothing was ordered."
+msgstr "Gandi в момента не предлага подновяване на този сертификат. Нищо не е поръчано."
+
+# needs-review
+msgid "Gandi does not offer to update this certificate now. Nothing was changed."
+msgstr "Gandi в момента не предлага актуализиране на този сертификат. Нищо не е променено."
+
+# needs-review
 msgid ""
 "Gandi gives no price for the orders of the legacy mail offer: renew or buy from the Gandi "
 "administration. Nothing was bought."
@@ -235,6 +243,10 @@ msgid ""
 msgstr ""
 "Нито една пощенска кутия или пренасочване на поща на този домейн няма тази пощенска препратка: "
 "изброете ги отново, за да получите препратките им."
+
+# needs-review
+msgid "Only a valid certificate can be revoked. Nothing was changed."
+msgstr "Може да се отмени само валиден сертификат. Нищо не е променено."
 
 # needs-review
 msgid "Open this page to confirm or refuse the operation."
@@ -391,6 +403,14 @@ msgid "The token of this account is missing from the keyring: replace the token 
 msgstr "Токенът на този акаунт липсва в ключодържателя: заменете токена на акаунта."
 
 # needs-review
+msgid ""
+"The validation email can be sent again only with the email method: change the method, or publish "
+"what certificate_dcv_details gives."
+msgstr ""
+"Имейлът за проверка може да се изпрати отново само с метода чрез имейл: сменете метода или "
+"публикувайте това, което дава certificate_dcv_details."
+
+# needs-review
 msgid "The value asked on the confirmation page is missing: nothing was changed."
 msgstr "Липсва стойността, поискана на страницата за потвърждение: нищо не е променено."
 
@@ -398,6 +418,14 @@ msgstr "Липсва стойността, поискана на страниц�
 #, python-brace-format
 msgid "There are too many lines: {max} at most."
 msgstr "Редовете са твърде много: най-много {max}."
+
+# needs-review
+msgid ""
+"These names do not fit the certificate package (number of names or wildcard): choose another "
+"package. Nothing was ordered."
+msgstr ""
+"Тези имена не отговарят на пакета на сертификата (брой имена или заместващ символ): изберете друг"
+" пакет. Нищо не е поръчано."
 
 # needs-review
 msgid "This account cannot use this organization: list its organizations to choose one."
@@ -704,6 +732,11 @@ msgstr ""
 " и сумата не е известна предварително"
 
 # needs-review
+#, python-brace-format
+msgid "order a {package} certificate for {names}, for one year: {price} including taxes"
+msgstr "поръчка на сертификат {package} за {names} за една година: {price} с данъци"
+
+# needs-review
 msgid "read the identity of the account"
 msgstr "прочитане на самоличността на акаунта"
 
@@ -737,6 +770,11 @@ msgid ""
 msgstr ""
 "премахване на стойности от записа {type} на {name} в зоната на {domain} (премахнати: {count}, "
 "останали: {left}; ако не остане нито една, записът се изтрива)"
+
+# needs-review
+#, python-brace-format
+msgid "renew the certificate {name} for one year: {price} including taxes"
+msgstr "подновяване на сертификата {name} за една година: {price} с данъци"
 
 # needs-review
 #, python-brace-format
@@ -844,6 +882,11 @@ msgstr "възстановяване на {domain}: {price} с данъци"
 
 # needs-review
 #, python-brace-format
+msgid "revoke the certificate {name} for good"
+msgstr "окончателно отменяне на сертификата {name}"
+
+# needs-review
+#, python-brace-format
 msgid "set the antispam to {antispam} and DKIM to {dkim} for every mailbox of the domain {domain}"
 msgstr "задаване на антиспама на {antispam} и DKIM на {dkim} за всички пощенски кутии на домейна {domain}"
 
@@ -878,6 +921,11 @@ msgstr "отключване на {domain}: след това той може д
 #, python-brace-format
 msgid "update the authorization code of the pending transfer of {domain}"
 msgstr "обновяване на кода за упълномощаване на чакащото прехвърляне на {domain}"
+
+# needs-review
+#, python-brace-format
+msgid "update the certificate {name}: Gandi replaces it with a new one"
+msgstr "актуализиране на сертификата {name}: Gandi го заменя с нов"
 
 # needs-review
 #, python-brace-format

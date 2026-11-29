@@ -154,6 +154,14 @@ msgid "Gandi did not find this resource."
 msgstr "Gandi nije pronašao ovaj resurs."
 
 # needs-review
+msgid "Gandi does not offer to renew this certificate now. Nothing was ordered."
+msgstr "Gandi trenutačno ne nudi obnovu ovog certifikata. Ništa nije naručeno."
+
+# needs-review
+msgid "Gandi does not offer to update this certificate now. Nothing was changed."
+msgstr "Gandi trenutačno ne nudi ažuriranje ovog certifikata. Ništa nije promijenjeno."
+
+# needs-review
 msgid ""
 "Gandi gives no price for the orders of the legacy mail offer: renew or buy from the Gandi "
 "administration. Nothing was bought."
@@ -234,6 +242,10 @@ msgid ""
 msgstr ""
 "Nijedan poštanski sandučić ni prosljeđivanje pošte ove domene nema ovu poštansku referencu: "
 "ponovno ih navedite da dobijete njihove reference."
+
+# needs-review
+msgid "Only a valid certificate can be revoked. Nothing was changed."
+msgstr "Opozvati se može samo valjani certifikat. Ništa nije promijenjeno."
 
 # needs-review
 msgid "Open this page to confirm or refuse the operation."
@@ -384,6 +396,14 @@ msgid "The token of this account is missing from the keyring: replace the token 
 msgstr "Token ovog računa nedostaje u privjesku ključeva: zamijenite token računa."
 
 # needs-review
+msgid ""
+"The validation email can be sent again only with the email method: change the method, or publish "
+"what certificate_dcv_details gives."
+msgstr ""
+"E-poruka za provjeru može se ponovno poslati samo metodom e-pošte: promijenite metodu ili "
+"objavite ono što daje certificate_dcv_details."
+
+# needs-review
 msgid "The value asked on the confirmation page is missing: nothing was changed."
 msgstr "Nedostaje vrijednost tražena na stranici potvrde: ništa nije promijenjeno."
 
@@ -391,6 +411,14 @@ msgstr "Nedostaje vrijednost tražena na stranici potvrde: ništa nije promijenj
 #, python-brace-format
 msgid "There are too many lines: {max} at most."
 msgstr "Previše je redaka: najviše {max}."
+
+# needs-review
+msgid ""
+"These names do not fit the certificate package (number of names or wildcard): choose another "
+"package. Nothing was ordered."
+msgstr ""
+"Ti nazivi ne odgovaraju paketu certifikata (broj naziva ili zamjenski znak): odaberite drugi "
+"paket. Ništa nije naručeno."
 
 # needs-review
 msgid "This account cannot use this organization: list its organizations to choose one."
@@ -697,6 +725,11 @@ msgstr ""
 "nije unaprijed poznat"
 
 # needs-review
+#, python-brace-format
+msgid "order a {package} certificate for {names}, for one year: {price} including taxes"
+msgstr "naručiti certifikat {package} za {names} na godinu dana: {price} s porezima"
+
+# needs-review
 msgid "read the identity of the account"
 msgstr "čitanje identiteta računa"
 
@@ -731,6 +764,11 @@ msgid ""
 msgstr ""
 "ukloniti vrijednosti zapisa {type} za {name} u zoni {domain} (uklonjeno: {count}, preostalo: "
 "{left}; ako ne ostane nijedna, zapis se briše)"
+
+# needs-review
+#, python-brace-format
+msgid "renew the certificate {name} for one year: {price} including taxes"
+msgstr "obnoviti certifikat {name} na godinu dana: {price} s porezima"
 
 # needs-review
 #, python-brace-format
@@ -836,6 +874,11 @@ msgstr "vratiti {domain}: {price} s porezima"
 
 # needs-review
 #, python-brace-format
+msgid "revoke the certificate {name} for good"
+msgstr "trajno opozvati certifikat {name}"
+
+# needs-review
+#, python-brace-format
 msgid "set the antispam to {antispam} and DKIM to {dkim} for every mailbox of the domain {domain}"
 msgstr "postaviti antispam na {antispam} i DKIM na {dkim} za sve poštanske sandučiće domene {domain}"
 
@@ -871,6 +914,11 @@ msgstr "otključati {domain}: tada se može prenijeti drugom registraru"
 #, python-brace-format
 msgid "update the authorization code of the pending transfer of {domain}"
 msgstr "ažurirati autorizacijski kod prijenosa domene {domain} u tijeku"
+
+# needs-review
+#, python-brace-format
+msgid "update the certificate {name}: Gandi replaces it with a new one"
+msgstr "ažurirati certifikat {name}: Gandi ga zamjenjuje novim"
 
 # needs-review
 #, python-brace-format

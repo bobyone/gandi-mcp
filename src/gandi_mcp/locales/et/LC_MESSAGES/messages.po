@@ -151,6 +151,14 @@ msgid "Gandi did not find this resource."
 msgstr "Gandi ei leidnud seda ressurssi."
 
 # needs-review
+msgid "Gandi does not offer to renew this certificate now. Nothing was ordered."
+msgstr "Gandi ei paku praegu selle sertifikaadi pikendamist. Midagi ei tellitud."
+
+# needs-review
+msgid "Gandi does not offer to update this certificate now. Nothing was changed."
+msgstr "Gandi ei paku praegu selle sertifikaadi uuendamist. Midagi ei muudetud."
+
+# needs-review
 msgid ""
 "Gandi gives no price for the orders of the legacy mail offer: renew or buy from the Gandi "
 "administration. Nothing was bought."
@@ -231,6 +239,10 @@ msgid ""
 msgstr ""
 "Ühelgi selle domeeni postkastil ega posti edasisuunamisel pole seda postiviidet: loetlege need "
 "uuesti, et saada nende viited."
+
+# needs-review
+msgid "Only a valid certificate can be revoked. Nothing was changed."
+msgstr "Tühistada saab ainult kehtivat sertifikaati. Midagi ei muudetud."
 
 # needs-review
 msgid "Open this page to confirm or refuse the operation."
@@ -379,6 +391,14 @@ msgid "The token of this account is missing from the keyring: replace the token 
 msgstr "Selle konto token puudub võtmehoidjast: asendage konto token."
 
 # needs-review
+msgid ""
+"The validation email can be sent again only with the email method: change the method, or publish "
+"what certificate_dcv_details gives."
+msgstr ""
+"Kinnituskirja saab uuesti saata ainult e-posti meetodiga: muutke meetodit või avaldage see, mida "
+"certificate_dcv_details annab."
+
+# needs-review
 msgid "The value asked on the confirmation page is missing: nothing was changed."
 msgstr "Kinnituslehel küsitud väärtus puudub: midagi ei muudetud."
 
@@ -386,6 +406,14 @@ msgstr "Kinnituslehel küsitud väärtus puudub: midagi ei muudetud."
 #, python-brace-format
 msgid "There are too many lines: {max} at most."
 msgstr "Ridu on liiga palju: kõige rohkem {max}."
+
+# needs-review
+msgid ""
+"These names do not fit the certificate package (number of names or wildcard): choose another "
+"package. Nothing was ordered."
+msgstr ""
+"Need nimed ei sobi sertifikaadipaketti (nimede arv või metamärk): valige teine pakett. Midagi ei "
+"tellitud."
 
 # needs-review
 msgid "This account cannot use this organization: list its organizations to choose one."
@@ -682,6 +710,11 @@ msgstr ""
 "summa pole ette teada"
 
 # needs-review
+#, python-brace-format
+msgid "order a {package} certificate for {names}, for one year: {price} including taxes"
+msgstr "telli {package}-sertifikaat nimedele {names} üheks aastaks: {price} koos maksudega"
+
+# needs-review
 msgid "read the identity of the account"
 msgstr "konto identiteedi lugemine"
 
@@ -715,6 +748,11 @@ msgid ""
 msgstr ""
 "eemaldada väärtusi nime {name} {type}-kirjest tsoonis {domain} (eemaldatud: {count}, alles: "
 "{left}; kui ühtegi ei jää, kirje kustutatakse)"
+
+# needs-review
+#, python-brace-format
+msgid "renew the certificate {name} for one year: {price} including taxes"
+msgstr "pikenda sertifikaati {name} üheks aastaks: {price} koos maksudega"
 
 # needs-review
 #, python-brace-format
@@ -822,6 +860,11 @@ msgstr "taasta {domain}: {price} koos maksudega"
 
 # needs-review
 #, python-brace-format
+msgid "revoke the certificate {name} for good"
+msgstr "tühista sertifikaat {name} jäädavalt"
+
+# needs-review
+#, python-brace-format
 msgid "set the antispam to {antispam} and DKIM to {dkim} for every mailbox of the domain {domain}"
 msgstr ""
 "sea rämpspostitõrje olekuks {antispam} ja DKIM olekuks {dkim} kõigile domeeni {domain} "
@@ -858,6 +901,11 @@ msgstr "ava domeeni {domain} lukk: seejärel saab selle teisele registripidajale
 #, python-brace-format
 msgid "update the authorization code of the pending transfer of {domain}"
 msgstr "uuenda domeeni {domain} pooleli oleva ülekande autoriseerimiskoodi"
+
+# needs-review
+#, python-brace-format
+msgid "update the certificate {name}: Gandi replaces it with a new one"
+msgstr "uuenda sertifikaati {name}: Gandi asendab selle uuega"
 
 # needs-review
 #, python-brace-format

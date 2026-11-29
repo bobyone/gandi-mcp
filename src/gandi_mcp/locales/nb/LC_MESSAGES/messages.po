@@ -153,6 +153,14 @@ msgid "Gandi did not find this resource."
 msgstr "Gandi fant ikke denne ressursen."
 
 # needs-review
+msgid "Gandi does not offer to renew this certificate now. Nothing was ordered."
+msgstr "Gandi tilbyr ikke å fornye dette sertifikatet nå. Ingenting ble bestilt."
+
+# needs-review
+msgid "Gandi does not offer to update this certificate now. Nothing was changed."
+msgstr "Gandi tilbyr ikke å oppdatere dette sertifikatet nå. Ingenting ble endret."
+
+# needs-review
 msgid ""
 "Gandi gives no price for the orders of the legacy mail offer: renew or buy from the Gandi "
 "administration. Nothing was bought."
@@ -235,6 +243,10 @@ msgid ""
 msgstr ""
 "Ingen postkasse eller e-postvideresending på dette domenet har denne e-postreferansen: list dem "
 "opp igjen for å få referansene deres."
+
+# needs-review
+msgid "Only a valid certificate can be revoked. Nothing was changed."
+msgstr "Bare et gyldig sertifikat kan tilbakekalles. Ingenting ble endret."
 
 # needs-review
 msgid "Open this page to confirm or refuse the operation."
@@ -383,6 +395,14 @@ msgid "The token of this account is missing from the keyring: replace the token 
 msgstr "Tokenet for denne kontoen mangler i nøkkelringen: erstatt tokenet for kontoen."
 
 # needs-review
+msgid ""
+"The validation email can be sent again only with the email method: change the method, or publish "
+"what certificate_dcv_details gives."
+msgstr ""
+"Valideringsposten kan bare sendes på nytt med e-postmetoden: endre metode, eller publiser det "
+"certificate_dcv_details oppgir."
+
+# needs-review
 msgid "The value asked on the confirmation page is missing: nothing was changed."
 msgstr "Verdien som ble bedt om på bekreftelsessiden, mangler: ingenting ble endret."
 
@@ -390,6 +410,14 @@ msgstr "Verdien som ble bedt om på bekreftelsessiden, mangler: ingenting ble en
 #, python-brace-format
 msgid "There are too many lines: {max} at most."
 msgstr "Det er for mange linjer: høyst {max}."
+
+# needs-review
+msgid ""
+"These names do not fit the certificate package (number of names or wildcard): choose another "
+"package. Nothing was ordered."
+msgstr ""
+"Disse navnene passer ikke til sertifikatpakken (antall navn eller jokertegn): velg en annen "
+"pakke. Ingenting ble bestilt."
 
 # needs-review
 msgid "This account cannot use this organization: list its organizations to choose one."
@@ -692,6 +720,11 @@ msgstr ""
 "er ikke kjent på forhånd"
 
 # needs-review
+#, python-brace-format
+msgid "order a {package} certificate for {names}, for one year: {price} including taxes"
+msgstr "bestille et {package}-sertifikat for {names} for ett år: {price} inkludert avgifter"
+
+# needs-review
 msgid "read the identity of the account"
 msgstr "lese kontoens identitet"
 
@@ -725,6 +758,11 @@ msgid ""
 msgstr ""
 "fjerne verdier fra {type}-posten for {name} i sonen til {domain} (fjernet: {count}, igjen: "
 "{left}; er det ingen igjen, slettes posten)"
+
+# needs-review
+#, python-brace-format
+msgid "renew the certificate {name} for one year: {price} including taxes"
+msgstr "fornye sertifikatet {name} for ett år: {price} inkludert avgifter"
 
 # needs-review
 #, python-brace-format
@@ -832,6 +870,11 @@ msgstr "gjenopprett {domain}: {price} inkl. avgifter"
 
 # needs-review
 #, python-brace-format
+msgid "revoke the certificate {name} for good"
+msgstr "tilbakekalle sertifikatet {name} for godt"
+
+# needs-review
+#, python-brace-format
 msgid "set the antispam to {antispam} and DKIM to {dkim} for every mailbox of the domain {domain}"
 msgstr "sette antispam til {antispam} og DKIM til {dkim} for alle postkassene i domenet {domain}"
 
@@ -866,6 +909,11 @@ msgstr "lås opp {domain}: det kan da overføres til en annen registrar"
 #, python-brace-format
 msgid "update the authorization code of the pending transfer of {domain}"
 msgstr "oppdater autorisasjonskoden for den pågående overføringen av {domain}"
+
+# needs-review
+#, python-brace-format
+msgid "update the certificate {name}: Gandi replaces it with a new one"
+msgstr "oppdatere sertifikatet {name}: Gandi erstatter det med et nytt"
 
 # needs-review
 #, python-brace-format
