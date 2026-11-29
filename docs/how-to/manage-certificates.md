@@ -104,3 +104,17 @@ administration.
 An order checks first that the names of the CSR fit the package (number of
 names, wildcard), and lists them on the confirmation page. Then follow the
 validation with `certificate_details` and `certificate_dcv_details`.
+
+## From the "Certificates" screen of the MCP App
+
+When your client renders the MCP App, ask "open the Gandi app" and select the
+**Certificates** tab. It is read-only:
+
+1. Choose the **account** and, optionally, a **certificate status**.
+2. The table shows each certificate: common name, package, status (with its
+   step while it is pending), expiry date and DCV method.
+3. **Details** shows its alternative names, dates, and whether it can be renewed
+   or reissued. For a pending certificate, it also shows what to publish for its
+   domain control validation.
+
+To change, renew or order a certificate, ask the assistant.

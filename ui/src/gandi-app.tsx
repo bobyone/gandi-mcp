@@ -9,10 +9,12 @@ import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
 import { I18nextProvider } from "react-i18next";
 import { McpAccountsApi } from "./api/mcp/mcp-accounts-api";
+import { McpCertificatesApi } from "./api/mcp/mcp-certificates-api";
 import { McpDomainsApi } from "./api/mcp/mcp-domains-api";
 import { McpLiveDnsApi } from "./api/mcp/mcp-livedns-api";
 import { McpMailApi } from "./api/mcp/mcp-mail-api";
 import { AccountsScreen } from "./components/accounts/accounts-screen";
+import { CertificatesScreen } from "./components/certificates/certificates-screen";
 import { DomainsScreen } from "./components/domains/domains-screen";
 import { ZoneScreen } from "./components/livedns/zone-screen";
 import { MailScreen } from "./components/mail/mail-screen";
@@ -24,7 +26,7 @@ export interface GandiAppProps {
   readonly error: Error | null;
 }
 
-/** Root of the MCP App: host theme and language, then the accounts, domains, DNS zone and mailboxes tabs. */
+/** Root of the MCP App: host theme and language, then the accounts, domains, DNS zone, mailboxes and certificates tabs. */
 export function GandiApp({ app, error }: GandiAppProps) {
   const context = app?.getHostContext();
   useHostStyles(app, context ?? null);
@@ -54,6 +56,7 @@ export function GandiApp({ app, error }: GandiAppProps) {
             domains: new McpDomainsApi(app),
             livedns: new McpLiveDnsApi(app),
             mail: new McpMailApi(app),
+            certificates: new McpCertificatesApi(app),
           }
         : null,
     [app],
@@ -83,6 +86,9 @@ export function GandiApp({ app, error }: GandiAppProps) {
           </Tab>
           <Tab eventKey="mail" title={i18n.t("tab.mail")}>
             <MailScreen mail={api.mail} accounts={api.accounts} />
+          </Tab>
+          <Tab eventKey="certificates" title={i18n.t("tab.certificates")}>
+            <CertificatesScreen certificates={api.certificates} accounts={api.accounts} />
           </Tab>
         </Tabs>
       )}

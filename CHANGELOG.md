@@ -136,6 +136,9 @@ All notable changes are documented here. The format follows
   orders `certificate_order` and `certificate_renew` (one year, priced by the
   Billing catalogue), disabled behind the new `features.certificate_orders`
   configuration flag until their price is checked (ADR 24). (#19)
+- MCP App: a read-only "Certificates" screen listing the SSL certificates of an
+  account by status, with their step, expiry, details and, while pending, what
+  to publish for their domain control validation. (#19)
 
 ### Changed
 

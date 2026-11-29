@@ -1049,10 +1049,11 @@ conversation and never to invent a confirmation identifier.
 The UI (`ui/src/`, TypeScript, React-Bootstrap) has the same layering:
 
 - `api/`: the abstractions `AccountsApi` (`accounts-api.ts`), `DomainsApi`
-  (`domains-api.ts`), `LiveDnsApi` (`livedns-api.ts`) and `MailApi`
-  (`mail-api.ts`), their values (`account.ts`, `organization.ts`,
-  `domain.ts`, `livedns.ts`, `mail.ts`, `pending-confirmation.ts`) and errors
-  (`AccountsError`, `DomainsError`, `LiveDnsError`, `MailError`);
+  (`domains-api.ts`), `LiveDnsApi` (`livedns-api.ts`), `MailApi`
+  (`mail-api.ts`) and `CertificatesApi` (`certificates-api.ts`), their values
+  (`account.ts`, `organization.ts`, `domain.ts`, `livedns.ts`, `mail.ts`,
+  `certificate.ts`, `pending-confirmation.ts`) and errors (`AccountsError`,
+  `DomainsError`, `LiveDnsError`, `MailError`, `CertificatesError`);
 - `api/mcp/`: their implementations through the host. `tool-caller.ts`
   (`ToolCaller`, `callTool`, `pendingOf`) calls a tool and turns a refusal
   into the error of the notion. `McpAccountsApi` calls the app-only account
@@ -1062,9 +1063,12 @@ The UI (`ui/src/`, TypeScript, React-Bootstrap) has the same layering:
   `app_livedns_records` (full values, ADR 16) and calls the LiveDNS tools of
   the model for the rest; `McpMailApi` reads and writes the addresses through
   the app-only `app_mail_*` tools and calls the mail tools of the model, with
-  mail references, for the rest (ADR 20);
+  mail references, for the rest (ADR 20); `McpCertificatesApi` calls the
+  certificate read tools of the model, whose results hold no contact nor PEM
+  text (ADR 25), so no app-only tool is needed;
 - `components/`: `gandi-app.tsx` shows the "Accounts", "Domains", "DNS
-  zone" and "Mailboxes" tabs.
+  zone", "Mailboxes" and "Certificates" tabs; `pager.tsx` gives the previous
+  and next pages of a list.
   `accounts/` holds the "Accounts" screen (table, add, rename, replace token,
   change environment, set as default, read-only on and off, paying
   organization, remove with a confirmation dialog). `domains/` holds the
@@ -1096,7 +1100,14 @@ The UI (`ui/src/`, TypeScript, React-Bootstrap) has the same layering:
   offer). The edit dialog sends only the changed parts (aliases, responder,
   automatic renewal), one after the other, and stops at the first failure,
   saying what was saved. Renewing a mailbox and buying slots stay at Gandi
-  while the mail orders are behind their feature flag (ADR 23);
+  while the mail orders are behind their feature flag (ADR 23).
+  `certificates/` holds the read-only "Certificates" screen
+  (`certificates-screen.tsx`): account selector and status filter, the table
+  of certificates (common name, package, status with the step of a pending
+  certificate, expiry, DCV method) and pagination, and the details
+  (`certificate-details.tsx`: alternative names, dates, renewable and
+  reissuable, and, for a pending certificate, what to publish from
+  `certificate_dcv_details`). Changes and orders stay in the conversation;
 - `i18n/`: language of the host, then of the browser, then English; ICU
   catalogs.
 

@@ -79,6 +79,12 @@ GLOSSARY_KEYS = {
     "Refund": "action.refund",
     "DNS validation": "mail.dnsValidation",
     "Mail settings": "mail.settings",
+    "Certificate": "tab.certificates",
+    "Common name": "field.commonName",
+    "Alternative name": "field.alternativeNames",
+    "Certificate package": "field.certificatePackage",
+    "Certificate status": "field.certificateStatus",
+    "Domain control validation (DCV)": "certificates.validation",
 }
 SOURCE_LANGUAGE = "en"
 KEY_CALL = re.compile(r"""\bt\(\s*(["'`])((?:(?!\1).)+)\1""")
