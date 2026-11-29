@@ -32,9 +32,10 @@ certificates are written there.
    `max_domains`) and `certificate_package`: provider, most names, wildcard,
    warranty. Gandi gives no price there.
 4. **Domain control validation** (changes nothing at Gandi):
-   - for a planned certificate, `certificate_dcv_parameters` with `names`
-     and/or `csr_file`, and optionally `package` and `dcv_method` (`email`,
-     `dns`, `file`, `http`, `https`);
+   - for a planned certificate, `certificate_dcv_parameters` with `csr_file`
+     (required: Gandi refuses this route without a CSR), and optionally
+     alternative `names`, `package` and `dcv_method` (`email`, `dns`, `file`,
+     `http`, `https`);
    - for an existing one, `certificate_dcv_details`, optionally with another
      `dcv_method` or a new `csr_file`.
 

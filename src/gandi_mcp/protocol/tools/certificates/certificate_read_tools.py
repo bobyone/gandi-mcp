@@ -88,8 +88,8 @@ TOOLS = {
     "certificate_dcv_parameters": (
         "Prepare the validation of a certificate",
         "Give what to publish to prove control of the names of a planned certificate "
-        "(DNS records, file, email addresses), from its names or its CSR file. Changes "
-        "nothing at Gandi.",
+        "(DNS records, file, email addresses), from its CSR file (required by Gandi), "
+        "with optional alternative names. Changes nothing at Gandi.",
     ),
     "certificate_dcv_details": (
         "Show the validation of a certificate",
@@ -240,8 +240,8 @@ class CertificateReadTools(ToolModule):
         self,
         ctx: Context[Any, Any],
         *,
-        names: NamesParameter = None,
         csr_file: CsrFileParameter = None,
+        names: NamesParameter = None,
         package: Annotated[str | None, Field(default=None, max_length=64)] = None,
         dcv_method: DcvMethodParameter = None,
         account: AccountParameter = None,
@@ -249,14 +249,14 @@ class CertificateReadTools(ToolModule):
         """Give the DCV parameters of a planned certificate."""
 
         async def operation() -> EndpointOperation:
+            # Gandi refuses this route without a CSR, even with a common name
+            # (production, 2026-11-29), although its reference makes every field optional.
             csr = await read_csr(self._work_directory, csr_file)
-            if csr is None and not names:
-                raise InvalidCertificateInputError("give the names or a CSR file")
-            body: dict[str, JsonValue] = {}
+            if csr is None:
+                raise InvalidCertificateInputError("a CSR file is required")
+            body: dict[str, JsonValue] = {"csr": csr.pem}
             if names:
                 body["altnames"] = [name.value for name in certificate_names(names)]
-            if csr is not None:
-                body["csr"] = csr.pem
             if package:
                 body["package"] = PackageName(package).value
             if dcv_method:

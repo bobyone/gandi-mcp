@@ -43,8 +43,9 @@ wildcard". It uses the `certificate_*` tools (see the
 Gandi issues a certificate once you prove that you control its names: by email,
 DNS record, file or HTTP(S). To see what to publish:
 
-- for a planned certificate, `certificate_dcv_parameters` with its names
-  and/or its CSR file, its package and the DCV method;
+- for a planned certificate, `certificate_dcv_parameters` with its CSR file,
+  and optionally other names, its package and the DCV method. Gandi refuses
+  this route without a CSR;
 - for an existing certificate, `certificate_dcv_details`, optionally with
   another method or a new CSR file.
 
