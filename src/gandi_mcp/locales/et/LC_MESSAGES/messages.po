@@ -452,6 +452,14 @@ msgid "This file does not exist in the work directory: check its name."
 msgstr "Seda faili ei ole töökataloogis: kontrollige selle nime."
 
 # needs-review
+msgid ""
+"This file does not hold one PEM certificate signing request (CSR): give the CSR file, never the "
+"private key."
+msgstr ""
+"See fail ei sisalda ühte PEM-vormingus sertifikaadi allkirjastamise taotlust (CSR): andke CSR-"
+"fail, mitte kunagi privaatvõtit."
+
+# needs-review
 msgid "This file is too large to be read: nothing was changed."
 msgstr "See fail on lugemiseks liiga suur: midagi ei muudetud."
 

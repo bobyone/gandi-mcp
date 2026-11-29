@@ -35,6 +35,10 @@ Key facts:
 - when the user changes their mail, the addresses, mailbox passwords, aliases,
   destinations and responder messages are typed on the local confirmation page
   or in the app, sent to Gandi only and never stored;
+- certificate contacts never reach the model, nor the certificate and CSR
+  texts; a CSR is read from the work directory and sent to Gandi only; private
+  keys are never read; downloaded certificates stay in the work directory
+  until the user deletes them;
 - the secret of a TSIG key never reaches the model; a file holding it is
   readable by its owner only (macOS, Linux);
 - tool results are sent to the provider of the user's AI model.

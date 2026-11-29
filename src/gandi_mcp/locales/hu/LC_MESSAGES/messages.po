@@ -462,6 +462,14 @@ msgid "This file does not exist in the work directory: check its name."
 msgstr "Ez a fájl nem létezik a munkakönyvtárban: ellenőrizze a nevét."
 
 # needs-review
+msgid ""
+"This file does not hold one PEM certificate signing request (CSR): give the CSR file, never the "
+"private key."
+msgstr ""
+"Ez a fájl nem egyetlen PEM tanúsítvány-aláírási kérelmet (CSR) tartalmaz: a CSR-fájlt adja meg, "
+"soha ne a privát kulcsot."
+
+# needs-review
 msgid "This file is too large to be read: nothing was changed."
 msgstr "Ez a fájl túl nagy ahhoz, hogy beolvasható legyen: semmi sem változott."
 

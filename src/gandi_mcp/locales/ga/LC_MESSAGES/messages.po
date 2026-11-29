@@ -474,6 +474,14 @@ msgid "This file does not exist in the work directory: check its name."
 msgstr "Níl an comhad seo san eolaire oibre: seiceáil a ainm."
 
 # needs-review
+msgid ""
+"This file does not hold one PEM certificate signing request (CSR): give the CSR file, never the "
+"private key."
+msgstr ""
+"Níl iarratas sínithe teastais PEM amháin (CSR) sa chomhad seo: tabhair an comhad CSR, ná tabhair "
+"an eochair phríobháideach riamh."
+
+# needs-review
 msgid "This file is too large to be read: nothing was changed."
 msgstr "Tá an comhad seo rómhór le léamh: níor athraíodh aon rud."
 

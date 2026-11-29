@@ -461,6 +461,14 @@ msgid "This file does not exist in the work directory: check its name."
 msgstr "Dan il-fajl ma jeżistix fid-direttorju tax-xogħol: iċċekkja ismu."
 
 # needs-review
+msgid ""
+"This file does not hold one PEM certificate signing request (CSR): give the CSR file, never the "
+"private key."
+msgstr ""
+"Dan il-fajl ma fihx talba waħda PEM għall-iffirmar taċ-ċertifikat (CSR): agħti l-fajl CSR, qatt "
+"iċ-ċavetta privata."
+
+# needs-review
 msgid "This file is too large to be read: nothing was changed."
 msgstr "Dan il-fajl huwa kbir wisq biex jinqara: ma nbidel xejn."
 

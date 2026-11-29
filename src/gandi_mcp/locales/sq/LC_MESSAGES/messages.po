@@ -462,6 +462,14 @@ msgid "This file does not exist in the work directory: check its name."
 msgstr "Ky skedar nuk ekziston në drejtorinë e punës: kontrolloni emrin e tij."
 
 # needs-review
+msgid ""
+"This file does not hold one PEM certificate signing request (CSR): give the CSR file, never the "
+"private key."
+msgstr ""
+"Ky skedar nuk përmban një kërkesë PEM për nënshkrimin e certifikatës (CSR): jepni skedarin CSR, "
+"kurrë çelësin privat."
+
+# needs-review
 msgid "This file is too large to be read: nothing was changed."
 msgstr "Ky skedar është shumë i madh për t'u lexuar: nuk u ndryshua asgjë."
 

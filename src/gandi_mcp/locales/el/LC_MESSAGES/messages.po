@@ -471,6 +471,14 @@ msgid "This file does not exist in the work directory: check its name."
 msgstr "Αυτό το αρχείο δεν υπάρχει στον κατάλογο εργασίας: ελέγξτε το όνομά του."
 
 # needs-review
+msgid ""
+"This file does not hold one PEM certificate signing request (CSR): give the CSR file, never the "
+"private key."
+msgstr ""
+"Αυτό το αρχείο δεν περιέχει ένα αίτημα υπογραφής πιστοποιητικού PEM (CSR): δώστε το αρχείο CSR, "
+"ποτέ το ιδιωτικό κλειδί."
+
+# needs-review
 msgid "This file is too large to be read: nothing was changed."
 msgstr "Αυτό το αρχείο είναι πολύ μεγάλο για να διαβαστεί: δεν άλλαξε τίποτα."
 

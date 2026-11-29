@@ -455,6 +455,14 @@ msgid "This file does not exist in the work directory: check its name."
 msgstr "Ten plik nie istnieje w katalogu roboczym: sprawdź jego nazwę."
 
 # needs-review
+msgid ""
+"This file does not hold one PEM certificate signing request (CSR): give the CSR file, never the "
+"private key."
+msgstr ""
+"Ten plik nie zawiera jednego żądania podpisania certyfikatu PEM (CSR): podaj plik CSR, nigdy "
+"klucz prywatny."
+
+# needs-review
 msgid "This file is too large to be read: nothing was changed."
 msgstr "Ten plik jest zbyt duży, aby go odczytać: nic nie zostało zmienione."
 

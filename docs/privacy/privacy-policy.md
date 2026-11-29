@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 # Privacy policy (draft)
 
 > Draft to be validated by a legal professional; not legal advice. Version
-> 0.8, 2026-11-29. **The [French version](privacy-policy.fr.md) is
+> 0.9, 2026-11-29. **The [French version](privacy-policy.fr.md) is
 > authoritative**; this English text and the other languages are
 > translations. It will be made accessible from the MCP App UI.
 >
@@ -67,6 +67,13 @@ organization) remain responsible for the data you process with it.
 - **The zone files you import**: read from the work directory and sent to
   Gandi only, to replace the records of the zone; the model only learns their
   name, size and number of records.
+- **Your certificates**: the names they cover, their status and dates are
+  shown to the AI model; the contact details attached to them (name, email,
+  phone, organization) are **never sent to the model**. The certificate
+  signing requests you use are read from the work directory and sent to Gandi
+  only; your private keys are never read. The certificates you download are
+  written to the work directory and kept until you delete them; the model only
+  learns their file names.
 
 ## Who receives it
 

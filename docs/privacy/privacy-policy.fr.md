@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 # Politique de confidentialité (projet)
 
 > Projet à faire valider par un professionnel du droit ; ne constitue pas un
-> conseil juridique. Version 0.8 du 29 novembre 2026. **Cette version
+> conseil juridique. Version 0.9 du 29 novembre 2026. **Cette version
 > française fait foi** ; les autres langues en sont des traductions. Elle sera
 > accessible depuis l'interface de la MCP App.
 >
@@ -77,6 +77,14 @@ responsable des données que vous traitez avec lui.
   travail et envoyés à Gandi seulement, pour remplacer les enregistrements de
   la zone ; le modèle n'apprend que leur nom, leur taille et leur nombre
   d'enregistrements.
+- **Vos certificats** : les noms qu'ils couvrent, leur statut et leurs dates
+  sont montrés au modèle d'IA ; les coordonnées qui leur sont rattachées (nom,
+  e-mail, téléphone, organisation) ne sont **jamais transmises au modèle**. Les
+  demandes de signature de certificat (CSR) que vous utilisez sont lues dans le
+  répertoire de travail et envoyées à Gandi seulement ; vos clés privées ne
+  sont jamais lues. Les certificats que vous téléchargez sont écrits dans le
+  répertoire de travail et conservés jusqu'à ce que vous les supprimiez ; le
+  modèle n'apprend que le nom de leurs fichiers.
 
 ## Qui les reçoit
 
