@@ -156,7 +156,12 @@ async def setup() -> Setup:
     model_runner = EndpointToolRunner(executor, tools, filters)
     modules = [
         MailReadTools(model_runner, MailReadFactory(accounts, services, MailModelView())),
-        MailWriteTools(model_runner, DomainOrderRunner(orders, tools, filters), writes),
+        MailWriteTools(
+            model_runner,
+            DomainOrderRunner(orders, tools, filters),
+            writes,
+            orders_enabled=True,
+        ),
     ]
     app_modules = [
         AppResource(),
@@ -241,6 +246,16 @@ async def test_the_write_tools_are_annotated_and_the_app_ones_hidden(setup: Setu
         meta = listed[name].meta or {}
         assert meta["ui"]["visibility"] == ["app"]
     assert "password" not in json.dumps(listed["mail_mailbox_create"].input_schema)
+
+
+async def test_the_mail_orders_are_hidden_behind_their_feature_flag() -> None:
+    unused: Any = None
+    server = create_server("1.0.0", [MailWriteTools(unused, unused, unused)])
+
+    async with Client(server) as session:
+        listed = {tool.name for tool in (await session.list_tools()).tools}
+
+    assert listed == WRITE_TOOLS - {"mail_mailbox_renew", "mail_slot_purchase"}
 
 
 async def test_a_mailbox_is_created_without_its_address_nor_password_reaching_the_model(

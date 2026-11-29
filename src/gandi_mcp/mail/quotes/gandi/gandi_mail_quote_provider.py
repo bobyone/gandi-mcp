@@ -36,9 +36,10 @@ def _band(prices: tuple[ProductPrice, ...], months: int) -> ProductPrice:
 class GandiMailQuoteProvider(QuoteProvider[MailQuoteRequest]):
     """Price with the products of the Mailbox API (``GET /mailbox/products``).
 
-    A band price is per month: the quote multiplies it by the duration and the
-    quantity. Only the current offer gives prices; the legacy offer orders nothing
-    (ADR 21).
+    A band price is taken as per month: the quote multiplies it by the duration and
+    the quantity. Gandi does not document it, so the mail orders stay behind the
+    ``features.mail_orders`` flag until a real answer confirms it (ADR 23).
+    Only the current offer gives prices; the legacy offer orders nothing (ADR 21).
     """
 
     def __init__(self, client: GandiClient, catalog: ProductCatalogCapable) -> None:

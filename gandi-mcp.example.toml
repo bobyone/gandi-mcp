@@ -43,3 +43,9 @@ max_free_input = 280
 # work_directory = "~/gandi-mcp/files"
 # Largest zone file read for an import, in bytes (1024 to 16777216).
 max_zone_file_size = 1048576
+
+[features]
+# Feature flags of unfinished features, off by default.
+# Mail orders (mail_mailbox_renew, mail_slot_purchase): their quoted price is not
+# yet checked against what Gandi charges (ADR 23). Turn on only to test them.
+mail_orders = false

@@ -35,8 +35,9 @@ the creation itself has no dry run nor price.
 - Mail orders are quoted by `GandiMailQuoteProvider` (a band price per month,
   multiplied by the duration and the quantity), registered for
   `MailQuoteRequest` in the composite quote provider (ADR 18). A renewal is
-  priced like a slot of the type of the mailbox, for the same duration; the
-  manual tests check this assumption.
+  priced like a slot of the type of the mailbox, for the same duration. Both
+  assumptions are unchecked: the orders stay behind a feature flag (ADR 23)
+  until real Gandi answers confirm them.
 - A mail order is a `MailOrder` (`BillableOperation`) placed by the gateway of
   the offer through the `MailOrderCapable` capability, implemented by the
   current offer only. Its `prepare` finds the gateway and reads what the quote
@@ -66,6 +67,8 @@ the creation itself has no dry run nor price.
 
 - An account on the legacy offer renews and buys from the Gandi administration.
 - When Gandi retires the Email API, nothing changes for the mail orders.
-- If the renewal price differs from the slot price, the price re-check of the
-  `OrderExecutor` cancels the order (`PriceChangedError`) rather than charging
-  another amount.
+- The price re-check of the `OrderExecutor` (`PriceChangedError`) only
+  guarantees that the price confirmed is the one quoted again just before the
+  order. It cannot detect a renewal or a band priced otherwise by Gandi: the
+  dry run of a renewal answers no amount, and a slot purchase has no dry run.
+  Hence the feature flag of ADR 23.

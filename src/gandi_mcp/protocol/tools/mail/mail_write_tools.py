@@ -68,7 +68,7 @@ TOOLS: dict[str, tuple[str, str, ToolAnnotations]] = {
     "mail_mailbox_create": (
         "Create a mailbox",
         "Create a mailbox of a type in a mail domain, in a free slot of that type (see "
-        "mail_slots; buy one with mail_slot_purchase on the current offer)."
+        "mail_slots; buy one with mail_slot_purchase when listed, or at Gandi)."
         + TYPED
         + CONFIRMED_RULES,
         WRITE,
@@ -161,18 +161,28 @@ TOOLS: dict[str, tuple[str, str, ToolAnnotations]] = {
         BILLABLE,
     ),
 }
+# Behind the ``features.mail_orders`` flag: their price is not yet checked against
+# what Gandi charges (ADR 23).
+ORDER_TOOLS = frozenset({"mail_mailbox_renew", "mail_slot_purchase"})
 
 
 class MailWriteTools(ToolModule):
     """The changes and orders of the mailboxes, mail forwards, slots and settings."""
 
     def __init__(
-        self, runner: EndpointToolRunner, orders: DomainOrderRunner, writes: MailWriteFactory
+        self,
+        runner: EndpointToolRunner,
+        orders: DomainOrderRunner,
+        writes: MailWriteFactory,
+        *,
+        orders_enabled: bool = False,
     ) -> None:
-        """``runner`` and ``orders`` must hide addresses from their results (ADR 20)."""
+        """``runner`` and ``orders`` must hide addresses from their results (ADR 20).
+        The mail orders are registered only when ``orders_enabled`` (ADR 23)."""
         self._runner = runner
         self._orders = orders
         self._writes = writes
+        self._orders_enabled = orders_enabled
 
     def register(self, server: MCPServer) -> None:
         for name, function in (
@@ -192,6 +202,8 @@ class MailWriteTools(ToolModule):
             ("mail_mailbox_renew", self.mail_mailbox_renew),
             ("mail_slot_purchase", self.mail_slot_purchase),
         ):
+            if name in ORDER_TOOLS and not self._orders_enabled:
+                continue
             title, description, annotations = TOOLS[name]
             server.add_tool(
                 function,

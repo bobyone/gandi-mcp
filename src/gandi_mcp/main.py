@@ -71,6 +71,12 @@ def _base_url(name: str, value: object) -> str:
     return value if value.endswith("/") else value + "/"
 
 
+def _boolean(name: str, value: object) -> bool:
+    if not isinstance(value, bool):
+        raise ConfigurationError(f"{name} must be true or false")
+    return value
+
+
 def _bounded_number(minimum: float, maximum: float) -> Callable[[str, object], float]:
     def convert(name: str, value: object) -> float:
         if isinstance(value, bool) or not isinstance(value, int | float):
@@ -114,6 +120,7 @@ SETTINGS = (
     Setting("content", "max_free_input", lambda: 280, _bounded_integer(1, 10000)),
     Setting("files", "work_directory", default_work_directory, _path),
     Setting("files", "max_zone_file_size", lambda: 1_048_576, _bounded_integer(1024, 16_777_216)),
+    Setting("features", "mail_orders", lambda: False, _boolean),
 )
 
 

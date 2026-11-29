@@ -64,7 +64,7 @@ Gandi app (`open_gandi_app`, "Mailboxes" screen when available).
      `mailbox_type` (see `mail_slots` or `mail_products`) and, on the current
      offer, `duration_months` (1 or 12, the paid period of the free slot to
      use). "No free slot" means: buy one with `mail_slot_purchase` (current
-     offer) or delete a mailbox of that type. The result gives the new
+     offer, when listed; otherwise at Gandi) or delete a mailbox of that type. The result gives the new
      mailbox reference; Gandi creates it in the background;
    - **aliases**: `mail_mailbox_aliases_set` replaces them all;
    - **responder**: `mail_mailbox_responder_set` with `activated`, and optional
@@ -84,7 +84,9 @@ Gandi app (`open_gandi_app`, "Mailboxes" screen when available).
    - **mail settings** (legacy offer): `mail_settings_set` with `antispam`
      and/or `dkim` (`active` or `inactive`);
 8. **Orders** (current offer only; the price is shown on the confirmation
-   page, ADR 7): `mail_mailbox_renew` (1 or 12 months) and
+   page, ADR 7). They are listed only when the `features.mail_orders` flag is
+   on (ADR 23); otherwise, send the user to the Gandi administration to renew
+   or buy. `mail_mailbox_renew` (1 or 12 months) and
    `mail_slot_purchase` (`mailbox_type`, `duration_months`, `quantity`,
    `autorenew`), with an optional `paying_organization`. On the legacy offer,
    Gandi gives no price: send the user to the Gandi administration. A free,

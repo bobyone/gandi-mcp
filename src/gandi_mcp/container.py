@@ -267,7 +267,11 @@ class ApplicationContainer(containers.DeclarativeContainer):
             ),
         ),
         providers.Singleton(
-            MailWriteTools, mail_tool_runner, mail_order_runner, mail_write_factory
+            MailWriteTools,
+            mail_tool_runner,
+            mail_order_runner,
+            mail_write_factory,
+            orders_enabled=config.features.mail_orders,
         ),
     )
 

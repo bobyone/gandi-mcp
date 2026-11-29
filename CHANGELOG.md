@@ -106,7 +106,9 @@ All notable changes are documented here. The format follows
   `mail_forward_create`, `mail_forward_update`, `mail_forward_delete`,
   `mail_slot_refund` (legacy offer), `mail_dns_validate` (current offer),
   `mail_settings_set` (legacy offer), and the orders `mail_mailbox_renew` and
-  `mail_slot_purchase` (current offer only, ADR 21). Addresses, passwords,
+  `mail_slot_purchase` (current offer only, ADR 21), disabled behind the new
+  `features.mail_orders` configuration flag until their price is checked
+  (ADR 23). Addresses, passwords,
   aliases, destinations and responder messages are typed on the local
   confirmation page, which alone names the mailbox concerned (ADR 22); the
   app-only `app_mail_mailbox_create`, `app_mail_mailbox_aliases_set`,

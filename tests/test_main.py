@@ -43,6 +43,7 @@ def test_defaults_without_configuration_file() -> None:
         "token_entry": {"timeout_seconds": 600},
         "content": {"max_free_input": 280},
         "files": {"work_directory": default_work_directory(), "max_zone_file_size": 1_048_576},
+        "features": {"mail_orders": False},
     }
 
 
@@ -112,6 +113,7 @@ def test_reads_values_from_file(tmp_path: Path) -> None:
         "[confirmation]\ntimeout_seconds = 60.5\n",
         "[token_entry]\ntimeout_seconds = 100000\n",
         "[content]\nmax_free_input = 0\n",
+        "[features]\nmail_orders = 1\n",
     ],
 )
 def test_rejects_invalid_configuration(tmp_path: Path, content: str) -> None:

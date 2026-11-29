@@ -107,6 +107,7 @@ in the UI says "not displayed".
 | Purge | Deleting all the content of a mailbox, which is kept (legacy offer); a destructive operation. | `purge` | not displayed |
 | Refund | Giving back a free mailbox slot for a refund, within the delay set by Gandi (legacy offer); a destructive operation. | `refund` | not displayed |
 | Mail order | A billable mail operation: buying mailbox slots or renewing a mailbox; on the current offer only, at a quoted price (ADR 21). | `mail_order` | not displayed |
+| Feature flag | A configuration switch of the `[features]` section, off by default, that keeps an unfinished feature out of the tools (ADR 23). | `features` | not displayed |
 | DNS validation | Gandi's check that the zone of a mail domain publishes the records its mail needs (MX, SPF, DKIM, verification TXT) (current offer). | `dns_validation` | not displayed |
 | Mail settings | The antispam and DKIM settings of a domain (legacy offer). | `mail_settings` | not displayed |
 | Mail reference | An opaque identifier of a mailbox (`mbx-...`) or a mail forward (`fwd-...`) given to the model instead of its address; specific to an account, it does not reveal the address (ADR 20). | `mail_reference` | not displayed |

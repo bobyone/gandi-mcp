@@ -73,7 +73,8 @@ description: Diagnose gandi-mcp problems (server not starting or not connected, 
    - "not available with the mail offer of this domain": the operation exists
      on the other offer only;
    - "No free slot of this mailbox type": buy one (`mail_slot_purchase`,
-     current offer) or delete a mailbox of that type;
+     current offer, listed only with the `features.mail_orders` flag;
+     otherwise at Gandi) or delete a mailbox of that type;
    - "already used in the domain by a mailbox or a mail forward": the address
      typed on the confirmation page is taken; ask again with another one;
    - "Gandi gives no price for the orders of the legacy mail offer": renew or

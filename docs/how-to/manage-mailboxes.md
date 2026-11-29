@@ -101,7 +101,9 @@ assistant you have answered, and it finishes the operation.
   `mail_settings_set` sets the antispam and DKIM of every mailbox of the domain
   (legacy offer);
 - **orders**, on the current offer only, at the price shown on the
-  confirmation page (ADR 7, ADR 21):
+  confirmation page (ADR 7, ADR 21). They are listed only when the feature
+  flag `mail_orders` of the `[features]` section of the configuration is
+  `true`: their quote is not yet checked against what Gandi charges (ADR 23);
   - `mail_mailbox_renew` renews a mailbox for 1 or 12 months, after a dry run;
   - `mail_slot_purchase` buys slots of a type, paid by the month or for 12
     months;
