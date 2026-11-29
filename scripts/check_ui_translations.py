@@ -63,6 +63,22 @@ GLOSSARY_KEYS = {
     "Record value": "field.recordValues",
     "TTL": "field.ttl",
     "Snapshot": "zone.snapshots",
+    "Mail domain": "field.mailDomain",
+    "Legacy offer": "mail.offerLegacy",
+    "Current offer": "mail.offerCurrent",
+    "Mailbox": "mail.mailboxes",
+    "Address": "field.address",
+    "Mailbox type": "field.mailboxType",
+    "Alias": "field.aliases",
+    "Mail forward": "mail.forwards",
+    "Forward destination": "field.destinations",
+    "Responder": "field.responder",
+    "Mailbox password": "field.mailboxPassword",
+    "Mailbox slot": "mail.slots",
+    "Purge": "action.purge",
+    "Refund": "action.refund",
+    "DNS validation": "mail.dnsValidation",
+    "Mail settings": "mail.settings",
 }
 SOURCE_LANGUAGE = "en"
 KEY_CALL = re.compile(r"""\bt\(\s*(["'`])((?:(?!\1).)+)\1""")

@@ -115,6 +115,12 @@ All notable changes are documented here. The format follows
   `app_mail_mailbox_responder_set`, `app_mail_mailbox_password_set`,
   `app_mail_forward_create` and `app_mail_forward_update` take them from the
   App. Privacy policy 0.8. (#19)
+- MCP App: a "Mailboxes" screen showing the addresses of a mail domain of
+  either offer (a legacy domain is typed by name): add, edit (aliases,
+  responder, automatic renewal), change the password of, purge and delete a
+  mailbox; add, edit and delete a mail forward; refund a legacy slot; validate
+  the DNS or set the mail settings. Its results never reach the model; renewing
+  and buying stay at Gandi while the mail orders are behind their flag. (#19)
 
 ### Changed
 

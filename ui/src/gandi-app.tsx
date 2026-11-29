@@ -11,9 +11,11 @@ import { I18nextProvider } from "react-i18next";
 import { McpAccountsApi } from "./api/mcp/mcp-accounts-api";
 import { McpDomainsApi } from "./api/mcp/mcp-domains-api";
 import { McpLiveDnsApi } from "./api/mcp/mcp-livedns-api";
+import { McpMailApi } from "./api/mcp/mcp-mail-api";
 import { AccountsScreen } from "./components/accounts/accounts-screen";
 import { DomainsScreen } from "./components/domains/domains-screen";
 import { ZoneScreen } from "./components/livedns/zone-screen";
+import { MailScreen } from "./components/mail/mail-screen";
 import { createI18n, negotiate } from "./i18n/i18n";
 
 export interface GandiAppProps {
@@ -22,7 +24,7 @@ export interface GandiAppProps {
   readonly error: Error | null;
 }
 
-/** Root of the MCP App: host theme and language, then the accounts, domains and DNS zone tabs. */
+/** Root of the MCP App: host theme and language, then the accounts, domains, DNS zone and mailboxes tabs. */
 export function GandiApp({ app, error }: GandiAppProps) {
   const context = app?.getHostContext();
   useHostStyles(app, context ?? null);
@@ -51,6 +53,7 @@ export function GandiApp({ app, error }: GandiAppProps) {
             accounts: new McpAccountsApi(app),
             domains: new McpDomainsApi(app),
             livedns: new McpLiveDnsApi(app),
+            mail: new McpMailApi(app),
           }
         : null,
     [app],
@@ -77,6 +80,9 @@ export function GandiApp({ app, error }: GandiAppProps) {
           </Tab>
           <Tab eventKey="zone" title={i18n.t("tab.zone")}>
             <ZoneScreen livedns={api.livedns} accounts={api.accounts} />
+          </Tab>
+          <Tab eventKey="mail" title={i18n.t("tab.mail")}>
+            <MailScreen mail={api.mail} accounts={api.accounts} />
           </Tab>
         </Tabs>
       )}
