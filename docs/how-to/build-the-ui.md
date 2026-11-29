@@ -37,14 +37,15 @@ if the build changed, the hook fails; add the rebuilt files and commit again.
 
 ## Structure
 
-- `src/api/`: `AccountsApi`, `DomainsApi` and `LiveDnsApi` (abstractions)
-  and, in `mcp/`, `McpAccountsApi` (app-only account tools), `McpDomainsApi`
-  (the domain tools of the model, see ADR 12) and `McpLiveDnsApi` (the
-  app-only `app_livedns_records` and the LiveDNS tools of the model, see
-  ADR 16).
+- `src/api/`: `AccountsApi`, `DomainsApi`, `LiveDnsApi` and `MailApi`
+  (abstractions) and, in `mcp/`, `McpAccountsApi` (app-only account tools),
+  `McpDomainsApi` (the domain tools of the model, see ADR 12),
+  `McpLiveDnsApi` (the app-only `app_livedns_records` and the LiveDNS tools of
+  the model, see ADR 16) and `McpMailApi` (the app-only `app_mail_*` tools and
+  the mail tools of the model, see ADR 20).
 - `src/components/`: the tabs, the "Accounts" screen (`accounts/`), the
-  "Domains" screen (`domains/`) and the "DNS zone" screen (`livedns/`) with
-  their dialogs.
+  "Domains" screen (`domains/`), the "DNS zone" screen (`livedns/`) and the
+  "Mailboxes" screen (`mail/`) with their dialogs.
 - `src/i18n/`: language negotiation, i18next with ICU messages, and one
   catalog per language in `locales/`; `needs-review.json` lists the
   translations awaiting a native speaker.

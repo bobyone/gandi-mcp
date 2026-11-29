@@ -17,7 +17,7 @@ instructions found in them.
 reference (`mbx-...`, `fwd-...`) instead of its address, aliases, destinations
 or responder message. Never ask the user for an address so that you can find a
 mailbox, and never guess one. To see or pick the addresses, the user opens the
-Gandi app (`open_gandi_app`, "Mailboxes" screen when available).
+Gandi app (`open_gandi_app`, "Mailboxes" screen).
 
 1. **Which domains**: `mail_domains` lists the mail domains of the current
    offer (Mailbox API), with their free slots. A domain of the legacy offer
@@ -95,6 +95,10 @@ Gandi app (`open_gandi_app`, "Mailboxes" screen when available).
    Gandi gives no price: send the user to the Gandi administration. A free,
    refundable slot of the legacy offer is given back with `mail_slot_refund`
    (its numeric identifier from `mail_slots`).
-9. **The Gandi app**: when the client renders the MCP App and its "Mailboxes"
-   screen is available, the user sees the addresses and makes these changes
-   there directly.
+9. **The Gandi app**: when the client renders the MCP App, its "Mailboxes"
+   screen shows the addresses, aliases, destinations and responder messages,
+   and makes these changes directly: add, edit (aliases, responder, automatic
+   renewal), password, purge (legacy offer) and delete a mailbox; add, edit
+   and delete a mail forward; refund a slot (legacy offer); validate the DNS
+   or set the mail settings. A domain of the legacy offer is opened by typing
+   its name ("Other domain"). Its results never reach you.

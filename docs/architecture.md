@@ -1006,10 +1006,10 @@ conversation and never to invent a confirmation identifier.
 The UI (`ui/src/`, TypeScript, React-Bootstrap) has the same layering:
 
 - `api/`: the abstractions `AccountsApi` (`accounts-api.ts`), `DomainsApi`
-  (`domains-api.ts`) and `LiveDnsApi` (`livedns-api.ts`), their values
-  (`account.ts`, `organization.ts`, `domain.ts`, `livedns.ts`,
-  `pending-confirmation.ts`) and errors (`AccountsError`, `DomainsError`,
-  `LiveDnsError`);
+  (`domains-api.ts`), `LiveDnsApi` (`livedns-api.ts`) and `MailApi`
+  (`mail-api.ts`), their values (`account.ts`, `organization.ts`,
+  `domain.ts`, `livedns.ts`, `mail.ts`, `pending-confirmation.ts`) and errors
+  (`AccountsError`, `DomainsError`, `LiveDnsError`, `MailError`);
 - `api/mcp/`: their implementations through the host. `tool-caller.ts`
   (`ToolCaller`, `callTool`, `pendingOf`) calls a tool and turns a refusal
   into the error of the notion. `McpAccountsApi` calls the app-only account
@@ -1017,9 +1017,11 @@ The UI (`ui/src/`, TypeScript, React-Bootstrap) has the same layering:
   the model (ADR 12), reads their `untrusted_data` defensively and asks for the
   full contacts; `McpLiveDnsApi` reads the records through the app-only
   `app_livedns_records` (full values, ADR 16) and calls the LiveDNS tools of
-  the model for the rest;
-- `components/`: `gandi-app.tsx` shows the "Accounts", "Domains" and "DNS
-  zone" tabs.
+  the model for the rest; `McpMailApi` reads and writes the addresses through
+  the app-only `app_mail_*` tools and calls the mail tools of the model, with
+  mail references, for the rest (ADR 20);
+- `components/`: `gandi-app.tsx` shows the "Accounts", "Domains", "DNS
+  zone" and "Mailboxes" tabs.
   `accounts/` holds the "Accounts" screen (table, add, rename, replace token,
   change environment, set as default, read-only on and off, paying
   organization, remove with a confirmation dialog). `domains/` holds the
@@ -1039,7 +1041,19 @@ The UI (`ui/src/`, TypeScript, React-Bootstrap) has the same layering:
   fixed when editing, values one per line), delete and restore previews
   (`ConfirmDialog`), and the latest snapshots (`snapshots-panel.tsx`,
   `snapshot-dialog.tsx`); the usual record types are offered when LiveDNS
-  does not list them;
+  does not list them. `mail/` holds the "Mailboxes" screen
+  (`mail-screen.tsx`): account and mail domain selectors (the domains of the
+  current offer, or a domain typed by the user for the legacy offer), the mail
+  domain panel (offer, DNS validation or mail settings,
+  `mail-domain-panel.tsx`), the mailboxes table and pagination
+  (`mailbox-table.tsx`, `pager.tsx`), the add, edit and password dialogs
+  (`mailbox-dialog.tsx`, `mailbox-edit-dialog.tsx`, `password-dialog.tsx`,
+  `password-fields.tsx`), the mail forwards (`forwards-panel.tsx`,
+  `forward-dialog.tsx`) and the slots (`slots-panel.tsx`, refund on the legacy
+  offer). The edit dialog sends only the changed parts (aliases, responder,
+  automatic renewal), one after the other, and stops at the first failure,
+  saying what was saved. Renewing a mailbox and buying slots stay at Gandi
+  while the mail orders are behind their feature flag (ADR 23);
 - `i18n/`: language of the host, then of the browser, then English; ICU
   catalogs.
 

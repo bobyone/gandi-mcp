@@ -28,9 +28,8 @@ are never sent to the AI model (ADR 20):
   a different reference under each of your accounts (for example a read-only
   and a write account on the same Gandi organization): use a reference only
   with the account that listed it, and list again after switching accounts;
-- the addresses are shown only on the confirmation pages and in the MCP App
-  ("Mailboxes" screen, coming with a later pull request of issue #19), whose
-  results never reach the model;
+- the addresses are shown only on the confirmation pages and in the
+  "Mailboxes" screen of the MCP App, whose results never reach the model;
 - addresses quoted by Gandi in an error message are hidden too.
 
 So, in the conversation, ask "list the mailboxes of example.com" rather than
@@ -115,6 +114,35 @@ assistant you have answered, and it finishes the operation.
 
 Gandi gives no price for the orders of the legacy offer: renew its mailboxes and
 buy its slots from the Gandi administration.
+
+## From the "Mailboxes" screen of the MCP App
+
+When your client renders the MCP App, ask "open the Gandi app" and select the
+**Mailboxes** tab. Everything it reads and sends stays out of the conversation:
+
+1. Choose the **account** and the **mail domain**. The list holds the domains
+   of the current offer; for a domain of the legacy offer, choose **Other
+   domain (legacy offer)**, type its name and select **Show**.
+2. The mail domain panel shows its offer and, for the current offer, its DNS
+   validation (**Validate DNS** asks Gandi to check the records again) or, for
+   the legacy offer, its **Antispam** and **DKIM** settings.
+3. The **Mailboxes** table shows each address, its type, the space used, its
+   expiry date, its automatic renewal and its responder:
+   - **Add mailbox** creates one in a free slot of its type, with its password
+     and optional aliases;
+   - **Edit** changes the aliases, the responder (message and optional dates,
+     in your time zone) and the automatic renewal. Only what you changed is
+     sent; if a part fails, the message says what was saved;
+   - **Password** changes the password; **Purge** (legacy offer) deletes the
+     messages; **Delete** deletes the mailbox.
+4. The **Mail forwards** panel adds, edits and deletes the mail forwards.
+5. The **Mailbox slots** panel lists the slots, and **Refund** gives back a
+   free, refundable slot of the legacy offer.
+
+**Delete**, **Purge**, **Refund** and the mail settings are confirmed on the
+local page of gandi-mcp, which names the address: answer there, then select
+**Continue** in the App. A read-only account shows the same data without the
+actions. To renew a mailbox or buy slots, use the Gandi administration.
 
 ## Keyring
 

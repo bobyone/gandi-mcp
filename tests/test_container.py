@@ -49,6 +49,16 @@ APP_CALLED_TOOLS = {
     "domain_register",
     "list_organizations",
     "set_paying_organization",
+    "mail_domains",
+    "mail_domain",
+    "mail_slots",
+    "mail_mailbox_autorenew_set",
+    "mail_mailbox_delete",
+    "mail_mailbox_purge",
+    "mail_forward_delete",
+    "mail_slot_refund",
+    "mail_dns_validate",
+    "mail_settings_set",
 }
 
 
