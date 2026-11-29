@@ -51,7 +51,7 @@ class ConfirmationService:
                 )
             return ConfirmationDecision.pending(confirmation_id)
         needs_secret = request.secret_input is not None
-        needs_private = bool(request.private_inputs)
+        needs_private = bool(request.private_inputs) or request.private_description
         for channel in self._channels:
             if needs_secret and not channel.collects_secrets:
                 continue

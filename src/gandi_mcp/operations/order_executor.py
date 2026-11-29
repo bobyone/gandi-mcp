@@ -41,7 +41,8 @@ class OrderExecutor:
 
     1. Resolve the account; refuse a read-only one. The paying organization is the
        one given, else the account preference, else none.
-    2. Quote the order.
+    2. Read what the order needs (``prepare``, on every call: the quote may depend
+       on it), then quote the order.
     3. Check it with a dry run when Gandi supports one (first call only).
     4. Ask for a confirmation bound to the operation, the account, the token, the
        price, its currency and the paying organization; the description shows the price.
@@ -87,6 +88,7 @@ class OrderExecutor:
             raise ReadOnlyAccountError(f"the account {account.name} is read-only")
         organization = paying_organization or account.paying_organization
         token = await self._secrets.get(account.secret_key)
+        await operation.prepare(self._client, account.environment, token)
         request = operation.quote_request(organization)
         quote = await self._quotes.quote(account.environment, token, request)
         if confirmation_id is None and operation.supports_dry_run:
@@ -119,6 +121,7 @@ class OrderExecutor:
                 account.environment,
                 operation.inputs(),
                 validator=operation.validate_inputs,
+                private_description=operation.private_description,
             ),
             context,
             confirmation_id,

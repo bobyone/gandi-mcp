@@ -22,7 +22,8 @@ class BillableOperation(Operation):
     """An order: quoted, checked with a dry run if possible, confirmed at its price.
 
     It only runs through the ``OrderExecutor`` (ADR 7); ``describe()`` must accept a
-    ``price`` parameter, filled with the formatted quote.
+    ``price`` parameter, filled with the formatted quote. Unlike other operations,
+    ``prepare`` runs on every call, the resumed one included, before the quote.
     """
 
     @property

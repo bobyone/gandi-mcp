@@ -122,7 +122,8 @@ A command: one Gandi call on behalf of an account (ADR 4).
 | `inputs()` | The `ConfirmationInput`s the user types with the confirmation, none by default: one `SecretInput` at most (ADR 11) and `PrivateInput`s with distinct keys (ADR 17); an operation asking for any is always confirmed. |
 | `validate_inputs(secret, private_values)` | The problems of the typed values (`LocalizedText`), none by default; the local page asks again while there are some, and the executor checks once more (ADR 17). |
 | `confirmation_option()` | `ConfirmationOption` offered with the confirmation, or `None` (default) (ADR 14). |
-| `prepare(client, environment, token)` | Reads what `describe()` needs (the effect of a change), before a confirmation is asked; never on resume, never a change. Does nothing by default; a Gandi error stops before any confirmation (ADR 14). |
+| `private_description` | Whether `describe()` holds private data, such as an address: the confirmation is then only asked on the local page (ADR 22). `False` by default. |
+| `prepare(client, environment, token)` | Reads what `describe()` needs (the effect of a change), before a confirmation is asked; never on resume (the `OrderExecutor` calls it on every call, before the quote), never a change. Does nothing by default; a Gandi error stops before any confirmation (ADR 14). |
 | `check(client, environment, token)` | Gandi dry run of the operation, or `None` (default) when Gandi offers none. |
 | `execute(client, environment, token, answer=None)` | Calls Gandi; `answer` (`ConfirmationAnswer`: `secret`, `option_chosen`, `private_values`) carries what the user gave with an accepted confirmation; raises `GandiError`. |
 
@@ -169,6 +170,9 @@ An `Operation` of category `billable` that only runs through the
 | `order(client, environment, token, quote, *, dry_run=False, answer=None)` | Sends the order with `sharing_id` when the quote has a paying organization; `answer` is the `ConfirmationAnswer` of the accepted confirmation. |
 | `describe()` | Its message takes a `price` parameter, filled by the executor. |
 
+The `OrderExecutor` calls `prepare` on every call, the resumed one included,
+before the quote: an order may read there what its quote needs.
+
 `OrderExecutor(accounts, secrets, client, confirmation, *, quotes, translator)`
 `.run(operation, account_name, context, confirmation_id=None,
 paying_organization=None)` applies algorithm G (ADR 7) and returns an
@@ -194,7 +198,8 @@ secret store and Gandi errors pass through.
 
 `ConfirmationService` tries its channels in order, skipping those that do not
 collect secrets when the request asks for one (ADR 11), and those that do not
-collect private inputs when it asks for some (ADR 17). Given a confirmation
+collect private inputs when it asks for some (ADR 17) or when its description
+is private (`private_description`, an address in it, ADR 22). Given a confirmation
 identifier, it resumes the pending confirmation instead
 (`PendingConfirmations`: accepted once, for the same subject, before its
 deadline, which also applies once it is accepted); the accepted decision
