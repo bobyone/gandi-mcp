@@ -7,6 +7,7 @@ from dependency_injector import containers, providers
 from gandi_mcp.accounts.account_service import AccountService
 from gandi_mcp.accounts.environment import Environment
 from gandi_mcp.accounts.gandi.gandi_organization_directory import GandiOrganizationDirectory
+from gandi_mcp.accounts.gandi.gandi_token_issuer import GandiTokenIssuer
 from gandi_mcp.accounts.gandi.gandi_token_verifier import GandiTokenVerifier
 from gandi_mcp.accounts.organization_service import OrganizationService
 from gandi_mcp.certificates.quotes.certificate_quote_request import CertificateQuoteRequest
@@ -20,6 +21,7 @@ from gandi_mcp.confirmation.pending_confirmations import PendingConfirmations
 from gandi_mcp.content.address_redactor import AddressRedactor
 from gandi_mcp.content.certificate_redactor import CertificateRedactor
 from gandi_mcp.content.long_text_filter import LongTextFilter
+from gandi_mcp.content.organization_redactor import OrganizationRedactor
 from gandi_mcp.content.secret_field_filter import SecretFieldFilter
 from gandi_mcp.domains.contacts.contact_redactor import ContactRedactor
 from gandi_mcp.domains.quotes.domain_quote_request import DomainQuoteRequest
@@ -58,6 +60,7 @@ from gandi_mcp.protocol.app.mail_app_tools import MailAppTools
 from gandi_mcp.protocol.error_presenter import ErrorPresenter
 from gandi_mcp.protocol.server_factory import create_server
 from gandi_mcp.protocol.tools.accounts_tools import AccountsTools
+from gandi_mcp.protocol.tools.billing.billing_tools import BillingTools
 from gandi_mcp.protocol.tools.certificates.certificate_order_tools import CertificateOrderTools
 from gandi_mcp.protocol.tools.certificates.certificate_read_tools import CertificateReadTools
 from gandi_mcp.protocol.tools.certificates.certificate_write_tools import (
@@ -88,6 +91,9 @@ from gandi_mcp.protocol.tools.livedns.zone_transfer_tools import ZoneTransferToo
 from gandi_mcp.protocol.tools.mail.mail_read_tools import MailReadTools
 from gandi_mcp.protocol.tools.mail.mail_write_tools import MailWriteTools
 from gandi_mcp.protocol.tools.organization_tools import OrganizationTools
+from gandi_mcp.protocol.tools.organizations.organization_resource_tools import (
+    OrganizationResourceTools,
+)
 from gandi_mcp.quotes.composite.composite_quote_provider import CompositeQuoteProvider
 from gandi_mcp.secrets.keyring.keyring_secret_store import KeyringSecretStore
 from gandi_mcp.token_entry.token_entry_service import TokenEntryService
@@ -133,7 +139,11 @@ class ApplicationContainer(containers.DeclarativeContainer):
     )
     token_verifier = providers.Singleton(GandiTokenVerifier, gandi_client)
     account_service = providers.Singleton(
-        AccountService, preferences_store, secret_store, token_verifier
+        AccountService,
+        preferences_store,
+        secret_store,
+        token_verifier,
+        providers.Singleton(GandiTokenIssuer, gandi_client),
     )
 
     pending_confirmations = providers.Singleton(
@@ -186,6 +196,14 @@ class ApplicationContainer(containers.DeclarativeContainer):
         operation_executor,
         accounts_tools,
         result_filters,
+    )
+    organization_tool_runner = providers.Singleton(
+        EndpointToolRunner,
+        operation_executor,
+        accounts_tools,
+        providers.List(
+            providers.Singleton(OrganizationRedactor), secret_field_filter, long_text_filter
+        ),
     )
     legacy_mail_gateway = providers.Singleton(LegacyMailGateway)
     current_mail_gateway = providers.Singleton(CurrentMailGateway)
@@ -264,6 +282,8 @@ class ApplicationContainer(containers.DeclarativeContainer):
     tool_modules = providers.List(
         accounts_tools,
         providers.Singleton(OrganizationTools, organization_service, accounts_tools),
+        providers.Singleton(BillingTools, endpoint_tool_runner),
+        providers.Singleton(OrganizationResourceTools, organization_tool_runner),
         providers.Singleton(AvailabilityTools, endpoint_tool_runner),
         providers.Singleton(DomainsTools, endpoint_tool_runner),
         providers.Singleton(NameserverTools, endpoint_tool_runner),

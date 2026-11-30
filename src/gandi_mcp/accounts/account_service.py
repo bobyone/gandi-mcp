@@ -7,6 +7,7 @@ import contextlib
 import logging
 import uuid
 from dataclasses import replace
+from datetime import UTC, datetime
 from enum import Enum
 
 from gandi_mcp.accounts.account import Account
@@ -21,12 +22,18 @@ from gandi_mcp.accounts.exceptions import (
     AccountNotFoundError,
     AccountRemovalPendingError,
     DuplicateAccountError,
+    InvalidTokenExpiryError,
     NoAccountError,
+    TokenIdentityMismatchError,
+    TokenRenewalError,
     WritesNotConfirmedError,
 )
 from gandi_mcp.accounts.organization_id import OrganizationId
+from gandi_mcp.accounts.token_issuer import TokenIssuer
 from gandi_mcp.accounts.token_verifier import TokenVerifier
 from gandi_mcp.accounts.verified_account import VerifiedAccount
+from gandi_mcp.gandi.exceptions import GandiError
+from gandi_mcp.operations.secret_echo import without_details
 from gandi_mcp.preferences.exceptions import PreferencesError
 from gandi_mcp.preferences.preferences import Preferences
 from gandi_mcp.preferences.preferences_store import PreferencesStore
@@ -66,10 +73,12 @@ class AccountService:
         preferences_store: PreferencesStore,
         secret_store: SecretStore,
         token_verifier: TokenVerifier,
+        token_issuer: TokenIssuer | None = None,
     ) -> None:
         self._preferences = preferences_store
         self._secrets = secret_store
         self._verifier = token_verifier
+        self._issuer = token_issuer
         self._lock = asyncio.Lock()
 
     async def list(self) -> tuple[AccountSummary, ...]:
@@ -227,6 +236,39 @@ class AccountService:
             return VerifiedAccount(
                 AccountSummary.of(account, preferences.default_account), identity
             )
+
+    async def renew_token(
+        self,
+        name: AccountName,
+        expires_at: datetime | None = None,
+        expected: AccountReference | None = None,
+    ) -> datetime:
+        """Verify that Gandi issued a token for the same user before storing it."""
+        if self._issuer is None:
+            raise TokenRenewalError("no token issuer is configured")
+        if expires_at is not None and (
+            expires_at.tzinfo is None or expires_at <= datetime.now(UTC)
+        ):
+            raise InvalidTokenExpiryError("the expiry must be a future timestamp with a timezone")
+        async with self._lock, self._preferences.transaction():
+            preferences = await self._preferences.load()
+            account = self._find(preferences, name, expected)
+            previous = await self._secrets.get(account.secret_key)
+            try:
+                original = await self._verifier.verify(account.environment, previous)
+                if not original.identifier:
+                    raise TokenRenewalError("Gandi did not identify the current user")
+                renewed, expiry = await self._issuer.renew(
+                    account.environment, previous, expires_at
+                )
+                identity = await self._verifier.verify(account.environment, renewed)
+            except GandiError as error:
+                raise without_details(error) from None
+            if original.identifier != identity.identifier:
+                raise TokenIdentityMismatchError("Gandi did not verify the same user")
+            await self._secrets.put(account.secret_key, renewed)
+            logger.info("account token renewed")
+            return expiry
 
     async def change_environment(
         self,

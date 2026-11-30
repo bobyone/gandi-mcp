@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 # Politique de confidentialité (projet)
 
 > Projet à faire valider par un professionnel du droit ; ne constitue pas un
-> conseil juridique. Version 0.9 du 29 novembre 2026. **Cette version
+> conseil juridique. Version 1.0 du 30 novembre 2026. **Cette version
 > française fait foi** ; les autres langues en sont des traductions. Elle sera
 > accessible depuis l'interface de la MCP App.
 >
@@ -26,6 +26,14 @@ responsable des données que vous traitez avec lui.
   système d'exploitation, envoyés uniquement à l'API Gandi, jamais montrés au
   modèle d'IA. Vous les saisissez dans l'application ou sur une page
   temporaire de votre propre ordinateur, jamais dans la conversation.
+- **Les jetons renouvelés** : après votre confirmation, le logiciel vérifie
+  auprès de Gandi que les deux jetons sont associés au même utilisateur,
+  puis met à jour le trousseau. Le modèle reçoit la date d'expiration.
+- **Les résultats de facturation et d'organisation** : le modèle peut voir
+  les soldes et les tarifs, l'identifiant de partage, le nom d'utilisateur
+  et la langue, ainsi que les identifiants, les noms, les types, le pays et
+  les indicateurs des organisations ou clients. Le logiciel ne conserve
+  pas ces résultats. Les coordonnées restent confidentielles.
 - **Les réglages de vos comptes** (le nom que vous donnez à chaque compte, son
   environnement, son éventuelle lecture seule, le compte par défaut) :
   conservés dans un fichier de préférences sur votre ordinateur, sans aucun

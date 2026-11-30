@@ -53,3 +53,16 @@ minutes (`token_entry.timeout_seconds`).
   `gandi-mcp-troubleshoot` skill.
 - No page opened: your client has no URL elicitation and no browser could be
   opened (for example over SSH); run gandi-mcp on a computer with a browser.
+
+## Renew a token that is still valid
+
+Call `renew_account_token` with the account name. You can specify
+`expires_at` as an ISO 8601 timestamp with a timezone. Confirm the action as
+requested by the server. If the tool returns `confirmation_pending`, call it
+again with the same arguments and the returned `confirmation_id` after you
+have answered.
+
+The tool stores the new token in the OS keyring after Gandi verifies that it
+belongs to the same user. The result gives the new expiry. Delete the old
+token in the Gandi administration after confirming that the new one works.
+Use `replace_account_token` if the old token has already expired.

@@ -930,3 +930,36 @@ msgstr "{label}: skriv inn høyst {max_length} tegn, uten kontrolltegn."
 msgid "{price}, paid by the organization {organization}"
 msgstr "{price}, betalt av organisasjonen {organization}"
 
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account}"
+msgstr "forny Personal Access Token for {account}"
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account} until {expires_at}"
+msgstr "forny Personal Access Token for {account} til {expires_at}"
+
+# needs-review
+msgid "The previous token remains valid. Delete it in the Gandi administration."
+msgstr "Det forrige tokenet er fortsatt gyldig. Slett det i administrasjonen hos Gandi."
+
+# needs-review
+msgid "Gandi could not verify the renewed token. The saved token was kept."
+msgstr "Gandi kunne ikke bekrefte det fornyede tokenet. Det lagrede tokenet ble beholdt."
+
+# needs-review
+#, python-brace-format
+msgid "delete the organization {target}"
+msgstr "slett organisasjonen {target}"
+
+# needs-review
+#, python-brace-format
+msgid "delete the customer {target} from reseller {organization}"
+msgstr "slett kunden {target} hos forhandleren {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "release the customer {target} from reseller {organization}"
+msgstr "frigjør kunden {target} fra forhandleren {organization}"

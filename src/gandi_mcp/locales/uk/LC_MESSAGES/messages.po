@@ -933,3 +933,36 @@ msgstr "{label}: введіть не більше ніж {max_length} симво
 msgid "{price}, paid by the organization {organization}"
 msgstr "{price}, сплачує організація {organization}"
 
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account}"
+msgstr "поновити Personal Access Token облікового запису {account}"
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account} until {expires_at}"
+msgstr "поновити Personal Access Token облікового запису {account} до {expires_at}"
+
+# needs-review
+msgid "The previous token remains valid. Delete it in the Gandi administration."
+msgstr "Попередній токен залишається чинним. Видаліть його в панелі керування Gandi."
+
+# needs-review
+msgid "Gandi could not verify the renewed token. The saved token was kept."
+msgstr "Gandi не вдалося перевірити поновлений токен. Збережений токен залишено без змін."
+
+# needs-review
+#, python-brace-format
+msgid "delete the organization {target}"
+msgstr "видалити організацію {target}"
+
+# needs-review
+#, python-brace-format
+msgid "delete the customer {target} from reseller {organization}"
+msgstr "видалити клієнта {target} посередника {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "release the customer {target} from reseller {organization}"
+msgstr "від’єднати клієнта {target} від посередника {organization}"

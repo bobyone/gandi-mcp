@@ -133,6 +133,7 @@ async def test_tools_and_annotations(setup: Setup) -> None:
         "add_account",
         "update_account",
         "replace_account_token",
+        "renew_account_token",
         "change_account_environment",
         "remove_account",
     }

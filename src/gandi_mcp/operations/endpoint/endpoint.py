@@ -35,6 +35,7 @@ class Endpoint:
         accept: Media type of the answer: JSON, or text (zone files).
         unchanged_status: Status by which Gandi says that nothing changed (``200``
             for a creation that already exists with the same values), if any.
+        private_errors: Whether Gandi's error details can contain private data.
     """
 
     name: str
@@ -50,6 +51,7 @@ class Endpoint:
     secret_label: Message | None = None
     accept: MediaType = MediaType.JSON
     unchanged_status: int | None = None
+    private_errors: bool = False
 
     def __post_init__(self) -> None:
         if self.method not in METHODS:

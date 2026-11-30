@@ -940,3 +940,36 @@ msgstr "{label}: voer maximaal {max_length} tekens in, zonder besturingstekens."
 msgid "{price}, paid by the organization {organization}"
 msgstr "{price}, betaald door de organisatie {organization}"
 
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account}"
+msgstr "het Personal Access Token van {account} vernieuwen"
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account} until {expires_at}"
+msgstr "het Personal Access Token van {account} vernieuwen tot {expires_at}"
+
+# needs-review
+msgid "The previous token remains valid. Delete it in the Gandi administration."
+msgstr "Het vorige token blijft geldig. Verwijder het in het beheerportaal van Gandi."
+
+# needs-review
+msgid "Gandi could not verify the renewed token. The saved token was kept."
+msgstr "Gandi kon het vernieuwde token niet verifiëren. Het opgeslagen token is behouden."
+
+# needs-review
+#, python-brace-format
+msgid "delete the organization {target}"
+msgstr "de organisatie {target} verwijderen"
+
+# needs-review
+#, python-brace-format
+msgid "delete the customer {target} from reseller {organization}"
+msgstr "klant {target} van wederverkoper {organization} verwijderen"
+
+# needs-review
+#, python-brace-format
+msgid "release the customer {target} from reseller {organization}"
+msgstr "klant {target} loskoppelen van wederverkoper {organization}"

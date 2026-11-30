@@ -41,6 +41,16 @@ unless asked), through `operations/text_file_exporter.py` `TextFileExporter.expo
 
 | Entry point | Caller | Control |
 | --- | --- | --- |
+| `billing_summary` | model | `BillingTools.billing_summary`; `OperationExecutor.run` |
+| `billing_prices` | model | `BillingTools.billing_prices`; `ProductType`; `catalogue_names`; `OperationExecutor.run` |
+| `user_identity` | model | `OrganizationResourceTools.user_identity`; `OrganizationRedactor.filter` |
+| `organization_details` | model | `OrganizationResourceTools.organization_details`; `OrganizationRedactor.filter` |
+| `organization_customers` | model | `OrganizationResourceTools.organization_customers`; `OrganizationRedactor.filter` |
+| `organization_customer` | model | `OrganizationResourceTools.organization_customer`; `OrganizationRedactor.filter` |
+| `organization_delete` | model | `OrganizationRemoval.prepare`; `OperationExecutor.run` |
+| `organization_customer_delete` | model | `OrganizationRemoval.prepare`; `OperationExecutor.run` |
+| `organization_customer_release` | model | `OrganizationRemoval.prepare`; `OperationExecutor.run` |
+| `renew_account_token` | model | `AccountsTools.renew_account_token`; `AccountService.renew_token` |
 | `domain_*` read tools (22) | model, App | `OperationExecutor.run`; filters in `EndpointToolRunner.read` |
 | `domain_*` write tools, not confirmed (16) | model, App | `OperationExecutor.run` (read-only refusal); `EndpointToolRunner.write` |
 | `domain_*` destructive tools (17) | model, App | `OperationExecutor.run` (confirmation bound to operation, parameters, account and environment) |
@@ -114,3 +124,18 @@ unless asked), through `operations/text_file_exporter.py` `TextFileExporter.expo
 | App-only tools cannot be called outside the MCP App. | `test_accounts_app_tools.py::test_app_tools_are_refused_without_mcp_apps`, `test_livedns_app_tools.py::test_the_records_reader_is_refused_without_mcp_apps`, `test_mail_read_tools.py::test_the_app_tools_show_the_addresses_to_the_app_only`, `tests/protocol/tools/mail/test_mail_write_tools.py::test_a_password_is_typed_on_the_page_or_given_by_the_app_only` |
 | A local page answers only its single-use code, from the user's browser. | `tests/local_pages/starlette/test_starlette_local_page_server.py::test_untrusted_requests_are_refused`, `::test_unknown_and_expired_pages`, `::test_confirmation_is_answered_once` |
 | Untrusted Gandi data shown on a local page cannot inject markup. | `test_starlette_local_page_server.py::test_confirmation_page_escapes_untrusted_data` |
+
+### Billing, Organization and token renewal
+
+- An account can read its billing summary and the billing summary of an organization
+  Gandi gives it access to.
+- A model can read the sharing identifier, user name and language of the user identity.
+  Organization and customer results expose only the public fields allowed by
+  `OrganizationRedactor.filter`. Organization API errors show localized explanations
+  with the upstream free-text details removed.
+- An account can delete an organization or delete or release a customer only if it is
+  writable and the user confirms the specific target on the local page.
+- A user can renew the Personal Access Token of a read-only or writable account after
+  confirming its account and expiry. The keyring token is replaced only when Gandi
+  verifies the same sharing identifier. The result contains the expiry and an
+  instruction to delete the previous token in Gandi.

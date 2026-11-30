@@ -12,7 +12,9 @@ class AccountIdentity:
     Attributes:
         username: Gandi user name. Untrusted data.
         name: Full name, when Gandi gives one. Untrusted data.
+        identifier: Gandi sharing identifier, used to check a token renewal.
     """
 
     username: str
     name: str | None = None
+    identifier: str | None = None

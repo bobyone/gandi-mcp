@@ -1000,3 +1000,36 @@ msgstr "{label}: cuir isteach {max_length} carachtar ar a mhéad, gan carachtair
 msgid "{price}, paid by the organization {organization}"
 msgstr "{price}, íoctha ag an eagraíocht {organization}"
 
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account}"
+msgstr "athnuaigh Personal Access Token an chuntais {account}"
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account} until {expires_at}"
+msgstr "athnuaigh Personal Access Token an chuntais {account} go dtí {expires_at}"
+
+# needs-review
+msgid "The previous token remains valid. Delete it in the Gandi administration."
+msgstr "Tá an comhartha roimhe seo fós bailí. Scrios é i bpainéal riaracháin Gandi."
+
+# needs-review
+msgid "Gandi could not verify the renewed token. The saved token was kept."
+msgstr "Níorbh fhéidir le Gandi an comhartha athnuaite a fhíorú. Coinníodh an comhartha sábháilte."
+
+# needs-review
+#, python-brace-format
+msgid "delete the organization {target}"
+msgstr "scrios an eagraíocht {target}"
+
+# needs-review
+#, python-brace-format
+msgid "delete the customer {target} from reseller {organization}"
+msgstr "scrios custaiméir {target} an athdhíoltóra {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "release the customer {target} from reseller {organization}"
+msgstr "scaoil an custaiméir {target} ón athdhíoltóir {organization}"

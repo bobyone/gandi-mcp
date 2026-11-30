@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 # Privacy policy (draft)
 
 > Draft to be validated by a legal professional; not legal advice. Version
-> 0.9, 2026-11-29. **The [French version](privacy-policy.fr.md) is
+> 1.0, 2026-11-30. **The [French version](privacy-policy.fr.md) is
 > authoritative**; this English text and the other languages are
 > translations. It will be made accessible from the MCP App UI.
 >
@@ -25,6 +25,13 @@ organization) remain responsible for the data you process with it.
   keyring, sent only to the Gandi API, never shown to the AI model. You enter
   them in the app or on a temporary page of your own computer, never in the
   conversation.
+- **Renewed tokens**: after you confirm renewal, the software checks both
+  tokens with Gandi to verify that they belong to the same user, then updates
+  the keyring. The model receives the expiry.
+- **Billing and organization results**: the model can see balances and prices,
+  the sharing identifier, user name and language, and the identifiers, names,
+  types, country and organization flags of organizations or customers. The
+  software does not store those results. Contact details are withheld.
 - **Your account settings** (the name you give each account, its environment,
   whether it is read-only, the default account): stored in a preferences file
   on your computer, without any secret, and sent to the AI model when it lists

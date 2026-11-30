@@ -8,6 +8,7 @@ from collections.abc import Mapping
 from gandi_mcp.accounts.environment import Environment
 from gandi_mcp.confirmation.confirmation_input import ConfirmationInput
 from gandi_mcp.confirmation.secret_input import SecretInput
+from gandi_mcp.gandi.exceptions import GandiError
 from gandi_mcp.gandi.gandi_client import GandiClient, QueryValue
 from gandi_mcp.gandi.gandi_response import GandiResponse, JsonValue
 from gandi_mcp.i18n.localized_text import LocalizedText
@@ -17,6 +18,7 @@ from gandi_mcp.operations.endpoint.endpoint import PLACEHOLDER, Endpoint
 from gandi_mcp.operations.endpoint.exceptions import InvalidEndpointArgumentsError
 from gandi_mcp.operations.operation import Operation
 from gandi_mcp.operations.operation_category import OperationCategory
+from gandi_mcp.operations.secret_echo import without_details
 from gandi_mcp.secrets.personal_access_token import PersonalAccessToken
 from gandi_mcp.secrets.secret_value import MAX_SECRET_LENGTH, SecretValue
 
@@ -111,17 +113,22 @@ class EndpointOperation(Operation):
         token: PersonalAccessToken,
         answer: ConfirmationAnswer | None = None,
     ) -> GandiResponse:
-        return await client.request(
-            environment,
-            token,
-            self._endpoint.method,
-            self.segments(),
-            query=self._query or None,
-            body=self._with_secret(answer.secret if answer is not None else None),
-            accept_see_other=self._endpoint.completes_with_see_other,
-            accept=self._endpoint.accept,
-            text_body=self._text_body,
-        )
+        try:
+            return await client.request(
+                environment,
+                token,
+                self._endpoint.method,
+                self.segments(),
+                query=self._query or None,
+                body=self._with_secret(answer.secret if answer is not None else None),
+                accept_see_other=self._endpoint.completes_with_see_other,
+                accept=self._endpoint.accept,
+                text_body=self._text_body,
+            )
+        except GandiError as error:
+            if self._endpoint.private_errors:
+                raise without_details(error) from None
+            raise
 
     async def check(
         self, client: GandiClient, environment: Environment, token: PersonalAccessToken

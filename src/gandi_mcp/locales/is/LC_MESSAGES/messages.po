@@ -928,3 +928,36 @@ msgstr "{label}: sláðu inn í mesta lagi {max_length} stafi, án stýristafa."
 msgid "{price}, paid by the organization {organization}"
 msgstr "{price}, greitt af fyrirtækinu {organization}"
 
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account}"
+msgstr "endurnýja Personal Access Token fyrir {account}"
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account} until {expires_at}"
+msgstr "endurnýja Personal Access Token fyrir {account} til {expires_at}"
+
+# needs-review
+msgid "The previous token remains valid. Delete it in the Gandi administration."
+msgstr "Fyrra táknið er enn gilt. Eyddu því í stjórnborði Gandi."
+
+# needs-review
+msgid "Gandi could not verify the renewed token. The saved token was kept."
+msgstr "Gandi gat ekki staðfest endurnýjaða táknið. Vistaða táknið var varðveitt."
+
+# needs-review
+#, python-brace-format
+msgid "delete the organization {target}"
+msgstr "eyða skipulagsheildinni {target}"
+
+# needs-review
+#, python-brace-format
+msgid "delete the customer {target} from reseller {organization}"
+msgstr "eyða viðskiptavininum {target} hjá endursöluaðilanum {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "release the customer {target} from reseller {organization}"
+msgstr "leysa viðskiptavininn {target} frá endursöluaðilanum {organization}"

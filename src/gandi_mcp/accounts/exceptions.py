@@ -46,6 +46,18 @@ class TokenRejectedError(AccountError):
     """Raised when Gandi refuses a Personal Access Token in the chosen environment."""
 
 
+class TokenRenewalError(AccountError):
+    """Raised when Gandi fails to supply a usable renewed token and expiry."""
+
+
+class InvalidTokenExpiryError(TokenRenewalError):
+    """Raised when the requested expiry is invalid or already past."""
+
+
+class TokenIdentityMismatchError(TokenRenewalError):
+    """Raised when the renewed token belongs to a different user."""
+
+
 class InvalidOrganizationIdError(AccountError):
     """Raised when an organization identifier is not a UUID."""
 

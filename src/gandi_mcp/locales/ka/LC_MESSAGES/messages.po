@@ -928,3 +928,36 @@ msgstr "{label}: შეიყვანეთ არაუმეტეს {max_le
 msgid "{price}, paid by the organization {organization}"
 msgstr "{price}, იხდის ორგანიზაცია {organization}"
 
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account}"
+msgstr "განაახლეთ {account} ანგარიშის Personal Access Token"
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account} until {expires_at}"
+msgstr "განაახლეთ {account} ანგარიშის Personal Access Token თარიღამდე: {expires_at}"
+
+# needs-review
+msgid "The previous token remains valid. Delete it in the Gandi administration."
+msgstr "წინა ტოკენი კვლავ მოქმედებს. წაშალეთ ის Gandi-ის მართვის პანელში."
+
+# needs-review
+msgid "Gandi could not verify the renewed token. The saved token was kept."
+msgstr "Gandi-მ განახლებული ტოკენის შემოწმება ვერ შეძლო. შენახული ტოკენი შენარჩუნდა."
+
+# needs-review
+#, python-brace-format
+msgid "delete the organization {target}"
+msgstr "წაშალეთ ორგანიზაცია {target}"
+
+# needs-review
+#, python-brace-format
+msgid "delete the customer {target} from reseller {organization}"
+msgstr "წაშალეთ გადამყიდველის {organization} კლიენტი {target}"
+
+# needs-review
+#, python-brace-format
+msgid "release the customer {target} from reseller {organization}"
+msgstr "გამოყავით კლიენტი {target} გადამყიდველისგან {organization}"
