@@ -922,3 +922,40 @@ msgstr "{label}: zadejte nejvýše {max_length} znaků, bez řídicích znaků."
 msgid "{price}, paid by the organization {organization}"
 msgstr "{price}, platí organizace {organization}"
 
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account}"
+msgstr "obnovit Personal Access Token účtu {account}"
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account} until {expires_at}"
+msgstr "obnovit Personal Access Token účtu {account} do {expires_at}"
+
+# needs-review
+msgid "The previous token remains valid. Delete it in the Gandi administration."
+msgstr "Předchozí token zůstává platný. Smažte jej ve správě Gandi."
+
+# needs-review
+msgid "Gandi could not verify the renewed token. The saved token was kept."
+msgstr "Gandi nemohlo ověřit obnovený token. Uložený token byl ponechán."
+
+# needs-review
+#, python-brace-format
+msgid "delete the organization {target}"
+msgstr "odstranit organizaci {target}"
+
+# needs-review
+#, python-brace-format
+msgid "delete the customer {target} from reseller {organization}"
+msgstr "odstranit zákazníka {target} prodejce {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "release the customer {target} from reseller {organization}"
+msgstr "uvolnit zákazníka {target} od prodejce {organization}"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi odmítlo odstranění. Než to zkusíte znovu, zkontrolujte, zda nezbývají nějaké produkty nebo předplacené prostředky."

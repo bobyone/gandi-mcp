@@ -7,12 +7,13 @@ from gandi_mcp.accounts.exceptions import InvalidOrganizationIdError
 from gandi_mcp.accounts.organization import Organization
 from gandi_mcp.accounts.organization_directory import OrganizationDirectory
 from gandi_mcp.accounts.organization_id import OrganizationId
-from gandi_mcp.gandi.exceptions import GandiUnexpectedResponseError
+from gandi_mcp.gandi.exceptions import GandiError, GandiUnexpectedResponseError
 from gandi_mcp.gandi.gandi_client import GandiClient
 from gandi_mcp.gandi.gandi_response import JsonValue
+from gandi_mcp.operations.organization.organization_endpoints import ORGANIZATIONS_PATH
+from gandi_mcp.operations.secret_echo import without_details
 from gandi_mcp.secrets.personal_access_token import PersonalAccessToken
 
-ORGANIZATIONS_PATH = ("organization", "organizations")
 MAX_FIELD_LENGTH = 100
 MAX_ORGANIZATIONS = 500
 
@@ -44,9 +45,12 @@ class GandiOrganizationDirectory(OrganizationDirectory):
     async def organizations(
         self, environment: Environment, token: PersonalAccessToken
     ) -> tuple[Organization, ...]:
-        response = await self._client.request(
-            environment, token, "GET", ORGANIZATIONS_PATH, query={"per_page": MAX_ORGANIZATIONS}
-        )
+        try:
+            response = await self._client.request(
+                environment, token, "GET", ORGANIZATIONS_PATH, query={"per_page": MAX_ORGANIZATIONS}
+            )
+        except GandiError as error:
+            raise without_details(error) from None
         if not isinstance(response.data, list):
             raise GandiUnexpectedResponseError("Gandi returned no list of organizations")
         found = (_organization(entry) for entry in response.data)

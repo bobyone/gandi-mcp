@@ -4,6 +4,7 @@
 
 import json
 from dataclasses import dataclass, field, replace
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import mcp_types as types
@@ -15,11 +16,13 @@ from gandi_mcp.accounts.account_draft import AccountDraft
 from gandi_mcp.accounts.account_name import AccountName
 from gandi_mcp.accounts.account_service import AccountService
 from gandi_mcp.accounts.environment import Environment
+from gandi_mcp.accounts.gandi.gandi_token_issuer import GandiTokenIssuer
 from gandi_mcp.confirmation.channels.elicitation_channel import ElicitationChannel
 from gandi_mcp.confirmation.channels.local_link_channel import LocalLinkChannel
 from gandi_mcp.confirmation.confirmation_service import ConfirmationService
 from gandi_mcp.confirmation.pending_confirmations import PendingConfirmations
 from gandi_mcp.content.long_text_filter import LongTextFilter
+from gandi_mcp.gandi.gandi_response import GandiResponse
 from gandi_mcp.interaction.link_presenter import LinkPresenter
 from gandi_mcp.protocol.error_presenter import ErrorPresenter
 from gandi_mcp.protocol.server_factory import create_server
@@ -30,6 +33,7 @@ from gandi_mcp.token_entry.token_entry_sessions import TokenEntrySessions
 from gandi_mcp.token_entry.token_entry_target import TokenPurpose
 from tests.doubles.fake_browser import FakeBrowser
 from tests.doubles.fake_confirmation_page import FakeConfirmationPage
+from tests.doubles.fake_gandi_client import FakeGandiClient
 from tests.doubles.fake_token_entry_page import FakeTokenEntryPage
 from tests.doubles.in_memory_preferences_store import InMemoryPreferencesStore
 from tests.doubles.in_memory_secret_store import InMemorySecretStore
@@ -39,6 +43,7 @@ from tests.doubles.stub_token_verifier import StubTokenVerifier
 pytestmark = pytest.mark.anyio
 
 TOKEN = PersonalAccessToken("pat_sandbox_0123456789")
+RENEWED = PersonalAccessToken("example-renewed-token")
 
 
 @dataclass
@@ -70,13 +75,19 @@ class Setup:
     token_page: FakeTokenEntryPage
     pending: PendingConfirmations
     browser: FakeBrowser
+    gandi: FakeGandiClient
+    verifier: StubTokenVerifier
+    confirmation: ConfirmationService
 
 
 @pytest.fixture
 def setup() -> Setup:
-    secrets, verifier = InMemorySecretStore(), StubTokenVerifier()
+    secrets, verifier = InMemorySecretStore(), StubTokenVerifier(identifier="user-a")
     verifier.accept(Environment.SANDBOX, TOKEN)
-    accounts = AccountService(InMemoryPreferencesStore(), secrets, verifier)
+    gandi = FakeGandiClient()
+    accounts = AccountService(
+        InMemoryPreferencesStore(), secrets, verifier, GandiTokenIssuer(gandi)
+    )
     translator, browser = SourceTranslator(), FakeBrowser()
     presenter = LinkPresenter(browser)
     pending, sessions = PendingConfirmations(300), TokenEntrySessions(600)
@@ -95,7 +106,18 @@ def setup() -> Setup:
         ErrorPresenter(translator, LongTextFilter(280)),
         translator,
     )
-    return Setup(tools, accounts, secrets, sessions, token_page, pending, browser)
+    return Setup(
+        tools,
+        accounts,
+        secrets,
+        sessions,
+        token_page,
+        pending,
+        browser,
+        gandi,
+        verifier,
+        confirmation,
+    )
 
 
 def client(setup: Setup, user: User | None = None) -> Client:
@@ -133,6 +155,7 @@ async def test_tools_and_annotations(setup: Setup) -> None:
         "add_account",
         "update_account",
         "replace_account_token",
+        "renew_account_token",
         "change_account_environment",
         "remove_account",
     }
@@ -488,3 +511,84 @@ async def test_a_pending_removal_still_needs_a_confirmation(setup: Setup) -> Non
     assert first["status"] == "confirmation_pending"
     assert done["status"] == "removed"
     assert key not in setup.secrets.tokens
+
+
+@pytest.mark.parametrize("read_only", [True, False])
+async def test_token_renewal_waits_for_confirmation_and_hides_tokens(
+    setup: Setup,
+    read_only: bool,
+) -> None:
+    name = AccountName("Tests")
+    await setup.accounts.add(AccountDraft(name, Environment.SANDBOX, read_only=read_only), TOKEN)
+    account = await setup.accounts.resolve(name)
+    expiry = (datetime.now(UTC) + timedelta(days=7)).isoformat()
+    setup.verifier.accept(Environment.SANDBOX, RENEWED)
+    setup.gandi.outcomes.append(
+        GandiResponse(201, {"access_token": RENEWED.reveal(), "expires_at": expiry})
+    )
+    arguments = {"name": "Tests", "expires_at": expiry}
+
+    async with client(setup) as session:
+        first = await session.call_tool("renew_account_token", arguments)
+        confirmation = {"confirmation_id": data(first)["confirmation_id"]}
+        waiting = await session.call_tool("renew_account_token", {**arguments, **confirmation})
+        assert data(first)["status"] == data(waiting)["status"] == "confirmation_pending"
+        assert setup.gandi.calls == []
+        assert setup.verifier.calls == [Environment.SANDBOX]  # The initial account setup.
+        assert await setup.secrets.get(account.secret_key) == TOKEN
+
+        setup.pending.answer(confirmation["confirmation_id"], True)
+        done = await session.call_tool("renew_account_token", {**arguments, **confirmation})
+
+    assert data(done)["status"] == "renewed"
+    assert data(done)["expires_at"] == expiry
+    assert "previous token" in data(done)["next_step"]
+    for result in (first, waiting, done):
+        response = result.model_dump_json()
+        assert TOKEN.reveal() not in response
+        assert RENEWED.reveal() not in response
+    (request,) = setup.gandi.calls
+    assert request.body == {"expires_at": expiry}
+    assert await setup.secrets.get(account.secret_key) == RENEWED
+    assert (await setup.accounts.resolve(name)).read_only == read_only
+
+
+@pytest.mark.parametrize("expiry", ["bad-date", "2000-01-01T00:00:00Z", "2099-01-01T00:00:00"])
+async def test_invalid_token_expiry_is_refused_before_confirmation(
+    setup: Setup, expiry: str
+) -> None:
+    await add(setup, "Tests")
+    async with client(setup) as session:
+        result = await session.call_tool(
+            "renew_account_token", {"name": "Tests", "expires_at": expiry}
+        )
+
+    assert "range or format" in error_text(result)
+    assert setup.browser.opened == []
+    assert setup.gandi.calls == []
+
+
+@pytest.mark.parametrize("changed_field", ["name", "expires_at"])
+async def test_renewal_confirmation_is_bound_to_its_account_and_expiry(
+    setup: Setup,
+    changed_field: str,
+) -> None:
+    await add(setup, "Tests")
+    await add(setup, "Other")
+    now = datetime.now(UTC)
+    arguments = {"name": "Tests", "expires_at": (now + timedelta(days=7)).isoformat()}
+    changed_value = "Other" if changed_field == "name" else (now + timedelta(days=8)).isoformat()
+    async with client(setup) as session:
+        first = data(await session.call_tool("renew_account_token", arguments))
+        setup.pending.answer(first["confirmation_id"], True)
+        other = await session.call_tool(
+            "renew_account_token",
+            {
+                **arguments,
+                changed_field: changed_value,
+                "confirmation_id": first["confirmation_id"],
+            },
+        )
+
+    assert "for another operation" in error_text(other)
+    assert setup.gandi.calls == []

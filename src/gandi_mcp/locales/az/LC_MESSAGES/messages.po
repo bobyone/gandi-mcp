@@ -926,3 +926,40 @@ msgstr "{label}: nəzarət simvolları olmadan ən çoxu {max_length} simvol dax
 msgid "{price}, paid by the organization {organization}"
 msgstr "{price}, {organization} təşkilatı tərəfindən ödənilir"
 
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account}"
+msgstr "{account} hesabının Personal Access Token dəyərini yenilə"
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account} until {expires_at}"
+msgstr "{account} hesabının Personal Access Token dəyərini yenilə bu tarixədək: {expires_at}"
+
+# needs-review
+msgid "The previous token remains valid. Delete it in the Gandi administration."
+msgstr "Əvvəlki token etibarlı qalır. Onu Gandi idarəetmə panelində silin."
+
+# needs-review
+msgid "Gandi could not verify the renewed token. The saved token was kept."
+msgstr "Gandi yenilənmiş tokeni təsdiqləyə bilmədi. Saxlanmış token olduğu kimi qaldı."
+
+# needs-review
+#, python-brace-format
+msgid "delete the organization {target}"
+msgstr "{target} təşkilatını sil"
+
+# needs-review
+#, python-brace-format
+msgid "delete the customer {target} from reseller {organization}"
+msgstr "{organization} satıcısının {target} müştərisini sil"
+
+# needs-review
+#, python-brace-format
+msgid "release the customer {target} from reseller {organization}"
+msgstr "{target} müştərisini {organization} satıcısından ayır"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi silinməni rədd etdi. Yenidən cəhd etməzdən əvvəl qalan məhsulları və ya əvvəlcədən ödənilmiş vəsaiti yoxlayın."

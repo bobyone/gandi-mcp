@@ -27,7 +27,19 @@ async def test_container_wires_the_server(tmp_path: Path) -> None:
         tools = {tool.name for tool in (await client.list_tools()).tools}
         accounts = await client.call_tool("list_accounts", {})
 
-    assert "list_accounts" in tools
+    assert {
+        "list_accounts",
+        "billing_summary",
+        "billing_prices",
+        "user_identity",
+        "organization_details",
+        "organization_customers",
+        "organization_customer",
+        "organization_delete",
+        "organization_customer_delete",
+        "organization_customer_release",
+        "renew_account_token",
+    } <= tools
     assert accounts.structured_content == {"accounts": []}
     assert isinstance(container.preferences_store(), JsonPreferencesStore)
     client_ = container.gandi_client()

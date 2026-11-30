@@ -14,12 +14,15 @@ from gandi_mcp.accounts.exceptions import (
     DuplicateAccountError,
     InvalidAccountNameError,
     InvalidOrganizationIdError,
+    InvalidTokenExpiryError,
     NoAccountError,
     ReadOnlyAccountError,
     TokenRejectedError,
+    TokenRenewalError,
     UnknownOrganizationError,
     WritesNotConfirmedError,
 )
+from gandi_mcp.billing.exceptions import InvalidBillingInputError
 from gandi_mcp.certificates.exceptions import (
     CertificateNotRenewableError,
     CertificateNotReplaceableError,
@@ -79,6 +82,7 @@ from gandi_mcp.mail.exceptions import (
 from gandi_mcp.operations.endpoint.exceptions import InvalidEndpointArgumentsError
 from gandi_mcp.operations.exceptions import DryRunRejectedError, PriceChangedError
 from gandi_mcp.operations.livedns.exceptions import SnapshotFailedError, TooManyRecordsError
+from gandi_mcp.operations.organization.exceptions import OrganizationDeletionConflictError
 from gandi_mcp.preferences.exceptions import PreferencesError
 from gandi_mcp.quotes.exceptions import (
     AmbiguousPriceError,
@@ -121,6 +125,10 @@ PERMISSION = N_(
 NOT_FOUND = N_("Gandi did not find this resource.")
 INVALID_DATA = N_("Gandi refused the submitted data.")
 CONFLICT = N_("The operation conflicts with the current state of the resource at Gandi.")
+DELETION_CONFLICT = N_(
+    "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+)
+RENEWAL_FAILED = N_("Gandi could not verify the renewed token. The saved token was kept.")
 RATE_LIMIT = N_("Too many requests were sent to Gandi: wait a minute, then try again.")
 UNAVAILABLE = N_("Gandi cannot be reached right now: try again later.")
 UNEXPECTED_ANSWER = N_("Gandi answered in an unexpected way: try again later, or report it.")
@@ -271,6 +279,7 @@ MESSAGES: Mapping[type[Exception], Message] = {
     GandiNotFoundError: NOT_FOUND,
     GandiValidationError: INVALID_DATA,
     GandiConflictError: CONFLICT,
+    OrganizationDeletionConflictError: DELETION_CONFLICT,
     GandiRateLimitError: RATE_LIMIT,
     GandiUnavailableError: UNAVAILABLE,
     GandiError: UNEXPECTED_ANSWER,
@@ -285,9 +294,12 @@ MESSAGES: Mapping[type[Exception], Message] = {
     TokenEntryError: TOKEN_ENTRY,
     InvalidDomainNameError: INVALID_DOMAIN_NAME,
     InvalidOrganizationIdError: INVALID_ORGANIZATION,
+    InvalidTokenExpiryError: INVALID_INPUT,
+    TokenRenewalError: RENEWAL_FAILED,
     UnknownOrganizationError: UNKNOWN_ORGANIZATION,
     InvalidDomainInputError: INVALID_INPUT,
     InvalidEndpointArgumentsError: INVALID_INPUT,
+    InvalidBillingInputError: INVALID_INPUT,
     SnapshotFailedError: SNAPSHOT_FAILED,
     TooManyRecordsError: TOO_MANY_RECORDS,
     InvalidRecordError: INVALID_RECORD,

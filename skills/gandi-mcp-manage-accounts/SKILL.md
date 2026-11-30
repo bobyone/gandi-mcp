@@ -41,3 +41,9 @@ or their browser) where they type it.
 7. If a tool fails, relay its message: it says what happened and how to fix
    it. For keyring or browser problems, use the `gandi-mcp-troubleshoot`
    skill.
+
+To renew a token that is still valid, call `renew_account_token` and have the
+user confirm. An optional `expires_at` is an ISO 8601 timestamp with timezone.
+If confirmation is pending, resume with the same arguments and returned
+`confirmation_id` after the user answers. Remind the user to delete the old
+token in the Gandi administration once the replacement works.

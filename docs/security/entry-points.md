@@ -41,6 +41,16 @@ unless asked), through `operations/text_file_exporter.py` `TextFileExporter.expo
 
 | Entry point | Caller | Control |
 | --- | --- | --- |
+| `billing_summary` | model | `BillingTools.billing_summary`; `OperationExecutor.run` |
+| `billing_prices` | model | `BillingTools.billing_prices`; `ProductType`; `catalogue_names`; `OperationExecutor.run` |
+| `user_identity` | model | `OrganizationResourceTools.user_identity`; `OrganizationRedactor.filter` |
+| `organization_details` | model | `OrganizationResourceTools.organization_details`; `OrganizationRedactor.filter` |
+| `organization_customers` | model | `OrganizationResourceTools.organization_customers`; `OrganizationRedactor.filter` |
+| `organization_customer` | model | `OrganizationResourceTools.organization_customer`; `OrganizationRedactor.filter` |
+| `organization_delete` | model | `OrganizationRemoval.prepare`; `OperationExecutor.run` |
+| `organization_customer_delete` | model | `OrganizationRemoval.prepare`; `OperationExecutor.run` |
+| `organization_customer_release` | model | `OrganizationRemoval.prepare`; `OperationExecutor.run` |
+| `renew_account_token` | model | `AccountsTools.renew_account_token`; `AccountService.renew_token` |
 | `domain_*` read tools (22) | model, App | `OperationExecutor.run`; filters in `EndpointToolRunner.read` |
 | `domain_*` write tools, not confirmed (16) | model, App | `OperationExecutor.run` (read-only refusal); `EndpointToolRunner.write` |
 | `domain_*` destructive tools (17) | model, App | `OperationExecutor.run` (confirmation bound to operation, parameters, account and environment) |
@@ -114,3 +124,13 @@ unless asked), through `operations/text_file_exporter.py` `TextFileExporter.expo
 | App-only tools cannot be called outside the MCP App. | `test_accounts_app_tools.py::test_app_tools_are_refused_without_mcp_apps`, `test_livedns_app_tools.py::test_the_records_reader_is_refused_without_mcp_apps`, `test_mail_read_tools.py::test_the_app_tools_show_the_addresses_to_the_app_only`, `tests/protocol/tools/mail/test_mail_write_tools.py::test_a_password_is_typed_on_the_page_or_given_by_the_app_only` |
 | A local page answers only its single-use code, from the user's browser. | `tests/local_pages/starlette/test_starlette_local_page_server.py::test_untrusted_requests_are_refused`, `::test_unknown_and_expired_pages`, `::test_confirmation_is_answered_once` |
 | Untrusted Gandi data shown on a local page cannot inject markup. | `test_starlette_local_page_server.py::test_confirmation_page_escapes_untrusted_data` |
+
+### Billing, Organization and token renewal
+
+| Guarantee | Tests that try to break it |
+| --- | --- |
+| A read-only account can read its own billing summary and prices. Gandi controls access to another organization's billing summary. | `tests/protocol/tools/billing/test_billing_tools.py::test_read_only_account_can_read_its_billing_and_gandi_controls_other_access`, `::test_read_only_account_can_read_prices_with_filters` |
+| User identity exposes only the sharing identifier, user name and language. Organization and customer results expose only the public fields allowed by `OrganizationRedactor.filter`. Organization API errors omit upstream free text. | `tests/protocol/tools/organizations/test_organization_resource_tools.py::test_account_can_read_minimized_identity_and_organizations`, `::test_deletion_waits_for_confirmation_and_explains_a_gandi_conflict`, `tests/protocol/tools/test_organization_tools.py::test_list_organizations_filters_and_sorts_public_fields`, `tests/content/test_organization_redactor.py::test_personal_names_in_orgname_are_withheld`, `::test_nested_and_mistyped_fields_cannot_expose_private_data` |
+| Deleting an organization, deleting a customer and releasing a customer require a writable account and confirmation for that target on the local page. | `tests/protocol/tools/organizations/test_organization_resource_tools.py::test_read_only_account_cannot_remove_organizations_or_customers`, `::test_deletion_waits_for_confirmation_and_explains_a_gandi_conflict`, `::test_customer_release_requires_confirmation_of_the_target`, `::test_removal_confirmation_cannot_be_reused_for_another_target` |
+| Renewal accepts writable and read-only accounts and runs only after confirmation of the account and its valid expiry, when provided. The result gives the expiry and next step without exposing either token. | `tests/protocol/tools/test_accounts_tools.py::test_token_renewal_waits_for_confirmation_and_hides_tokens`, `::test_invalid_token_expiry_is_refused_before_confirmation`, `::test_renewal_confirmation_is_bound_to_its_account_and_expiry` |
+| Renewal replaces the saved token only after Gandi verifies the same sharing identifier. | `tests/accounts/test_token_renewal.py::test_renewal_keeps_the_previous_token_until_identity_matches` |

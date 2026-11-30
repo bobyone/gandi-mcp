@@ -960,3 +960,40 @@ msgstr "{label}: endatai maximalmain {max_length} caracters, senza caracters da 
 msgid "{price}, paid by the organization {organization}"
 msgstr "{price}, pajà da l'organisaziun {organization}"
 
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account}"
+msgstr "renovar il Personal Access Token dal conto {account}"
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account} until {expires_at}"
+msgstr "renovar il Personal Access Token dal conto {account} fin ils {expires_at}"
+
+# needs-review
+msgid "The previous token remains valid. Delete it in the Gandi administration."
+msgstr "Il token precedent resta valaivel. Stizzai el en l’administraziun da Gandi."
+
+# needs-review
+msgid "Gandi could not verify the renewed token. The saved token was kept."
+msgstr "Gandi n’ha betg pudì verifitgar il token renovà. Il token memorisà è vegnì mantegnì."
+
+# needs-review
+#, python-brace-format
+msgid "delete the organization {target}"
+msgstr "stizzar l’organisaziun {target}"
+
+# needs-review
+#, python-brace-format
+msgid "delete the customer {target} from reseller {organization}"
+msgstr "stizzar il client {target} dal revendider {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "release the customer {target} from reseller {organization}"
+msgstr "liberar il client {target} dal revendider {organization}"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi ha refusà da stizzar. Controllai avant d’empruvar danovamain sch’i dat anc products u daners pajads ordavant."

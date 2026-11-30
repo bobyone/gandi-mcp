@@ -55,3 +55,7 @@ To exercise rights:
   directly; the software keeps no other copy.
 
 Never present these answers as legal advice.
+
+For billing and organization results, explain the minimized set of model-visible
+fields in processing P6. A renewed token is verified with Gandi and written
+directly to the OS keyring, as described in P2.

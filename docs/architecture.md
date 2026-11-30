@@ -1146,3 +1146,23 @@ implements both page ports and uses the longest of the two page timeouts.
 | `ui/scripts/third-party-notices.mjs` | Writes `THIRD_PARTY_NOTICES.md` next to `app.html` at build time. |
 | `scripts/check_dco.py` | Checks the `Signed-off-by` trailers of every commit of a range, merges included. |
 | `tools/assistant_guard/` | PreToolUse hook shared by Claude Code and Codex: `policy.py` (client-independent rules), `adapters.py` (one adapter per client), `hook.py` (entry point), `codex_profile.py` (Codex sandbox rules and test samples derived from the policy). |
+
+## Billing and Organization
+
+`BillingTools` uses the Billing endpoint catalogue and the shared
+`EndpointToolRunner`. The catalogue accepts the nine documented product types,
+bounded product and process names, and optional currency, country, extension and
+duration filters. Its page starts at 1 and defaults to 100 items. The billing
+summary defaults to the account's own organization.
+
+`OrganizationResourceTools` uses a runner wired in `container.py` with the
+`OrganizationRedactor`, secret filter and long text filter. Organization and
+customer removals are prepared by `OrganizationRemoval`, which reads the target
+name for the local confirmation page. `OrganizationService` continues to manage
+the paying organization preference.
+
+`AccountService` receives the `TokenIssuer` abstraction. `GandiTokenIssuer`
+renews in the configured account environment, with an optional expiry. The
+account service verifies the old and renewed tokens and updates the same keyring
+entry while holding the preferences transaction. See [ADR 27](decisions/0027-token-renewal.md)
+and [ADR 28](decisions/0028-organization-result-minimization.md).

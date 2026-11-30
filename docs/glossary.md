@@ -13,6 +13,19 @@ in the UI says "not displayed".
 
 | Term | Definition | Code identifier | UI label |
 | --- | --- | --- | --- |
+| Billing summary | The annual balance, outstanding amount and prepaid account of an account or an organization. | `billing_summary` | not displayed |
+| Prepaid account | Money paid to Gandi in advance to pay orders, with a warning threshold. | `prepaid_account` | not displayed |
+| Outstanding amount | The amount of orders paid by terms and yet to be invoiced. | `outstanding_amount` | not displayed |
+| Price catalogue | Gandi's published prices by product type, product, billing process and duration band. | `price_catalogue` | not displayed |
+| Product type | The family of a Gandi product, such as a domain, mailbox or certificate. | `product_type` | not displayed |
+| Billing process | A priced operation of a product, such as creation, renewal or transfer. | `billing_process` | not displayed |
+| User identity | The Gandi user behind a token, identified by a sharing identifier and user name. | `user_identity` | not displayed |
+| Organization type | A type of organization: individual, company, association or public body. | `organization_type` | not displayed |
+| Organization details | Names and contact details associated with an organization, including tax identifiers. | `organization_details` | not displayed |
+| Reseller | An organization whose products belong to its customers. | `reseller` | not displayed |
+| Customer | An organization managed by a reseller. | `customer` | not displayed |
+| Release | Freeing a customer from its reseller. | `release` | not displayed |
+| Token renewal | Issuing a new Personal Access Token with the same rights and saving it in the keyring. | `token_renewal` | not displayed |
 | Gandi | The registrar and hosting provider whose public API v5 this project uses. | `gandi` | Gandi (never translated) |
 | Gandi API | The Gandi public HTTP API, version 5. | `gandi_api` | not displayed |
 | Sandbox | The Gandi test environment, where operations have no real effect nor cost; it has its own accounts and tokens. | `sandbox` | Sandbox (`environment.sandbox`) |

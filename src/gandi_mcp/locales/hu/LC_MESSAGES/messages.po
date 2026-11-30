@@ -934,3 +934,40 @@ msgstr "{label}: legfeljebb {max_length} karaktert adjon meg, vezérlőkaraktere
 msgid "{price}, paid by the organization {organization}"
 msgstr "{price}, fizeti: {organization} szervezet"
 
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account}"
+msgstr "a(z) {account} fiók Personal Access Token megújítása"
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account} until {expires_at}"
+msgstr "a(z) {account} fiók Personal Access Token megújítása eddig: {expires_at}"
+
+# needs-review
+msgid "The previous token remains valid. Delete it in the Gandi administration."
+msgstr "A korábbi token érvényben marad. Törölje a Gandi adminisztrációs felületén."
+
+# needs-review
+msgid "Gandi could not verify the renewed token. The saved token was kept."
+msgstr "A Gandi nem tudta ellenőrizni a megújított tokent. A mentett token megmaradt."
+
+# needs-review
+#, python-brace-format
+msgid "delete the organization {target}"
+msgstr "a(z) {target} szervezet törlése"
+
+# needs-review
+#, python-brace-format
+msgid "delete the customer {target} from reseller {organization}"
+msgstr "a(z) {organization} viszonteladó {target} ügyfelének törlése"
+
+# needs-review
+#, python-brace-format
+msgid "release the customer {target} from reseller {organization}"
+msgstr "a(z) {target} ügyfél leválasztása a(z) {organization} viszonteladóról"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "A Gandi elutasította a törlést. Újrapróbálkozás előtt ellenőrizze, maradt-e termék vagy előre fizetett egyenleg."

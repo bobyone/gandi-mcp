@@ -948,3 +948,40 @@ msgstr "{label}: gitt héchstens {max_length} Zeechen an, ouni Kontrollzeechen."
 msgid "{price}, paid by the organization {organization}"
 msgstr "{price}, bezuelt vun der Organisatioun {organization}"
 
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account}"
+msgstr "de Personal Access Token vum Kont {account} erneieren"
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account} until {expires_at}"
+msgstr "de Personal Access Token vum Kont {account} erneieren bis den {expires_at}"
+
+# needs-review
+msgid "The previous token remains valid. Delete it in the Gandi administration."
+msgstr "De viregten Token bleift gëlteg. Läscht en am Gandi-Administratiounspanel."
+
+# needs-review
+msgid "Gandi could not verify the renewed token. The saved token was kept."
+msgstr "Gandi konnt den erneierten Token net verifizéieren. De gespäicherten Token gouf bäibehalen."
+
+# needs-review
+#, python-brace-format
+msgid "delete the organization {target}"
+msgstr "d’Organisatioun {target} läschen"
+
+# needs-review
+#, python-brace-format
+msgid "delete the customer {target} from reseller {organization}"
+msgstr "de Client {target} vum Weiderverkeefer {organization} läschen"
+
+# needs-review
+#, python-brace-format
+msgid "release the customer {target} from reseller {organization}"
+msgstr "de Client {target} vum Weiderverkeefer {organization} trennen"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi huet d’Läsche refuséiert. Kuckt virun engem neie Versuch no, ob nach Produiten oder virausbezuelt Guthaben do sinn."

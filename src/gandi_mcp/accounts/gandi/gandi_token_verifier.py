@@ -12,9 +12,9 @@ from gandi_mcp.gandi.exceptions import (
     GandiUnexpectedResponseError,
 )
 from gandi_mcp.gandi.gandi_client import GandiClient
+from gandi_mcp.operations.organization.organization_endpoints import USER_INFO_PATH
 from gandi_mcp.secrets.personal_access_token import PersonalAccessToken
 
-USER_INFO_PATH = ("organization", "user-info")
 OK = 200
 MAX_FIELD_LENGTH = 200
 
@@ -44,4 +44,9 @@ class GandiTokenVerifier(TokenVerifier):
         username = _bounded(data.get("username")) if isinstance(data, dict) else None
         if not isinstance(data, dict) or username is None:
             raise GandiUnexpectedResponseError("Gandi returned no user name for the token")
-        return AccountIdentity(username, _bounded(data.get("name")))
+        identifier = data.get("id")
+        return AccountIdentity(
+            username,
+            _bounded(data.get("name")),
+            identifier if isinstance(identifier, str) else None,
+        )

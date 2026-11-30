@@ -3,6 +3,7 @@
 """Model tools managing the accounts; none of them ever receives or returns a token."""
 
 from collections.abc import Awaitable, Callable
+from datetime import UTC, datetime
 from typing import Annotated, Any, Literal
 
 from mcp.server import MCPServer
@@ -14,7 +15,7 @@ from gandi_mcp.accounts.account_name import AccountName
 from gandi_mcp.accounts.account_service import AccountService
 from gandi_mcp.accounts.account_summary import AccountSummary
 from gandi_mcp.accounts.environment import Environment
-from gandi_mcp.accounts.exceptions import DuplicateAccountError
+from gandi_mcp.accounts.exceptions import DuplicateAccountError, InvalidTokenExpiryError
 from gandi_mcp.confirmation.confirmation_context import ConfirmationContext
 from gandi_mcp.confirmation.confirmation_decision import ConfirmationDecision
 from gandi_mcp.confirmation.confirmation_request import ConfirmationRequest
@@ -31,6 +32,9 @@ from gandi_mcp.token_entry.token_entry_target import TokenEntryTarget, TokenPurp
 
 REMOVE_ACCOUNT = N_("remove the account {account} and its token from this computer")
 ALLOW_WRITES = N_("allow write operations on the account {account}")
+RENEW_TOKEN = N_("renew the Personal Access Token of {account}")
+RENEW_TOKEN_UNTIL = N_("renew the Personal Access Token of {account} until {expires_at}")
+REVOKE_OLD_TOKEN = N_("The previous token remains valid. Delete it in the Gandi administration.")
 
 AccountNameParameter = Annotated[
     str, Field(description="Account name: 1 to 40 letters, digits, hyphens or single spaces.")
@@ -141,6 +145,20 @@ class AccountsTools(ToolModule):
             annotations=local_write.model_copy(update={"open_world_hint": True}),
         )
         server.add_tool(
+            self.renew_account_token,
+            name="renew_account_token",
+            title="Renew a Gandi Personal Access Token",
+            description="Save a new Personal Access Token from Gandi with the same rights. "
+            "Needs the user's confirmation, including on a read-only account. If it is pending, "
+            "call again with the same arguments and the returned confirmation_id.",
+            annotations=ToolAnnotations(
+                read_only_hint=False,
+                destructive_hint=True,
+                idempotent_hint=False,
+                open_world_hint=True,
+            ),
+        )
+        server.add_tool(
             self.change_account_environment,
             name="change_account_environment",
             title="Change the environment of a Gandi account",
@@ -231,6 +249,60 @@ class AccountsTools(ToolModule):
             return await self._open_token_entry(target, ctx)
 
         return await self._guard(run)
+
+    async def renew_account_token(
+        self,
+        ctx: Context[Any, Any],
+        name: AccountNameParameter,
+        expires_at: Annotated[
+            str | None,
+            Field(max_length=40, description="Optional ISO 8601 timestamp with timezone."),
+        ] = None,
+        confirmation_id: ConfirmationParameter = None,
+    ) -> dict[str, Any]:
+        """Renew the token once the user confirmed the account and expiry."""
+
+        async def run() -> dict[str, Any]:
+            account = await self._accounts.resolve(AccountName(name))
+            expiry = None
+            if expires_at is not None:
+                try:
+                    expiry = datetime.fromisoformat(expires_at)
+                except ValueError:
+                    raise InvalidTokenExpiryError("invalid expiry timestamp") from None
+                if expiry.tzinfo is None or expiry <= datetime.now(UTC):
+                    raise InvalidTokenExpiryError(
+                        "expiry must be in the future and have a timezone"
+                    )
+                expiry = expiry.astimezone(UTC)
+            display_expiry = expiry.isoformat() if expiry is not None else ""
+            description = (
+                LocalizedText(
+                    RENEW_TOKEN_UNTIL, {"account": str(account.name), "expires_at": display_expiry}
+                )
+                if expiry is not None
+                else LocalizedText(RENEW_TOKEN, {"account": str(account.name)})
+            )
+            request = ConfirmationRequest(
+                f"accounts.renew:{account.reference.fingerprint()}:{display_expiry}",
+                OperationCategory.DESTRUCTIVE,
+                description,
+                account.name,
+                account.environment,
+            )
+            decision = await self._confirmation.confirm(request, self.context(ctx), confirmation_id)
+            if not decision.accepted:
+                return pending(decision)
+            renewed_until = await self._accounts.renew_token(
+                account.name, expiry, account.reference
+            )
+            return {
+                "status": "renewed",
+                "expires_at": renewed_until.isoformat(),
+                "next_step": self._translator.translate(REVOKE_OLD_TOKEN),
+            }
+
+        return await self.guard(run)
 
     async def change_account_environment(
         self,

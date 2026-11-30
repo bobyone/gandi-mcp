@@ -104,3 +104,7 @@ description: Diagnose gandi-mcp problems (server not starting or not connected, 
 9. Logs contain no token nor personal data by design. Still check a log line
    before quoting it in an issue.
 10. If the problem persists, use the `gandi-mcp-report-issue` skill.
+
+If token renewal fails, check the account and environment and whether Gandi can
+verify the current token. If Gandi returns no renewed token, the saved token
+is kept. Use the account management skill to replace a token that has expired.

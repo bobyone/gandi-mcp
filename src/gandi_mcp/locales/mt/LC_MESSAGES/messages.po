@@ -977,3 +977,40 @@ msgstr "{label}: daħħal mhux aktar minn {max_length} karattru, mingħajr karat
 msgid "{price}, paid by the organization {organization}"
 msgstr "{price}, imħallas mill-organizzazzjoni {organization}"
 
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account}"
+msgstr "ġedded il-Personal Access Token ta’ {account}"
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account} until {expires_at}"
+msgstr "ġedded il-Personal Access Token ta’ {account} sa {expires_at}"
+
+# needs-review
+msgid "The previous token remains valid. Delete it in the Gandi administration."
+msgstr "It-token preċedenti għadu validu. Ħassru fil-pannell ta’ amministrazzjoni ta’ Gandi."
+
+# needs-review
+msgid "Gandi could not verify the renewed token. The saved token was kept."
+msgstr "Gandi ma setgħetx tivverifika t-token imġedded. It-token salvat inżamm."
+
+# needs-review
+#, python-brace-format
+msgid "delete the organization {target}"
+msgstr "ħassar l-organizzazzjoni {target}"
+
+# needs-review
+#, python-brace-format
+msgid "delete the customer {target} from reseller {organization}"
+msgstr "ħassar il-klijent {target} tal-bejjiegħ mill-ġdid {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "release the customer {target} from reseller {organization}"
+msgstr "issepara l-klijent {target} mill-bejjiegħ mill-ġdid {organization}"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi rrifjuta t-tħassir. Iċċekkja jekk għadx hemm prodotti jew fondi mħallsa bil-quddiem qabel terġa’ tipprova."

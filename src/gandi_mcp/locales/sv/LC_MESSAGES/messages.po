@@ -922,3 +922,40 @@ msgstr "{label}: ange högst {max_length} tecken, utan styrtecken."
 msgid "{price}, paid by the organization {organization}"
 msgstr "{price}, betalas av organisationen {organization}"
 
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account}"
+msgstr "förnya Personal Access Token för {account}"
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account} until {expires_at}"
+msgstr "förnya Personal Access Token för {account} till {expires_at}"
+
+# needs-review
+msgid "The previous token remains valid. Delete it in the Gandi administration."
+msgstr "Den tidigare token är fortfarande giltig. Ta bort den i Gandis administration."
+
+# needs-review
+msgid "Gandi could not verify the renewed token. The saved token was kept."
+msgstr "Gandi kunde inte verifiera den förnyade token. Den sparade token behölls."
+
+# needs-review
+#, python-brace-format
+msgid "delete the organization {target}"
+msgstr "ta bort organisationen {target}"
+
+# needs-review
+#, python-brace-format
+msgid "delete the customer {target} from reseller {organization}"
+msgstr "ta bort kunden {target} hos återförsäljaren {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "release the customer {target} from reseller {organization}"
+msgstr "frikoppla kunden {target} från återförsäljaren {organization}"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi nekade raderingen. Kontrollera om det finns produkter eller förbetalda medel kvar innan du försöker igen."

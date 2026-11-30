@@ -946,3 +946,40 @@ msgstr "{label}: introduïu com a màxim {max_length} caràcters, sense caràcte
 msgid "{price}, paid by the organization {organization}"
 msgstr "{price}, pagat per l'organització {organization}"
 
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account}"
+msgstr "renovar el Personal Access Token de {account}"
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account} until {expires_at}"
+msgstr "renovar el Personal Access Token de {account} fins al {expires_at}"
+
+# needs-review
+msgid "The previous token remains valid. Delete it in the Gandi administration."
+msgstr "El testimoni anterior continua sent vàlid. Suprimiu-lo a l’administració de Gandi."
+
+# needs-review
+msgid "Gandi could not verify the renewed token. The saved token was kept."
+msgstr "Gandi no ha pogut verificar el testimoni renovat. S’ha conservat el testimoni desat."
+
+# needs-review
+#, python-brace-format
+msgid "delete the organization {target}"
+msgstr "suprimir l’organització {target}"
+
+# needs-review
+#, python-brace-format
+msgid "delete the customer {target} from reseller {organization}"
+msgstr "suprimir el client {target} del revenedor {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "release the customer {target} from reseller {organization}"
+msgstr "alliberar el client {target} del revenedor {organization}"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi ha rebutjat la supressió. Comproveu si queden productes o fons prepagats abans de tornar-ho a provar."

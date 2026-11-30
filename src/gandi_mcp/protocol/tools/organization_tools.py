@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Model tools listing the organizations of an account and choosing the paying one."""
 
-from typing import Annotated, Any
+from typing import Annotated, Any, Literal
 
 from mcp.server import MCPServer
 from mcp_types import ToolAnnotations
@@ -11,6 +11,7 @@ from pydantic import Field
 from gandi_mcp.accounts.account_name import AccountName
 from gandi_mcp.accounts.organization_id import OrganizationId
 from gandi_mcp.accounts.organization_service import OrganizationService
+from gandi_mcp.organizations.organization_type import OrganizationType
 from gandi_mcp.protocol.tool_module import ToolModule
 from gandi_mcp.protocol.tools.accounts_tools import AccountsTools, summary
 from gandi_mcp.protocol.untrusted_result_presenter import UNTRUSTED_NOTICE
@@ -53,16 +54,28 @@ class OrganizationTools(ToolModule):
             ),
         )
 
-    async def list_organizations(self, account: AccountParameter = None) -> dict[str, Any]:
+    async def list_organizations(
+        self,
+        account: AccountParameter = None,
+        name: Annotated[str | None, Field(min_length=1, max_length=100)] = None,
+        organization_type: OrganizationType | None = None,
+        sort: Literal["name", "type", "id"] | None = None,
+    ) -> dict[str, Any]:
         """List the organizations of an account."""
 
         async def run() -> dict[str, Any]:
             found = await self._organizations.organizations(_name(account))
+            entries = [
+                {"id": str(item.id), "name": item.name, "type": item.type}
+                for item in found
+                if (name is None or item.name.casefold() == name.casefold())
+                and (organization_type is None or item.type == organization_type)
+            ]
+            if sort is not None:
+                entries.sort(key=lambda entry: entry[sort].casefold())
             return {
                 "notice": UNTRUSTED_NOTICE,
-                "untrusted_data": [
-                    {"id": str(item.id), "name": item.name, "type": item.type} for item in found
-                ],
+                "untrusted_data": entries,
             }
 
         return await self._accounts.guard(run)

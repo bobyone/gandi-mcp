@@ -41,6 +41,11 @@ The software runs on the user's computer. Its authors receive no data.
 | Retention | Account settings and token: until the user removes the account in the software (the token may expire earlier at Gandi). Token entry sessions and pending confirmations: in memory only, at most `token_entry.timeout_seconds` (default 10 minutes) and `confirmation.timeout_seconds` (default 5 minutes). |
 | Security measures | The token is kept in the operating system keyring only, never in a file nor in logs, and never passes through the model: it is entered in the MCP App UI through an app-only tool, or on a local page served on `127.0.0.1` only, protected by a single-use code and shown through URL elicitation or the browser, never through the model. Account settings are kept in a local preferences file without any secret, written atomically. |
 
+During confirmed token renewal, Gandi issues a token with the same rights. The
+software checks the sharing identifier with both tokens and writes the replacement
+directly to the same keyring entry. The tool returns only its expiry and a reminder
+to delete the previous token in Gandi.
+
 For a pending order confirmation, the server holds a keyed fingerprint of the
 token used for the quote in memory with the confirmation. The key is randomly
 generated and held in server memory. Neither is sent to a recipient or logged.
@@ -86,3 +91,17 @@ generated and held in server memory. Neither is sent to a recipient or logged.
 | Transfers outside the EU | Certificate data: none by the software (Gandi works with certificate authorities, see its own policy). Non-personal attributes: depending on the LLM provider, as in P1. |
 | Retention | The software stores no certificate data: it fetches it on demand. The certificates downloaded at the user's request are kept in the work directory until the user deletes them (P3). |
 | Security measures | `CertificateRedactor` hides the contacts and withholds the PEM texts of every result shown to the model, at any depth; the CSR is read from the work directory only (bounded, checked format); downloads are checked against the work directory before writing and replace no file unless asked; logs hold no contact nor PEM text. |
+
+## P6. Organizations and billing
+
+| Field | Description |
+| --- | --- |
+| Controller | [Same as P1] |
+| Purpose | Read financial balances and prices, identify the Gandi user, and manage organizations and reseller customers. |
+| Legal basis | [Same as P1] |
+| Data subjects | The user and organization and customer contacts. |
+| Data categories | User identity, organization and customer details, billing balances and price catalogue. |
+| Recipients | Gandi SAS. The LLM provider receives billing results and the minimized identity, organization and customer fields. |
+| Transfers outside the EU | Minimized tool results: depending on the LLM provider, as in P1. |
+| Retention | Fetched on demand and kept in memory for the tool call or pending confirmation. LLM retention follows P1. |
+| Security measures | An allowlist limits model results. Gandi error details are removed. Deletions and releases require confirmation through a private local page. |

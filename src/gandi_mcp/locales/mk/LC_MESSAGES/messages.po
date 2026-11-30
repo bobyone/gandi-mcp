@@ -944,3 +944,40 @@ msgstr "{label}: внесете најмногу {max_length} знаци, без
 msgid "{price}, paid by the organization {organization}"
 msgstr "{price}, плаќа организацијата {organization}"
 
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account}"
+msgstr "обнови го Personal Access Token на {account}"
+
+# needs-review
+#, python-brace-format
+msgid "renew the Personal Access Token of {account} until {expires_at}"
+msgstr "обнови го Personal Access Token на {account} до {expires_at}"
+
+# needs-review
+msgid "The previous token remains valid. Delete it in the Gandi administration."
+msgstr "Претходниот токен останува важечки. Избришете го во панелот за администрација на Gandi."
+
+# needs-review
+msgid "Gandi could not verify the renewed token. The saved token was kept."
+msgstr "Gandi не можеше да го потврди обновениот токен. Зачуваниот токен е задржан."
+
+# needs-review
+#, python-brace-format
+msgid "delete the organization {target}"
+msgstr "избриши ја организацијата {target}"
+
+# needs-review
+#, python-brace-format
+msgid "delete the customer {target} from reseller {organization}"
+msgstr "избриши го клиентот {target} на препродавачот {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "release the customer {target} from reseller {organization}"
+msgstr "ослободи го клиентот {target} од препродавачот {organization}"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi го одби бришењето. Проверете дали има преостанати производи или однапред уплатени средства пред да се обидете повторно."
