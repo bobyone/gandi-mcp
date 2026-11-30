@@ -790,3 +790,82 @@ msgstr ""
 
 msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
 msgstr ""
+
+msgid "First name"
+msgstr ""
+
+msgid "Last name"
+msgstr ""
+
+msgid "Organization name"
+msgstr ""
+
+msgid "Legal name"
+msgstr ""
+
+msgid "Email address"
+msgstr ""
+
+msgid "Phone number (+33.123456789)"
+msgstr ""
+
+msgid "Fax number (+33.123456789)"
+msgstr ""
+
+msgid "Street address"
+msgstr ""
+
+msgid "Additional address information"
+msgstr ""
+
+msgid "City"
+msgstr ""
+
+msgid "Postal code"
+msgstr ""
+
+msgid "State or province code (e.g. FR-IDF)"
+msgstr ""
+
+msgid "VAT number"
+msgstr ""
+
+msgid "Billing reference"
+msgstr ""
+
+msgid "SIREN"
+msgstr ""
+
+#, python-brace-format
+msgid "create an organization ({settings})"
+msgstr ""
+
+#, python-brace-format
+msgid "update organization {organization} ({settings})"
+msgstr ""
+
+#, python-brace-format
+msgid "create a customer of reseller {organization} ({settings})"
+msgstr ""
+
+#, python-brace-format
+msgid "update customer {customer} of reseller {organization} ({settings})"
+msgstr ""
+
+#, python-brace-format
+msgid "update the details of organization {organization}"
+msgstr ""
+
+#, python-brace-format
+msgid "update the details of customer {customer} of reseller {organization}"
+msgstr ""
+
+#, python-brace-format
+msgid "Check the format of {label}."
+msgstr ""
+
+msgid "Enter at least one detail to change."
+msgstr ""
+
+msgid "Enter an email address before applying it to domain owners."
+msgstr ""

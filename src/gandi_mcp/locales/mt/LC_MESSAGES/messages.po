@@ -1014,3 +1014,106 @@ msgstr "issepara l-klijent {target} mill-bejjiegħ mill-ġdid {organization}"
 # needs-review
 msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
 msgstr "Gandi rrifjuta t-tħassir. Iċċekkja jekk għadx hemm prodotti jew fondi mħallsa bil-quddiem qabel terġa’ tipprova."
+
+# needs-review
+msgid "First name"
+msgstr "Isem"
+
+# needs-review
+msgid "Last name"
+msgstr "Kunjom"
+
+# needs-review
+msgid "Organization name"
+msgstr "Isem l-organizzazzjoni"
+
+# needs-review
+msgid "Legal name"
+msgstr "Isem legali"
+
+# needs-review
+msgid "Email address"
+msgstr "Indirizz tal-email"
+
+# needs-review
+msgid "Phone number (+33.123456789)"
+msgstr "Numru tat-telefown (+33.123456789)"
+
+# needs-review
+msgid "Fax number (+33.123456789)"
+msgstr "Numru tal-faks (+33.123456789)"
+
+# needs-review
+msgid "Street address"
+msgstr "Triq u numru"
+
+# needs-review
+msgid "Additional address information"
+msgstr "Dettalji addizzjonali tal-indirizz"
+
+# needs-review
+msgid "City"
+msgstr "Belt"
+
+# needs-review
+msgid "Postal code"
+msgstr "Kodiċi postali"
+
+# needs-review
+msgid "State or province code (e.g. FR-IDF)"
+msgstr "Kodiċi tar-reġjun jew tal-provinċja (FR-IDF)"
+
+# needs-review
+msgid "VAT number"
+msgstr "Numru tal-VAT"
+
+# needs-review
+msgid "Billing reference"
+msgstr "Referenza tal-fattura"
+
+# needs-review
+msgid "SIREN"
+msgstr "SIREN"
+
+# needs-review
+#, python-brace-format
+msgid "create an organization ({settings})"
+msgstr "oħloq organizzazzjoni ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update organization {organization} ({settings})"
+msgstr "aġġorna l-organizzazzjoni {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "create a customer of reseller {organization} ({settings})"
+msgstr "oħloq klijent tal-bejjiegħ mill-ġdid {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update customer {customer} of reseller {organization} ({settings})"
+msgstr "aġġorna l-klijent {customer} tal-bejjiegħ mill-ġdid {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of organization {organization}"
+msgstr "aġġorna l-organizzazzjoni {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of customer {customer} of reseller {organization}"
+msgstr "aġġorna l-klijent {customer} tal-bejjiegħ mill-ġdid {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "Check the format of {label}."
+msgstr "Iċċekkja l-format tal-qasam “{label}”."
+
+# needs-review
+msgid "Enter at least one detail to change."
+msgstr "Daħħal mill-inqas dettall wieħed x’tibdel."
+
+# needs-review
+msgid "Enter an email address before applying it to domain owners."
+msgstr "Daħħal indirizz tal-email qabel tapplikah għas-sidien tad-dominji."

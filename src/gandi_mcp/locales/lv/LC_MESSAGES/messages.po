@@ -966,3 +966,106 @@ msgstr "atbrīvot klientu {target} no tālākpārdevēja {organization}"
 # needs-review
 msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
 msgstr "Gandi noraidīja dzēšanu. Pirms mēģināt vēlreiz, pārbaudiet, vai nav atlikušu produktu vai priekšapmaksas līdzekļu."
+
+# needs-review
+msgid "First name"
+msgstr "Vārds"
+
+# needs-review
+msgid "Last name"
+msgstr "Uzvārds"
+
+# needs-review
+msgid "Organization name"
+msgstr "Organizācijas nosaukums"
+
+# needs-review
+msgid "Legal name"
+msgstr "Juridiskais nosaukums"
+
+# needs-review
+msgid "Email address"
+msgstr "E-pasta adrese"
+
+# needs-review
+msgid "Phone number (+33.123456789)"
+msgstr "Tālruņa numurs (+33.123456789)"
+
+# needs-review
+msgid "Fax number (+33.123456789)"
+msgstr "Faksa numurs (+33.123456789)"
+
+# needs-review
+msgid "Street address"
+msgstr "Iela un mājas numurs"
+
+# needs-review
+msgid "Additional address information"
+msgstr "Papildu adreses informācija"
+
+# needs-review
+msgid "City"
+msgstr "Pilsēta"
+
+# needs-review
+msgid "Postal code"
+msgstr "Pasta indekss"
+
+# needs-review
+msgid "State or province code (e.g. FR-IDF)"
+msgstr "Reģiona vai provinces kods (FR-IDF)"
+
+# needs-review
+msgid "VAT number"
+msgstr "PVN numurs"
+
+# needs-review
+msgid "Billing reference"
+msgstr "Rēķina atsauce"
+
+# needs-review
+msgid "SIREN"
+msgstr "SIREN"
+
+# needs-review
+#, python-brace-format
+msgid "create an organization ({settings})"
+msgstr "izveidot organizāciju ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update organization {organization} ({settings})"
+msgstr "atjaunināt organizāciju {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "create a customer of reseller {organization} ({settings})"
+msgstr "izveidot tālākpārdevēja {organization} klientu ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update customer {customer} of reseller {organization} ({settings})"
+msgstr "atjaunināt tālākpārdevēja {organization} klientu {customer} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of organization {organization}"
+msgstr "atjaunināt organizāciju {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of customer {customer} of reseller {organization}"
+msgstr "atjaunināt tālākpārdevēja {organization} klientu {customer}"
+
+# needs-review
+#, python-brace-format
+msgid "Check the format of {label}."
+msgstr "Pārbaudiet lauka “{label}” formātu."
+
+# needs-review
+msgid "Enter at least one detail to change."
+msgstr "Ievadiet vismaz vienu maināmu vērtību."
+
+# needs-review
+msgid "Enter an email address before applying it to domain owners."
+msgstr "Ievadiet e-pasta adresi, pirms to piemērojat domēnu īpašniekiem."

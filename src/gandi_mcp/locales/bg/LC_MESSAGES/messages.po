@@ -979,3 +979,106 @@ msgstr "освободи клиента {target} от търговеца {organi
 # needs-review
 msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
 msgstr "Gandi отказа изтриването. Проверете за останали продукти или предплатени средства, преди да опитате отново."
+
+# needs-review
+msgid "First name"
+msgstr "Име"
+
+# needs-review
+msgid "Last name"
+msgstr "Фамилия"
+
+# needs-review
+msgid "Organization name"
+msgstr "Име на организацията"
+
+# needs-review
+msgid "Legal name"
+msgstr "Юридическо наименование"
+
+# needs-review
+msgid "Email address"
+msgstr "Имейл адрес"
+
+# needs-review
+msgid "Phone number (+33.123456789)"
+msgstr "Телефонен номер (+33.123456789)"
+
+# needs-review
+msgid "Fax number (+33.123456789)"
+msgstr "Номер на факс (+33.123456789)"
+
+# needs-review
+msgid "Street address"
+msgstr "Адрес на улица"
+
+# needs-review
+msgid "Additional address information"
+msgstr "Допълнителни данни за адреса"
+
+# needs-review
+msgid "City"
+msgstr "Град"
+
+# needs-review
+msgid "Postal code"
+msgstr "Пощенски код"
+
+# needs-review
+msgid "State or province code (e.g. FR-IDF)"
+msgstr "Код на област или провинция (FR-IDF)"
+
+# needs-review
+msgid "VAT number"
+msgstr "Номер по ДДС"
+
+# needs-review
+msgid "Billing reference"
+msgstr "Референция за фактура"
+
+# needs-review
+msgid "SIREN"
+msgstr "SIREN"
+
+# needs-review
+#, python-brace-format
+msgid "create an organization ({settings})"
+msgstr "създаване на организация ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update organization {organization} ({settings})"
+msgstr "актуализиране на организация {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "create a customer of reseller {organization} ({settings})"
+msgstr "създаване на клиент на дистрибутор {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update customer {customer} of reseller {organization} ({settings})"
+msgstr "актуализиране на клиент {customer} на дистрибутор {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of organization {organization}"
+msgstr "актуализиране на организация {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of customer {customer} of reseller {organization}"
+msgstr "актуализиране на клиент {customer} на дистрибутор {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "Check the format of {label}."
+msgstr "Проверете формата на полето „{label}“."
+
+# needs-review
+msgid "Enter at least one detail to change."
+msgstr "Въведете поне една промяна."
+
+# needs-review
+msgid "Enter an email address before applying it to domain owners."
+msgstr "Въведете имейл адрес, преди да го приложите към собствениците на домейни."

@@ -1007,3 +1007,106 @@ msgstr "αποδέσμευση του πελάτη {target} από τον μετ
 # needs-review
 msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
 msgstr "Η Gandi απέρριψε τη διαγραφή. Ελέγξτε αν υπάρχουν προϊόντα ή προπληρωμένα ποσά πριν δοκιμάσετε ξανά."
+
+# needs-review
+msgid "First name"
+msgstr "Όνομα"
+
+# needs-review
+msgid "Last name"
+msgstr "Επώνυμο"
+
+# needs-review
+msgid "Organization name"
+msgstr "Όνομα οργανισμού"
+
+# needs-review
+msgid "Legal name"
+msgstr "Νομική επωνυμία"
+
+# needs-review
+msgid "Email address"
+msgstr "Διεύθυνση email"
+
+# needs-review
+msgid "Phone number (+33.123456789)"
+msgstr "Αριθμός τηλεφώνου (+33.123456789)"
+
+# needs-review
+msgid "Fax number (+33.123456789)"
+msgstr "Αριθμός φαξ (+33.123456789)"
+
+# needs-review
+msgid "Street address"
+msgstr "Οδός και αριθμός"
+
+# needs-review
+msgid "Additional address information"
+msgstr "Πρόσθετα στοιχεία διεύθυνσης"
+
+# needs-review
+msgid "City"
+msgstr "Πόλη"
+
+# needs-review
+msgid "Postal code"
+msgstr "Ταχυδρομικός κώδικας"
+
+# needs-review
+msgid "State or province code (e.g. FR-IDF)"
+msgstr "Κωδικός περιφέρειας ή επαρχίας (FR-IDF)"
+
+# needs-review
+msgid "VAT number"
+msgstr "Αριθμός ΦΠΑ"
+
+# needs-review
+msgid "Billing reference"
+msgstr "Αναφορά τιμολόγησης"
+
+# needs-review
+msgid "SIREN"
+msgstr "SIREN"
+
+# needs-review
+#, python-brace-format
+msgid "create an organization ({settings})"
+msgstr "δημιουργία οργανισμού ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update organization {organization} ({settings})"
+msgstr "ενημέρωση του οργανισμού {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "create a customer of reseller {organization} ({settings})"
+msgstr "δημιουργία πελάτη του μεταπωλητή {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update customer {customer} of reseller {organization} ({settings})"
+msgstr "ενημέρωση του πελάτη {customer} του μεταπωλητή {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of organization {organization}"
+msgstr "ενημέρωση του οργανισμού {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of customer {customer} of reseller {organization}"
+msgstr "ενημέρωση του πελάτη {customer} του μεταπωλητή {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "Check the format of {label}."
+msgstr "Ελέγξτε τη μορφή του πεδίου «{label}»."
+
+# needs-review
+msgid "Enter at least one detail to change."
+msgstr "Εισαγάγετε τουλάχιστον ένα στοιχείο για αλλαγή."
+
+# needs-review
+msgid "Enter an email address before applying it to domain owners."
+msgstr "Εισαγάγετε διεύθυνση email πριν την εφαρμόσετε στους κατόχους τομέων."

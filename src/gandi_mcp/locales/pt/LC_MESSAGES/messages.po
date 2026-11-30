@@ -985,3 +985,106 @@ msgstr "libertar o cliente {target} do revendedor {organization}"
 # needs-review
 msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
 msgstr "A Gandi recusou a eliminação. Verifique se ainda existem produtos ou fundos pré-pagos antes de tentar novamente."
+
+# needs-review
+msgid "First name"
+msgstr "Nome próprio"
+
+# needs-review
+msgid "Last name"
+msgstr "Apelido"
+
+# needs-review
+msgid "Organization name"
+msgstr "Nome da organização"
+
+# needs-review
+msgid "Legal name"
+msgstr "Denominação legal"
+
+# needs-review
+msgid "Email address"
+msgstr "Endereço de e-mail"
+
+# needs-review
+msgid "Phone number (+33.123456789)"
+msgstr "Número de telefone (+33.123456789)"
+
+# needs-review
+msgid "Fax number (+33.123456789)"
+msgstr "Número de fax (+33.123456789)"
+
+# needs-review
+msgid "Street address"
+msgstr "Morada"
+
+# needs-review
+msgid "Additional address information"
+msgstr "Informações adicionais da morada"
+
+# needs-review
+msgid "City"
+msgstr "Cidade"
+
+# needs-review
+msgid "Postal code"
+msgstr "Código postal"
+
+# needs-review
+msgid "State or province code (e.g. FR-IDF)"
+msgstr "Código da região ou província (FR-IDF)"
+
+# needs-review
+msgid "VAT number"
+msgstr "Número de IVA"
+
+# needs-review
+msgid "Billing reference"
+msgstr "Referência de faturação"
+
+# needs-review
+msgid "SIREN"
+msgstr "SIREN"
+
+# needs-review
+#, python-brace-format
+msgid "create an organization ({settings})"
+msgstr "criar uma organização ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update organization {organization} ({settings})"
+msgstr "atualizar a organização {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "create a customer of reseller {organization} ({settings})"
+msgstr "criar um cliente do revendedor {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update customer {customer} of reseller {organization} ({settings})"
+msgstr "atualizar o cliente {customer} do revendedor {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of organization {organization}"
+msgstr "atualizar a organização {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of customer {customer} of reseller {organization}"
+msgstr "atualizar o cliente {customer} do revendedor {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "Check the format of {label}."
+msgstr "Verifique o formato do campo «{label}»."
+
+# needs-review
+msgid "Enter at least one detail to change."
+msgstr "Introduza pelo menos um dado a alterar."
+
+# needs-review
+msgid "Enter an email address before applying it to domain owners."
+msgstr "Introduza um endereço de e-mail antes de o aplicar aos titulares dos domínios."

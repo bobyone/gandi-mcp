@@ -963,3 +963,106 @@ msgstr "{target} müştərisini {organization} satıcısından ayır"
 # needs-review
 msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
 msgstr "Gandi silinməni rədd etdi. Yenidən cəhd etməzdən əvvəl qalan məhsulları və ya əvvəlcədən ödənilmiş vəsaiti yoxlayın."
+
+# needs-review
+msgid "First name"
+msgstr "Ad"
+
+# needs-review
+msgid "Last name"
+msgstr "Soyad"
+
+# needs-review
+msgid "Organization name"
+msgstr "Təşkilatın adı"
+
+# needs-review
+msgid "Legal name"
+msgstr "Rəsmi ad"
+
+# needs-review
+msgid "Email address"
+msgstr "E-poçt ünvanı"
+
+# needs-review
+msgid "Phone number (+33.123456789)"
+msgstr "Telefon nömrəsi (+33.123456789)"
+
+# needs-review
+msgid "Fax number (+33.123456789)"
+msgstr "Faks nömrəsi (+33.123456789)"
+
+# needs-review
+msgid "Street address"
+msgstr "Küçə ünvanı"
+
+# needs-review
+msgid "Additional address information"
+msgstr "Əlavə ünvan məlumatı"
+
+# needs-review
+msgid "City"
+msgstr "Şəhər"
+
+# needs-review
+msgid "Postal code"
+msgstr "Poçt indeksi"
+
+# needs-review
+msgid "State or province code (e.g. FR-IDF)"
+msgstr "Bölgə və ya vilayət kodu (FR-IDF)"
+
+# needs-review
+msgid "VAT number"
+msgstr "ƏDV nömrəsi"
+
+# needs-review
+msgid "Billing reference"
+msgstr "Hesab-faktura istinadı"
+
+# needs-review
+msgid "SIREN"
+msgstr "SIREN"
+
+# needs-review
+#, python-brace-format
+msgid "create an organization ({settings})"
+msgstr "təşkilat yaratmaq ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update organization {organization} ({settings})"
+msgstr "{organization} təşkilatını yeniləmək ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "create a customer of reseller {organization} ({settings})"
+msgstr "{organization} satıcısının müştərisini yaratmaq ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update customer {customer} of reseller {organization} ({settings})"
+msgstr "{organization} satıcısının {customer} müştərisini yeniləmək ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of organization {organization}"
+msgstr "{organization} təşkilatını yeniləmək"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of customer {customer} of reseller {organization}"
+msgstr "{organization} satıcısının {customer} müştərisini yeniləmək"
+
+# needs-review
+#, python-brace-format
+msgid "Check the format of {label}."
+msgstr "{label} sahəsinin formatını yoxlayın."
+
+# needs-review
+msgid "Enter at least one detail to change."
+msgstr "Dəyişmək üçün ən azı bir məlumat daxil edin."
+
+# needs-review
+msgid "Enter an email address before applying it to domain owners."
+msgstr "Domen sahiblərinə tətbiq etməzdən əvvəl e-poçt ünvanını daxil edin."

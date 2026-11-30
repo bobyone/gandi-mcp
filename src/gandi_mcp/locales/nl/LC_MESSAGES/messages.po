@@ -977,3 +977,106 @@ msgstr "klant {target} loskoppelen van wederverkoper {organization}"
 # needs-review
 msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
 msgstr "Gandi heeft de verwijdering geweigerd. Controleer of er nog producten of vooruitbetaald tegoed zijn voordat u het opnieuw probeert."
+
+# needs-review
+msgid "First name"
+msgstr "Voornaam"
+
+# needs-review
+msgid "Last name"
+msgstr "Achternaam"
+
+# needs-review
+msgid "Organization name"
+msgstr "Organisatienaam"
+
+# needs-review
+msgid "Legal name"
+msgstr "Juridische naam"
+
+# needs-review
+msgid "Email address"
+msgstr "E-mailadres"
+
+# needs-review
+msgid "Phone number (+33.123456789)"
+msgstr "Telefoonnummer (+33.123456789)"
+
+# needs-review
+msgid "Fax number (+33.123456789)"
+msgstr "Faxnummer (+33.123456789)"
+
+# needs-review
+msgid "Street address"
+msgstr "Straat en huisnummer"
+
+# needs-review
+msgid "Additional address information"
+msgstr "Aanvullende adresgegevens"
+
+# needs-review
+msgid "City"
+msgstr "Plaats"
+
+# needs-review
+msgid "Postal code"
+msgstr "Postcode"
+
+# needs-review
+msgid "State or province code (e.g. FR-IDF)"
+msgstr "Regio- of provinciecode (FR-IDF)"
+
+# needs-review
+msgid "VAT number"
+msgstr "Btw-nummer"
+
+# needs-review
+msgid "Billing reference"
+msgstr "Factuurreferentie"
+
+# needs-review
+msgid "SIREN"
+msgstr "SIREN"
+
+# needs-review
+#, python-brace-format
+msgid "create an organization ({settings})"
+msgstr "een organisatie aanmaken ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update organization {organization} ({settings})"
+msgstr "organisatie {organization} bijwerken ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "create a customer of reseller {organization} ({settings})"
+msgstr "een klant van wederverkoper {organization} aanmaken ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update customer {customer} of reseller {organization} ({settings})"
+msgstr "klant {customer} van wederverkoper {organization} bijwerken ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of organization {organization}"
+msgstr "organisatie {organization} bijwerken"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of customer {customer} of reseller {organization}"
+msgstr "klant {customer} van wederverkoper {organization} bijwerken"
+
+# needs-review
+#, python-brace-format
+msgid "Check the format of {label}."
+msgstr "Controleer de opmaak van het veld ‘{label}’."
+
+# needs-review
+msgid "Enter at least one detail to change."
+msgstr "Vul ten minste één te wijzigen gegeven in."
+
+# needs-review
+msgid "Enter an email address before applying it to domain owners."
+msgstr "Vul een e-mailadres in voordat u het toepast op de domeineigenaren."

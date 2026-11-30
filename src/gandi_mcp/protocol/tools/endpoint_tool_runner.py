@@ -181,19 +181,20 @@ class EndpointToolRunner:
     async def write_operation(
         self,
         ctx: Context[Any, Any],
-        operation: Callable[[], Awaitable[Operation]],
+        operation: Callable[[], Operation | Awaitable[Operation]],
         account: str | None,
         confirmation_id: str | None = None,
     ) -> dict[str, Any]:
         """Change something through an operation that is not a single endpoint call.
 
-        The operation is built by an async function (it may read a file first), so
+        The operation is built by a function (it may read a file first), so
         that its validation errors are explained like the others.
         """
 
         async def run() -> dict[str, Any]:
+            built = operation()
             outcome = await self._executor.run(
-                await operation(),
+                await built if inspect.isawaitable(built) else built,
                 AccountName(account) if account is not None else None,
                 self._accounts.context(ctx),
                 confirmation_id,

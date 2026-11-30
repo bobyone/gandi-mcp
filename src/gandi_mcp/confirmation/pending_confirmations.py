@@ -69,6 +69,8 @@ class PendingConfirmations:
             secrets.token_urlsafe(16), request, self._clock() + self._timeout
         )
         self._items[pending.confirmation_id] = pending
+        if any(item.initial is not None for item in request.private_inputs):
+            self._schedule_expiry(pending)
         return pending
 
     def get(self, confirmation_id: str) -> PendingConfirmation:
@@ -124,6 +126,9 @@ class PendingConfirmations:
         chosen = accepted and request.option is not None and option_chosen
         answered = replace(
             pending,
+            request=replace(request, inputs=(), validator=None)
+            if any(item.initial is not None for item in request.private_inputs)
+            else request,
             state=state,
             secret=kept,
             option_chosen=chosen,
@@ -131,12 +136,16 @@ class PendingConfirmations:
         )
         self._items[confirmation_id] = answered
         if kept is not None or kept_values:
-            entry = weakref.ref(answered)
-            self._scheduler(
-                max(0.0, answered.deadline - self._clock()),
-                lambda: self._expire(confirmation_id, entry),
-            )
+            self._schedule_expiry(answered)
         return answered
+
+    def _schedule_expiry(self, pending: PendingConfirmation) -> None:
+        confirmation_id = pending.confirmation_id
+        entry = weakref.ref(pending)
+        self._scheduler(
+            max(0.0, pending.deadline - self._clock()),
+            lambda: self._expire(confirmation_id, entry),
+        )
 
     def consume(self, confirmation_id: str, subject: str) -> PendingConfirmation | None:
         """Use the answer for an operation: the accepted confirmation, ``None`` if pending.

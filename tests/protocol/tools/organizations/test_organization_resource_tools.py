@@ -10,6 +10,7 @@ from gandi_mcp.accounts.account_name import AccountName
 from gandi_mcp.accounts.environment import Environment
 from gandi_mcp.confirmation.channels.local_link_channel import LocalLinkChannel
 from gandi_mcp.confirmation.confirmation_service import ConfirmationService
+from gandi_mcp.confirmation.private.private_value import PrivateValue
 from gandi_mcp.content.organization_redactor import OrganizationRedactor
 from gandi_mcp.gandi.exceptions import GandiConflictError
 from gandi_mcp.gandi.gandi_response import GandiResponse
@@ -201,3 +202,204 @@ async def test_removal_confirmation_cannot_be_reused_for_another_target(
 
     assert "for another operation" in error_text(result)
     assert [call.method for call in gandi.calls] == ["GET"]
+
+
+CREATE_DETAILS = {
+    "firstname": "Fictional",
+    "lastname": "Contact",
+    "email": "contact@example.org",
+    "phone": "+33.123456789",
+    "streetaddr": "1 Test Street",
+    "city": "Paris",
+}
+WRITES = [
+    ("organization_create", {"organization_type": "company", "country": "FR", "language": "fr"}),
+    (
+        "organization_customer_create",
+        {
+            "organization_id": ORGANIZATION,
+            "organization_type": "individual",
+            "country": "FR",
+        },
+    ),
+    ("organization_update", {"organization_id": ORGANIZATION, "fields": ["email"]}),
+    (
+        "organization_customer_update",
+        {
+            "organization_id": ORGANIZATION,
+            "customer_id": CUSTOMER,
+            "fields": ["email"],
+        },
+    ),
+]
+
+
+@pytest.mark.parametrize(("tool", "arguments"), WRITES)
+async def test_read_only_account_cannot_edit_organizations_or_customers(
+    setup: Setup, tool: str, arguments: dict[str, str | list[str]]
+) -> None:
+    await setup.accounts.add(AccountDraft(AccountName("Tests"), Environment.SANDBOX, True), TOKEN)
+    gandi = FakeGandiClient()
+    async with resource_client(setup, gandi) as session:
+        assert "read-only" in error_text(await session.call_tool(tool, arguments))
+
+    assert not gandi.calls
+    assert not setup.browser.opened
+
+
+@pytest.mark.parametrize(("tool", "arguments"), WRITES[:2])
+async def test_creation_requires_private_inputs_and_returns_only_the_id(
+    setup: Setup, tool: str, arguments: dict[str, str]
+) -> None:
+    await setup.accounts.add(AccountDraft(AccountName("Tests"), Environment.SANDBOX), TOKEN)
+    gandi = FakeGandiClient(
+        [
+            GandiResponse(
+                201,
+                {
+                    "id": CUSTOMER,
+                    "message": "Created at 1 Test Street",
+                    "other": "Unexpected private text",
+                },
+            )
+        ]
+    )
+    async with resource_client(setup, gandi) as session:
+        first = data(await session.call_tool(tool, arguments))
+        confirmation_id = first["confirmation_id"]
+        assert first["status"] == "confirmation_pending"
+        assert not gandi.calls
+        request = setup.pending.get(confirmation_id).request
+        private = dict(CREATE_DETAILS)
+        expected_path: tuple[str, ...] = ("organization", "organizations")
+        settings: dict[str, str | bool] = {"type": arguments["organization_type"], "country": "FR"}
+        if tool == "organization_create":
+            private.update(name="Test Organization", orgname="Test Legal Name")
+            settings.update(lang="fr", reseller=False)
+        else:
+            expected_path += (ORGANIZATION, "customers")
+        assert {item.key for item in request.private_inputs if item.required} == set(private)
+        invalid = {"email": PrivateValue("bad-address", 254)}
+        assert request.problems(None, invalid)
+        setup.pending.answer(
+            confirmation_id,
+            True,
+            private_values={key: PrivateValue(value, 254) for key, value in private.items()},
+        )
+        completed = data(
+            await session.call_tool(
+                tool,
+                {
+                    **arguments,
+                    "confirmation_id": confirmation_id,
+                },
+            )
+        )
+        assert completed["untrusted_data"] == {"id": CUSTOMER}
+    assert [(call.method, call.path, call.body) for call in gandi.calls] == [
+        ("POST", expected_path, {**settings, **private})
+    ]
+
+
+@pytest.mark.parametrize(("tool", "arguments"), WRITES[2:])
+async def test_updates_prefill_only_selected_fields_and_bind_the_confirmation(
+    setup: Setup, tool: str, arguments: dict[str, str | list[str]]
+) -> None:
+    await setup.accounts.add(AccountDraft(AccountName("Tests"), Environment.SANDBOX), TOKEN)
+    old_email = "old@example.org"
+    new_email = "new@example.org"
+    gandi = FakeGandiClient(
+        [
+            GandiResponse(200, {"email": old_email, "streetaddr": "Other private detail"}),
+            GandiResponse(202, {"message": f"{old_email} changed to {new_email}"}),
+        ]
+    )
+    async with resource_client(setup, gandi) as session:
+        first = data(await session.call_tool(tool, arguments))
+        confirmation_id = first["confirmation_id"]
+        assert old_email not in str(first)
+        request = setup.pending.get(confirmation_id).request
+        (email,) = request.private_inputs
+        assert email.key == "email"
+        assert email.initial == PrivateValue(old_email, 254)
+        assert old_email not in repr(request)
+        assert [call.method for call in gandi.calls] == ["GET"]
+        setup.pending.answer(
+            confirmation_id,
+            True,
+            private_values={"email": PrivateValue(new_email, 254)},
+        )
+        mismatched = await session.call_tool(
+            tool,
+            {**arguments, "fields": ["phone"], "confirmation_id": confirmation_id},
+        )
+        assert "for another operation" in error_text(mismatched)
+        completed = data(
+            await session.call_tool(
+                tool,
+                {**arguments, "confirmation_id": confirmation_id},
+            )
+        )
+        assert completed["status"] == "done"
+        assert old_email not in str(completed)
+        assert new_email not in str(completed)
+    read, change = gandi.calls
+    assert change.method == "PATCH"
+    assert change.path == read.path
+    assert change.body == {"email": new_email}
+
+
+async def test_organization_settings_alone_require_confirmation(setup: Setup) -> None:
+    await setup.accounts.add(AccountDraft(AccountName("Tests"), Environment.SANDBOX), TOKEN)
+    gandi = FakeGandiClient([GandiResponse(202, {})])
+    arguments = {"organization_id": ORGANIZATION, "reseller": True}
+    async with resource_client(setup, gandi) as session:
+        first = data(await session.call_tool("organization_update", arguments))
+        assert not gandi.calls
+        confirmation_id = first["confirmation_id"]
+        request = setup.pending.get(confirmation_id).request
+        assert request.private_description
+        assert request.description.params["settings"] == "reseller=true"
+        setup.pending.answer(confirmation_id, True)
+        completed = data(
+            await session.call_tool(
+                "organization_update",
+                {**arguments, "confirmation_id": confirmation_id},
+            )
+        )
+        assert completed["status"] == "done"
+    assert gandi.calls[0].body == {"reseller": True}
+
+
+async def test_customer_email_propagation_requires_the_confirmed_email(setup: Setup) -> None:
+    await setup.accounts.add(AccountDraft(AccountName("Tests"), Environment.SANDBOX), TOKEN)
+    gandi = FakeGandiClient([GandiResponse(200, {}), GandiResponse(202, {})])
+    tool = "organization_customer_update"
+    arguments = {
+        "organization_id": ORGANIZATION,
+        "customer_id": CUSTOMER,
+        "fields": ["email"],
+        "email_propagation": "match",
+    }
+    async with resource_client(setup, gandi) as session:
+        first = data(await session.call_tool(tool, arguments))
+        confirmation_id = first["confirmation_id"]
+        request = setup.pending.get(confirmation_id).request
+        assert request.problems(None, {})
+        assert request.description.params["settings"] == "sync_contact_email=match"
+        setup.pending.answer(
+            confirmation_id,
+            True,
+            private_values={"email": PrivateValue("new@example.org", 254)},
+        )
+        result = data(
+            await session.call_tool(
+                tool,
+                {
+                    **arguments,
+                    "confirmation_id": confirmation_id,
+                },
+            )
+        )
+        assert result["status"] == "done"
+    assert gandi.calls[-1].body == {"email": "new@example.org", "sync_contact_email": "match"}

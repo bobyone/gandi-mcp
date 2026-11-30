@@ -996,3 +996,106 @@ msgstr "eliberează clientul {target} de la revânzătorul {organization}"
 # needs-review
 msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
 msgstr "Gandi a refuzat ștergerea. Înainte de a încerca din nou, verificați dacă mai există produse sau fonduri plătite în avans."
+
+# needs-review
+msgid "First name"
+msgstr "Prenume"
+
+# needs-review
+msgid "Last name"
+msgstr "Nume de familie"
+
+# needs-review
+msgid "Organization name"
+msgstr "Numele organizației"
+
+# needs-review
+msgid "Legal name"
+msgstr "Denumire juridică"
+
+# needs-review
+msgid "Email address"
+msgstr "Adresă de e-mail"
+
+# needs-review
+msgid "Phone number (+33.123456789)"
+msgstr "Număr de telefon (+33.123456789)"
+
+# needs-review
+msgid "Fax number (+33.123456789)"
+msgstr "Număr de fax (+33.123456789)"
+
+# needs-review
+msgid "Street address"
+msgstr "Stradă și număr"
+
+# needs-review
+msgid "Additional address information"
+msgstr "Detalii suplimentare de adresă"
+
+# needs-review
+msgid "City"
+msgstr "Oraș"
+
+# needs-review
+msgid "Postal code"
+msgstr "Cod poștal"
+
+# needs-review
+msgid "State or province code (e.g. FR-IDF)"
+msgstr "Codul regiunii sau provinciei (FR-IDF)"
+
+# needs-review
+msgid "VAT number"
+msgstr "Cod TVA"
+
+# needs-review
+msgid "Billing reference"
+msgstr "Referință de facturare"
+
+# needs-review
+msgid "SIREN"
+msgstr "SIREN"
+
+# needs-review
+#, python-brace-format
+msgid "create an organization ({settings})"
+msgstr "crearea unei organizații ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update organization {organization} ({settings})"
+msgstr "actualizarea organizației {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "create a customer of reseller {organization} ({settings})"
+msgstr "crearea unui client al revânzătorului {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update customer {customer} of reseller {organization} ({settings})"
+msgstr "actualizarea clientului {customer} al revânzătorului {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of organization {organization}"
+msgstr "actualizarea organizației {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of customer {customer} of reseller {organization}"
+msgstr "actualizarea clientului {customer} al revânzătorului {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "Check the format of {label}."
+msgstr "Verificați formatul câmpului „{label}”."
+
+# needs-review
+msgid "Enter at least one detail to change."
+msgstr "Introduceți cel puțin un detaliu de modificat."
+
+# needs-review
+msgid "Enter an email address before applying it to domain owners."
+msgstr "Introduceți o adresă de e-mail înainte de a o aplica proprietarilor domeniilor."

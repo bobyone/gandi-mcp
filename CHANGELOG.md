@@ -18,6 +18,8 @@ All notable changes are documented here. The format follows
   Confirm deletions and customer releases outside the model. Renew a Personal Access
   Token and store the replacement in the OS keyring after checking the Gandi user.
   Explain what to check when Gandi refuses an organization or customer deletion. (#27)
+- Create and update organizations and reseller customers through private confirmations.
+  Updates prefill the selected contact details on the local page. (#27)
 
 - Project initialization: framing and technology stack ADRs, MCP server
   skeleton over `stdio`, configuration example, translation catalogs for 42

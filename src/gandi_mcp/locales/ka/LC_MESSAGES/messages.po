@@ -965,3 +965,106 @@ msgstr "გამოყავით კლიენტი {target} გადა�
 # needs-review
 msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
 msgstr "Gandi-მ წაშლაზე უარი თქვა. ხელახლა ცდამდე შეამოწმეთ, დარჩა თუ არა პროდუქტები ან წინასწარ გადახდილი თანხა."
+
+# needs-review
+msgid "First name"
+msgstr "სახელი"
+
+# needs-review
+msgid "Last name"
+msgstr "გვარი"
+
+# needs-review
+msgid "Organization name"
+msgstr "ორგანიზაციის სახელი"
+
+# needs-review
+msgid "Legal name"
+msgstr "იურიდიული დასახელება"
+
+# needs-review
+msgid "Email address"
+msgstr "ელფოსტის მისამართი"
+
+# needs-review
+msgid "Phone number (+33.123456789)"
+msgstr "ტელეფონის ნომერი (+33.123456789)"
+
+# needs-review
+msgid "Fax number (+33.123456789)"
+msgstr "ფაქსის ნომერი (+33.123456789)"
+
+# needs-review
+msgid "Street address"
+msgstr "ქუჩა და სახლის ნომერი"
+
+# needs-review
+msgid "Additional address information"
+msgstr "მისამართის დამატებითი ინფორმაცია"
+
+# needs-review
+msgid "City"
+msgstr "ქალაქი"
+
+# needs-review
+msgid "Postal code"
+msgstr "საფოსტო ინდექსი"
+
+# needs-review
+msgid "State or province code (e.g. FR-IDF)"
+msgstr "რეგიონის ან პროვინციის კოდი (FR-IDF)"
+
+# needs-review
+msgid "VAT number"
+msgstr "დღგ-ის ნომერი"
+
+# needs-review
+msgid "Billing reference"
+msgstr "ანგარიშფაქტურის მითითება"
+
+# needs-review
+msgid "SIREN"
+msgstr "SIREN"
+
+# needs-review
+#, python-brace-format
+msgid "create an organization ({settings})"
+msgstr "ორგანიზაციის შექმნა ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update organization {organization} ({settings})"
+msgstr "ორგანიზაციის {organization} განახლება ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "create a customer of reseller {organization} ({settings})"
+msgstr "გადამყიდველის {organization} კლიენტის შექმნა ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update customer {customer} of reseller {organization} ({settings})"
+msgstr "გადამყიდველის {organization} კლიენტის {customer} განახლება ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of organization {organization}"
+msgstr "ორგანიზაციის {organization} განახლება"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of customer {customer} of reseller {organization}"
+msgstr "გადამყიდველის {organization} კლიენტის {customer} განახლება"
+
+# needs-review
+#, python-brace-format
+msgid "Check the format of {label}."
+msgstr "შეამოწმეთ ველის „{label}“ ფორმატი."
+
+# needs-review
+msgid "Enter at least one detail to change."
+msgstr "შეიყვანეთ მინიმუმ ერთი შესაცვლელი მონაცემი."
+
+# needs-review
+msgid "Enter an email address before applying it to domain owners."
+msgstr "შეიყვანეთ ელფოსტის მისამართი დომენების მფლობელებზე მის გამოყენებამდე."

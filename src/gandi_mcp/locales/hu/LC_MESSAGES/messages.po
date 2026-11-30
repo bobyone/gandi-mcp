@@ -971,3 +971,106 @@ msgstr "a(z) {target} ügyfél leválasztása a(z) {organization} viszonteladór
 # needs-review
 msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
 msgstr "A Gandi elutasította a törlést. Újrapróbálkozás előtt ellenőrizze, maradt-e termék vagy előre fizetett egyenleg."
+
+# needs-review
+msgid "First name"
+msgstr "Utónév"
+
+# needs-review
+msgid "Last name"
+msgstr "Vezetéknév"
+
+# needs-review
+msgid "Organization name"
+msgstr "A szervezet neve"
+
+# needs-review
+msgid "Legal name"
+msgstr "Hivatalos név"
+
+# needs-review
+msgid "Email address"
+msgstr "E-mail-cím"
+
+# needs-review
+msgid "Phone number (+33.123456789)"
+msgstr "Telefonszám (+33.123456789)"
+
+# needs-review
+msgid "Fax number (+33.123456789)"
+msgstr "Faxszám (+33.123456789)"
+
+# needs-review
+msgid "Street address"
+msgstr "Utca és házszám"
+
+# needs-review
+msgid "Additional address information"
+msgstr "További címadatok"
+
+# needs-review
+msgid "City"
+msgstr "Város"
+
+# needs-review
+msgid "Postal code"
+msgstr "Irányítószám"
+
+# needs-review
+msgid "State or province code (e.g. FR-IDF)"
+msgstr "Régió vagy tartomány kódja (FR-IDF)"
+
+# needs-review
+msgid "VAT number"
+msgstr "Áfaazonosító szám"
+
+# needs-review
+msgid "Billing reference"
+msgstr "Számlázási hivatkozás"
+
+# needs-review
+msgid "SIREN"
+msgstr "SIREN"
+
+# needs-review
+#, python-brace-format
+msgid "create an organization ({settings})"
+msgstr "szervezet létrehozása ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update organization {organization} ({settings})"
+msgstr "a(z) {organization} szervezet frissítése ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "create a customer of reseller {organization} ({settings})"
+msgstr "a(z) {organization} viszonteladó ügyfelének létrehozása ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update customer {customer} of reseller {organization} ({settings})"
+msgstr "a(z) {organization} viszonteladó {customer} ügyfelének frissítése ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of organization {organization}"
+msgstr "a(z) {organization} szervezet frissítése"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of customer {customer} of reseller {organization}"
+msgstr "a(z) {organization} viszonteladó {customer} ügyfelének frissítése"
+
+# needs-review
+#, python-brace-format
+msgid "Check the format of {label}."
+msgstr "Ellenőrizze a(z) „{label}” mező formátumát."
+
+# needs-review
+msgid "Enter at least one detail to change."
+msgstr "Adjon meg legalább egy módosítandó adatot."
+
+# needs-review
+msgid "Enter an email address before applying it to domain owners."
+msgstr "Adjon meg e-mail-címet, mielőtt alkalmazná a domain tulajdonosaira."

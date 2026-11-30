@@ -11,11 +11,23 @@ SPDX-License-Identifier: GPL-2.0-or-later
 3. Call `organization_details` with that identifier. For a reseller, call
    `organization_customers` and use `organization_customer` for a single
    customer.
-4. On a writable account, call `organization_delete` or
+4. On a writable account, call `organization_create` with the organization
+   type, country and language, or `organization_customer_create` with the
+   reseller identifier, customer type and country. Enter the contact details
+   on the private page. Use the international format `+33.123456789` for a
+   phone or fax number, and a subdivision code such as `FR-IDF` for a state.
+5. To edit, call `organization_update` or `organization_customer_update`
+   with the target identifiers and the field names to edit. The private page
+   shows their current values. Leave a field unchanged or blank to omit it
+   from the update. For customer email changes, domain owners keep their current
+   email by default. Select `match` to update matching addresses or `always`
+   to update all domain owner addresses.
+6. Call `organization_delete` or
    `organization_customer_delete` to delete the selected resource. Call
    `organization_customer_release` to release a customer from the reseller.
-   Confirm on the private local page. Once you have answered, call again with
-   the same arguments and the returned `confirmation_id`.
+
+For each write, confirm on the private local page. Once you have answered, call
+again with the same arguments and the returned `confirmation_id`.
 
 Gandi can refuse deletion if the organization or customer holds products, or
 if the organization still has prepaid money. See the

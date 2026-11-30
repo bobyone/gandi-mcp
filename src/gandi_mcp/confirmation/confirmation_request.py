@@ -21,7 +21,7 @@ type InputValidator = Callable[
 ]
 """Check the typed values; returns the problems to show, none when they suit."""
 
-MAX_INPUTS = 8
+MAX_INPUTS = 16
 
 
 @dataclass(frozen=True)
@@ -41,9 +41,9 @@ class ConfirmationRequest:
         option: A yes or no choice offered with the confirmation (ADR 14), if any.
         validator: Checks the typed values before the confirmation is accepted, so
             that the page can ask again; ``None`` when any value suits.
-        private_description: Whether the description holds private data (an
-            address, ADR 22): only channels collecting private inputs, outside the
-            model, can show it.
+        private_description: Whether confirmation must occur on a channel that
+            collects private inputs outside the model, for example when the
+            description holds an address (ADR 22).
     """
 
     subject: str

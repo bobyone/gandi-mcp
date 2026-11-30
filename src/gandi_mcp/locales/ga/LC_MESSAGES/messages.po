@@ -1037,3 +1037,106 @@ msgstr "scaoil an custaiméir {target} ón athdhíoltóir {organization}"
 # needs-review
 msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
 msgstr "Dhiúltaigh Gandi don scriosadh. Seiceáil an bhfuil táirgí nó cistí réamhíoctha fágtha sula mbainfidh tú triail eile as."
+
+# needs-review
+msgid "First name"
+msgstr "Ainm"
+
+# needs-review
+msgid "Last name"
+msgstr "Sloinne"
+
+# needs-review
+msgid "Organization name"
+msgstr "Ainm na heagraíochta"
+
+# needs-review
+msgid "Legal name"
+msgstr "Ainm dlíthiúil"
+
+# needs-review
+msgid "Email address"
+msgstr "Seoladh ríomhphoist"
+
+# needs-review
+msgid "Phone number (+33.123456789)"
+msgstr "Uimhir theileafóin (+33.123456789)"
+
+# needs-review
+msgid "Fax number (+33.123456789)"
+msgstr "Uimhir facs (+33.123456789)"
+
+# needs-review
+msgid "Street address"
+msgstr "Seoladh sráide"
+
+# needs-review
+msgid "Additional address information"
+msgstr "Sonraí breise an tseolta"
+
+# needs-review
+msgid "City"
+msgstr "Cathair"
+
+# needs-review
+msgid "Postal code"
+msgstr "Cód poist"
+
+# needs-review
+msgid "State or province code (e.g. FR-IDF)"
+msgstr "Cód réigiúin nó cúige (FR-IDF)"
+
+# needs-review
+msgid "VAT number"
+msgstr "Uimhir CBL"
+
+# needs-review
+msgid "Billing reference"
+msgstr "Tagairt sonraisc"
+
+# needs-review
+msgid "SIREN"
+msgstr "SIREN"
+
+# needs-review
+#, python-brace-format
+msgid "create an organization ({settings})"
+msgstr "eagraíocht a chruthú ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update organization {organization} ({settings})"
+msgstr "an eagraíocht {organization} a nuashonrú ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "create a customer of reseller {organization} ({settings})"
+msgstr "custaiméir a chruthú don athdhíoltóir {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update customer {customer} of reseller {organization} ({settings})"
+msgstr "custaiméir {customer} an athdhíoltóra {organization} a nuashonrú ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of organization {organization}"
+msgstr "an eagraíocht {organization} a nuashonrú"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of customer {customer} of reseller {organization}"
+msgstr "custaiméir {customer} an athdhíoltóra {organization} a nuashonrú"
+
+# needs-review
+#, python-brace-format
+msgid "Check the format of {label}."
+msgstr "Seiceáil formáid an réimse “{label}”."
+
+# needs-review
+msgid "Enter at least one detail to change."
+msgstr "Cuir isteach sonra amháin ar a laghad le hathrú."
+
+# needs-review
+msgid "Enter an email address before applying it to domain owners."
+msgstr "Cuir isteach seoladh ríomhphoist sula gcuirtear i bhfeidhm é ar úinéirí na bhfearann."

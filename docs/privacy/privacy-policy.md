@@ -31,7 +31,10 @@ organization) remain responsible for the data you process with it.
 - **Billing and organization results**: the model can see balances and prices,
   the sharing identifier, user name and language, and the identifiers, names,
   types, country and organization flags of organizations or customers. The
-  software does not store those results. Contact details are withheld.
+  software does not store those results. For a write, the private local page
+  shows the selected current contact details and sends your changes to Gandi
+  after confirmation. The software only keeps these details in memory during
+  the operation and withholds them from the model.
 - **Your account settings** (the name you give each account, its environment,
   whether it is read-only, the default account): stored in a preferences file
   on your computer, without any secret, and sent to the AI model when it lists
