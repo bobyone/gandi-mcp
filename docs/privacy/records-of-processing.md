@@ -119,16 +119,16 @@ generated and held in server memory. Neither is sent to a recipient or logged.
 | Retention | The server keeps data in memory during the request or pending confirmation. The App retains its displayed data in memory while open. Gandi's retention follows its own policy. |
 | Security | Private forms and App-only settings, bounded input, filtered responses, suppressed upstream error details and confirmation of deletions and applications. |
 
-## P8. Reading Web Hosting resources
+## P8. Managing Web Hosting resources
 
 | Field | Description |
 | --- | --- |
 | Controller | [Same as P1] |
-| Purpose | Let the user inspect their Web Hosting instances and virtual hosts. |
+| Purpose | Let the user inspect their Web Hosting instances and inspect, create or delete their virtual hosts. |
 | Legal basis | [Same as P1] |
 | Data subjects | Users and site owners who may be named in an instance name or a domain name. |
 | Data categories | Instance identifiers, names, status, plan size, dates and service flags, plus virtual host domain names, status and HTTPS metadata. Connection information and application settings returned by Gandi only transit through the server. |
-| Recipients | Gandi SAS handles each read. The LLM provider receives allowlisted operational metadata. |
+| Recipients | Gandi SAS handles each operation. The LLM provider receives allowlisted operational metadata. |
 | Transfers outside the EU | Tool results depend on the LLM provider, as in P1. |
-| Retention | The software reads the data on demand and holds it in memory for the request. LLM retention follows P1. |
-| Security measures | Access is scoped to the account's token. The server validates identifiers, filters the results and suppresses upstream error details. |
+| Retention | The software handles the data on demand and holds it in memory for the request or pending confirmation. LLM retention follows P1. |
+| Security measures | Access is scoped to the account's token. The server validates identifiers, filters the results, suppresses upstream error details and requires a writable account for changes. Deletion additionally requires user confirmation bound to the target account and virtual host. |

@@ -1097,3 +1097,10 @@ msgstr "Sablon létrehozása"
 # needs-review
 msgid "Configuration template settings (JSON)"
 msgstr "Beállítások (JSON)"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"delete the virtual host {virtual_host} from Web Hosting instance "
+"{instance_id}"
+msgstr "a(z) {virtual_host} virtuális hoszt törlése a(z) {instance_id} Web Hosting-példányból"

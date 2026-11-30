@@ -1111,3 +1111,10 @@ msgstr "Crea modello"
 # needs-review
 msgid "Configuration template settings (JSON)"
 msgstr "Impostazioni (JSON)"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"delete the virtual host {virtual_host} from Web Hosting instance "
+"{instance_id}"
+msgstr "eliminare l’host virtuale {virtual_host} dall’istanza Web Hosting {instance_id}"

@@ -91,8 +91,10 @@ organization) remain responsible for the data you process with it.
 
 - **Your Web Hosting resources**: the assistant receives instance identifiers,
   names and status, virtual host domain names and HTTPS metadata. The software
-  filters out connection information and application settings. It reads the
-  data on request and does not store it locally.
+  filters out connection information and application settings. To create or
+  delete a virtual host, it sends the instance identifier and domain name to
+  Gandi. It processes this data in memory for the request or the deletion
+  confirmation.
 
 ## Who receives it
 

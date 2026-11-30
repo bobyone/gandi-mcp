@@ -2,8 +2,9 @@
 # SPDX-FileContributor: bobyone
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-"""Read endpoints from https://api.gandi.net/docs/simplehosting/."""
+"""Endpoints from https://api.gandi.net/docs/simplehosting/."""
 
+from gandi_mcp.i18n.message import N_
 from gandi_mcp.operations.endpoint.endpoint import Endpoint
 from gandi_mcp.operations.operation_category import OperationCategory
 
@@ -25,4 +26,22 @@ VIRTUAL_HOST_LIST = Endpoint(
 )
 VIRTUAL_HOST_DETAILS = Endpoint(
     "web_hosting_virtual_host_details", "GET", VIRTUAL_HOST, READ, private_errors=True
+)
+VIRTUAL_HOST_CREATE = Endpoint(
+    "web_hosting_virtual_host_create",
+    "POST",
+    VIRTUAL_HOSTS,
+    OperationCategory.WRITE,
+    follow_up=VIRTUAL_HOST_DETAILS.name,
+    private_errors=True,
+)
+VIRTUAL_HOST_DELETE = Endpoint(
+    "web_hosting_virtual_host_delete",
+    "DELETE",
+    VIRTUAL_HOST,
+    OperationCategory.DESTRUCTIVE,
+    description=N_(
+        "delete the virtual host {virtual_host} from Web Hosting instance {instance_id}"
+    ),
+    private_errors=True,
 )
