@@ -140,6 +140,9 @@ in the UI says "not displayed".
 | Revocation | Cancelling a valid certificate for good; a destructive operation. | `revocation` | not displayed |
 | Certificate contact | The contact details attached to a certificate; personal data, never shown to the model (ADR 25). | `certificate_contact` | not displayed |
 | Domain verification | A TXT or CNAME validation value published by Gandi, for example for an ACME DNS-01 challenge. | `domain_verification` | not displayed |
+| Web Hosting instance | A managed hosting environment in the Gandi Web Hosting product, identified by an instance identifier. | `web_hosting_instance` | not displayed |
+| Instance identifier | The UUID that Gandi assigns to a Web Hosting instance. | `instance_id` | not displayed |
+| Virtual host | A website served by one Web Hosting instance and identified within it by its domain name. | `virtual_host` | not displayed |
 
 ## UI labels by language
 

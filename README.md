@@ -13,8 +13,10 @@ for Claude Desktop, Claude Code and Codex, on Windows, macOS and Linux. It
 covers the Gandi public API v5. Your Personal Access Token stays in your
 operating system keyring and never reaches the model.
 
-> **Status: pre-alpha.** Account management is available; Gandi features are
-> delivered in batches (see [ADR 1](docs/decisions/0001-project-framing.md)).
+> **Status: pre-alpha.** Manage accounts, domains, DNS, mail, certificates,
+> organizations and configuration templates, and consult billing and Web
+> Hosting resources. See [ADR 1](docs/decisions/0001-project-framing.md) for
+> the delivery plan.
 
 ## Documentation
 
@@ -32,6 +34,7 @@ operating system keyring and never reaches the model.
   [read the billing](docs/how-to/read-the-billing.md),
   [manage organizations and customers](docs/how-to/manage-organizations.md),
   [manage configuration templates](docs/how-to/manage-configuration-templates.md),
+  [read Web Hosting resources](docs/how-to/read-web-hosting.md),
   [add a Gandi operation](docs/how-to/add-an-operation.md),
   [run the checks](docs/how-to/run-the-checks.md),
   [build and test the MCP App](docs/how-to/build-the-ui.md),

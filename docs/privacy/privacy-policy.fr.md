@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 # Politique de confidentialité (projet)
 
 > Projet à faire valider par un professionnel du droit ; ne constitue pas un
-> conseil juridique. Version 1.1 du 30 novembre 2026. **Cette version
+> conseil juridique. Version 1.2 du 30 novembre 2026. **Cette version
 > française fait foi** ; les autres langues en sont des traductions. Elle sera
 > accessible depuis l'interface de la MCP App.
 >
@@ -101,6 +101,12 @@ responsable des données que vous traitez avec lui.
   sont jamais lues. Les certificats que vous téléchargez sont écrits dans le
   répertoire de travail et conservés jusqu'à ce que vous les supprimiez ; le
   modèle n'apprend que le nom de leurs fichiers.
+
+- **Vos ressources Web Hosting** : l'assistant reçoit les identifiants, les
+  noms et les états des instances, les noms de domaine des hôtes virtuels et
+  leurs métadonnées HTTPS. Le logiciel filtre les informations de connexion
+  et les paramètres des applications. Il lit les données à la demande sans
+  les conserver localement.
 
 ## Qui les reçoit
 

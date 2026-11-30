@@ -43,6 +43,10 @@ unless asked), through `operations/text_file_exporter.py` `TextFileExporter.expo
 | --- | --- | --- |
 | `billing_summary` | model | `BillingTools.billing_summary`; `OperationExecutor.run` |
 | `billing_prices` | model | `BillingTools.billing_prices`; `ProductType`; `catalogue_names`; `OperationExecutor.run` |
+| `web_hosting_instance_list` | model with a selected account | `WebHostingTools.instance_list`; `OperationExecutor.run`; Gandi checks the token |
+| `web_hosting_instance_details` | model with a selected account | `WebHostingTools.instance_details`; UUID validation; `OperationExecutor.run`; Gandi checks instance access |
+| `web_hosting_virtual_host_list` | model with a selected account | `WebHostingTools.virtual_host_list`; UUID validation; `OperationExecutor.run`; Gandi checks instance access |
+| `web_hosting_virtual_host_details` | model with a selected account | `WebHostingTools.virtual_host_details`; UUID and `DomainName` validation; `OperationExecutor.run`; Gandi checks resource access |
 | `user_identity` | model | `OrganizationResourceTools.user_identity`; `OrganizationRedactor.filter` |
 | `organization_details` | model | `OrganizationResourceTools.organization_details`; `OrganizationRedactor.filter` |
 | `organization_customers` | model | `OrganizationResourceTools.organization_customers`; `OrganizationRedactor.filter` |
@@ -130,6 +134,13 @@ unless asked), through `operations/text_file_exporter.py` `TextFileExporter.expo
 | App-only tools cannot be called outside the MCP App. | `test_accounts_app_tools.py::test_app_tools_are_refused_without_mcp_apps`, `test_livedns_app_tools.py::test_the_records_reader_is_refused_without_mcp_apps`, `test_mail_read_tools.py::test_the_app_tools_show_the_addresses_to_the_app_only`, `tests/protocol/tools/mail/test_mail_write_tools.py::test_a_password_is_typed_on_the_page_or_given_by_the_app_only`, `tests/protocol/app/test_organization_app_tools.py::test_the_tools_are_refused_without_mcp_apps` |
 | A local page answers only its single-use code, from the user's browser. | `tests/local_pages/starlette/test_starlette_local_page_server.py::test_untrusted_requests_are_refused`, `::test_unknown_and_expired_pages`, `::test_confirmation_is_answered_once` |
 | Untrusted Gandi data shown on a local page cannot inject markup. | `test_starlette_local_page_server.py::test_confirmation_page_escapes_untrusted_data` |
+
+### Web Hosting
+
+| Guarantee | Test |
+| --- | --- |
+| A read-only account can read Web Hosting instances and virtual hosts through its own token. A virtual host is scoped to one Web Hosting instance. Invalid account, identifier, domain name or page values cause no Gandi request. | `tests/protocol/tools/web_hosting/test_web_hosting_tools.py::test_reads_are_scoped_paginated_and_minimized`, `::test_invalid_inputs_never_reach_gandi` |
+| Web Hosting results sent to the model are allowlisted and framed as untrusted. Connection details, application settings and upstream error details stay private. A denied or malformed upstream response returns an error. | `tests/protocol/tools/web_hosting/test_web_hosting_tools.py::test_reads_are_scoped_paginated_and_minimized`, `::test_failed_reads_keep_upstream_content_private` |
 
 ### Billing, Organization and token renewal
 
