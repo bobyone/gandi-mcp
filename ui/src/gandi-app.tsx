@@ -9,15 +9,18 @@ import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
 import { I18nextProvider } from "react-i18next";
 import { McpAccountsApi } from "./api/mcp/mcp-accounts-api";
+import { McpBillingApi } from "./api/mcp/mcp-billing-api";
 import { McpCertificatesApi } from "./api/mcp/mcp-certificates-api";
 import { McpDomainsApi } from "./api/mcp/mcp-domains-api";
 import { McpLiveDnsApi } from "./api/mcp/mcp-livedns-api";
 import { McpMailApi } from "./api/mcp/mcp-mail-api";
+import { McpOrganizationsApi } from "./api/mcp/mcp-organizations-api";
 import { AccountsScreen } from "./components/accounts/accounts-screen";
 import { CertificatesScreen } from "./components/certificates/certificates-screen";
 import { DomainsScreen } from "./components/domains/domains-screen";
 import { ZoneScreen } from "./components/livedns/zone-screen";
 import { MailScreen } from "./components/mail/mail-screen";
+import { OrganizationsScreen } from "./components/organizations/organizations-screen";
 import { createI18n, negotiate } from "./i18n/i18n";
 
 export interface GandiAppProps {
@@ -26,7 +29,7 @@ export interface GandiAppProps {
   readonly error: Error | null;
 }
 
-/** Root of the MCP App: host theme and language, then the accounts, domains, DNS zone, mailboxes and certificates tabs. */
+/** Root of the MCP App: host theme and language, then the accounts, organizations, domains, DNS zone, mailboxes and certificates tabs. */
 export function GandiApp({ app, error }: GandiAppProps) {
   const context = app?.getHostContext();
   useHostStyles(app, context ?? null);
@@ -53,6 +56,8 @@ export function GandiApp({ app, error }: GandiAppProps) {
       app
         ? {
             accounts: new McpAccountsApi(app),
+            billing: new McpBillingApi(app),
+            organizations: new McpOrganizationsApi(app),
             domains: new McpDomainsApi(app),
             livedns: new McpLiveDnsApi(app),
             mail: new McpMailApi(app),
@@ -76,7 +81,10 @@ export function GandiApp({ app, error }: GandiAppProps) {
       ) : (
         <Tabs defaultActiveKey="accounts" mountOnEnter unmountOnExit className="px-3 pt-2">
           <Tab eventKey="accounts" title={i18n.t("tab.accounts")}>
-            <AccountsScreen api={api.accounts} />
+            <AccountsScreen api={api.accounts} billing={api.billing} />
+          </Tab>
+          <Tab eventKey="organizations" title={i18n.t("tab.organizations")}>
+            <OrganizationsScreen organizations={api.organizations} accounts={api.accounts} />
           </Tab>
           <Tab eventKey="domains" title={i18n.t("tab.domains")}>
             <DomainsScreen domains={api.domains} accounts={api.accounts} />

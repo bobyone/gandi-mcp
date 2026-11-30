@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Update selected organization details through a private prefilled confirmation."""
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from typing import override
 
 from gandi_mcp.accounts.environment import Environment
@@ -24,7 +24,11 @@ class OrganizationChange(OrganizationWrite):
         country: str | None,
         language: Language | None,
         reseller: bool | None,
+        preset: Mapping[DetailField, str] | None = None,
     ) -> None:
+        """``preset`` gives the details from the App; they replace ``fields``."""
+        if preset is not None:
+            fields = tuple(preset)
         if reseller is False:
             raise InvalidOrganizationInputError("Gandi cannot remove reseller status")
         settings = {
@@ -38,7 +42,9 @@ class OrganizationChange(OrganizationWrite):
         }
         if DetailField.LEGAL_NAME in fields or (not fields and not settings):
             raise InvalidOrganizationInputError("select writable organization details")
-        super().__init__(endpoints.UPDATE, {"organization": organization}, settings, fields)
+        super().__init__(
+            endpoints.UPDATE, {"organization": organization}, settings, fields, preset=preset
+        )
 
     @override
     async def prepare(

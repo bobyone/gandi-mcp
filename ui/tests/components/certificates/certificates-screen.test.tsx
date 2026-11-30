@@ -70,6 +70,7 @@ function fakeAccounts(accounts: Account[] = [PERSO, WORK]) {
     remove: vi.fn<AccountsApi["remove"]>(),
     organizations: vi.fn<AccountsApi["organizations"]>(),
     setPayingOrganization: vi.fn<AccountsApi["setPayingOrganization"]>(),
+    renewToken: vi.fn<AccountsApi["renewToken"]>(),
   } satisfies AccountsApi;
 }
 

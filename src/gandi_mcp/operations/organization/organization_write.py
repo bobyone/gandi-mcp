@@ -33,7 +33,12 @@ UPDATE_CUSTOMER_DETAILS = N_("update the details of customer {customer} of resel
 
 
 class OrganizationWrite(EndpointOperation):
-    """Collect declared details privately and expose only a creation identifier."""
+    """Collect declared details privately and expose only a creation identifier.
+
+    From a model tool, the details are typed on the local confirmation page (ADR 17,
+    ADR 26). From the App, they are given (``preset``), checked here, and no
+    confirmation is asked (ADR 20, ADR 28).
+    """
 
     def __init__(
         self,
@@ -43,7 +48,9 @@ class OrganizationWrite(EndpointOperation):
         fields: Sequence[DetailField],
         *,
         required: Sequence[DetailField] = (),
+        preset: Mapping[DetailField, str] | None = None,
     ) -> None:
+        """Raises: InvalidOrganizationInputError, InvalidOrganizationIdError."""
         country = settings.get("country")
         if country is not None and (
             not isinstance(country, str) or not COUNTRY_CODE.fullmatch(country)
@@ -54,6 +61,7 @@ class OrganizationWrite(EndpointOperation):
         self._fields = tuple(dict.fromkeys(fields))
         self._required = frozenset(required)
         self._current: dict[str, JsonValue] = {}
+        self._preset = self._checked(preset) if preset is not None else None
         super().__init__(
             endpoint,
             self._path,
@@ -66,10 +74,25 @@ class OrganizationWrite(EndpointOperation):
             },
         )
 
+    def _checked(self, preset: Mapping[DetailField, str]) -> dict[DetailField, str]:
+        if not set(preset) <= set(self._fields):
+            raise InvalidOrganizationInputError("the details include a field that cannot be set")
+        invalid = sorted(
+            field.value for field, value in preset.items() if not self._valid(field, value)
+        )
+        if invalid:
+            raise InvalidOrganizationInputError(f"invalid details: {', '.join(invalid)}")
+        missing = sorted(field.value for field in self._required if field not in preset)
+        if missing:
+            raise InvalidOrganizationInputError(f"missing details: {', '.join(missing)}")
+        if not preset and not self._settings:
+            raise InvalidOrganizationInputError("enter at least one detail to change")
+        return {field: value.strip() for field, value in preset.items()}
+
     @property
     @override
     def needs_confirmation(self) -> bool:
-        return True
+        return self._preset is None
 
     @property
     @override
@@ -90,6 +113,8 @@ class OrganizationWrite(EndpointOperation):
 
     @override
     def inputs(self) -> tuple[ConfirmationInput, ...]:
+        if self._preset is not None:
+            return ()
         return tuple(
             PrivateTextInput(
                 LABELS[field],
@@ -149,6 +174,11 @@ class OrganizationWrite(EndpointOperation):
     def check_current(self, details: Mapping[str, JsonValue]) -> None:
         """Validate any restrictions that depend on the target's current details."""
 
+    async def check_given(
+        self, client: GandiClient, environment: Environment, token: PersonalAccessToken
+    ) -> None:
+        """Check the given details against the target before sending them; none by default."""
+
     @override
     async def execute(
         self,
@@ -157,13 +187,17 @@ class OrganizationWrite(EndpointOperation):
         token: PersonalAccessToken,
         answer: ConfirmationAnswer | None = None,
     ) -> GandiResponse:
-        if answer is None:
-            raise PrivateInputMissingError("organization writes require a confirmation")
         body: dict[str, JsonValue] = dict(self._settings)
-        for field in self._fields:
-            value = answer.private_values.get(field)
-            if value is not None:
-                body[field] = value.reveal().strip()
+        if self._preset is not None:
+            await self.check_given(client, environment, token)
+            body.update({field.value: value for field, value in self._preset.items()})
+        elif answer is None:
+            raise PrivateInputMissingError("organization writes require a confirmation")
+        else:
+            for field in self._fields:
+                value = answer.private_values.get(field)
+                if value is not None:
+                    body[field] = value.reveal().strip()
         response = await EndpointOperation(self.endpoint, self._path, body=body).execute(
             client, environment, token
         )

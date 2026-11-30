@@ -18,6 +18,10 @@ All notable changes are documented here. The format follows
   Confirm deletions and customer releases outside the model. Renew a Personal Access
   Token and store the replacement in the OS keyring after checking the Gandi user.
   Explain what to check when Gandi refuses an organization or customer deletion. (#27)
+- MCP App: a "Billing" panel in the "Accounts" screen, with the billing summary and
+  the token renewal, and an "Organizations" screen to read, create, edit and delete
+  organizations and the customers of a reseller. Its app-only tools read and write
+  the organization details, which the model never sees. (#27)
 - Create and update organizations and reseller customers through private confirmations.
   Updates prefill the selected contact details on the local page. (#27)
 

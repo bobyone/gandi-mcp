@@ -101,7 +101,7 @@ generated and held in server memory. Neither is sent to a recipient or logged.
 | Legal basis | [Same as P1] |
 | Data subjects | The user and organization and customer contacts. |
 | Data categories | User identity, organization and customer details, billing balances and price catalogue. |
-| Recipients | Gandi SAS. The LLM provider receives billing results and the minimized identity, organization and customer fields. |
+| Recipients | Gandi SAS. The LLM provider receives billing results and the minimized identity, organization and customer fields, never the details read or typed in the MCP App. |
 | Transfers outside the EU | Minimized tool results: depending on the LLM provider, as in P1. |
 | Retention | Fetched on demand and kept in memory for the tool call or pending confirmation. LLM retention follows P1. |
-| Security measures | An allowlist limits model results. Gandi error details are removed. All organization and customer writes require private local confirmation. The local page shows only the selected current contact details and collects the new ones. The initial values expire or are discarded when the page is answered. Creation results contain only the created identifier. |
+| Security measures | An allowlist limits model results. Gandi error details are removed. The MCP App shows the full details and sends the ones the user types there to Gandi; its tools are refused to a client that does not render the App, and their results never reach the model. Organization and customer writes from the model require private local confirmation. The local page shows only the selected current contact details and collects the new ones. The initial values expire or are discarded when the page is answered. Creation results contain only the created identifier. |

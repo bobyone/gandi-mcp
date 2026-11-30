@@ -57,6 +57,7 @@ from gandi_mcp.protocol.app.accounts_app_tools import AccountsAppTools
 from gandi_mcp.protocol.app.app_resource import load_app_html
 from gandi_mcp.protocol.app.livedns_app_tools import LiveDnsAppTools
 from gandi_mcp.protocol.app.mail_app_tools import MailAppTools
+from gandi_mcp.protocol.app.organization_app_tools import OrganizationAppTools
 from gandi_mcp.protocol.error_presenter import ErrorPresenter
 from gandi_mcp.protocol.server_factory import create_server
 from gandi_mcp.protocol.tools.accounts_tools import AccountsTools
@@ -364,11 +365,17 @@ class ApplicationContainer(containers.DeclarativeContainer):
         ),
         mail_write_factory,
     )
+    # The "Organizations" screen shows the details (ADR 28): no organization redactor.
+    organization_app_tools = providers.Singleton(
+        OrganizationAppTools, app_tool_runner, accounts_tools
+    )
 
     server = providers.Singleton(
         create_server,
         version=config.app.version,
         tool_modules=tool_modules,
-        app_modules=providers.List(accounts_app_tools, livedns_app_tools, mail_app_tools),
+        app_modules=providers.List(
+            accounts_app_tools, livedns_app_tools, mail_app_tools, organization_app_tools
+        ),
         closers=providers.List(gandi_client.provided.close, local_pages.provided.close),
     )

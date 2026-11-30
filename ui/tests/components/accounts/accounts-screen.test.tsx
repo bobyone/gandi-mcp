@@ -7,6 +7,8 @@ import { I18nextProvider } from "react-i18next";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { AccountsError, type Account } from "../../../src/api/account";
 import type { AccountsApi } from "../../../src/api/accounts-api";
+import { BillingError } from "../../../src/api/billing";
+import type { BillingApi } from "../../../src/api/billing-api";
 import { AccountsScreen } from "../../../src/components/accounts/accounts-screen";
 import { createI18n } from "../../../src/i18n/i18n";
 
@@ -52,13 +54,24 @@ function fakeApi(accounts: Account[] = [PERSO, PRO]) {
     setPayingOrganization: vi
       .fn<AccountsApi["setPayingOrganization"]>()
       .mockResolvedValue({ ...PERSO, payingOrganization: "org-1" }),
+    renewToken: vi.fn<AccountsApi["renewToken"]>().mockResolvedValue("2027-01-31T10:00:00+00:00"),
   } satisfies AccountsApi;
 }
 
-function show(api: AccountsApi) {
+function fakeBilling() {
+  return {
+    summary: vi.fn<BillingApi["summary"]>().mockResolvedValue({
+      annualBalance: 120.5,
+      outstandingAmount: 0,
+      prepaid: { amount: 42, currency: "EUR", warningThreshold: 10 },
+    }),
+  } satisfies BillingApi;
+}
+
+function show(api: AccountsApi, billing: BillingApi = fakeBilling()) {
   render(
     <I18nextProvider i18n={i18n}>
-      <AccountsScreen api={api} />
+      <AccountsScreen api={api} billing={billing} />
     </I18nextProvider>,
   );
   return userEvent.setup();
@@ -355,5 +368,51 @@ describe("AccountsScreen", () => {
     expect(await within(await screen.findByRole("dialog")).findByRole("alert")).toHaveTextContent(
       "The operation failed",
     );
+  });
+
+  it("shows the billing of an account and renews its token after a confirmation", async () => {
+    const api = fakeApi();
+    const billing = fakeBilling();
+    api.renewToken
+      .mockResolvedValueOnce({ confirmationId: "c-1" })
+      .mockResolvedValueOnce("2027-01-31T10:00:00+00:00");
+    const user = show(api, billing);
+
+    const menu = await openActions(user, "Perso");
+    await user.click(menu.getByRole("button", { name: "Billing" }));
+    const dialog = await screen.findByRole("dialog", { name: "Billing of Perso" });
+    expect(await within(dialog).findByText("€120.50")).toBeInTheDocument();
+    expect(within(dialog).getByText("€42.00")).toBeInTheDocument();
+    expect(billing.summary).toHaveBeenCalledWith("Perso");
+
+    await user.click(within(dialog).getByRole("button", { name: "Renew the token" }));
+    await user.click(await screen.findByRole("button", { name: "Continue" }));
+
+    expect(api.renewToken).toHaveBeenNthCalledWith(1, "Perso", undefined);
+    expect(api.renewToken).toHaveBeenNthCalledWith(2, "Perso", "c-1");
+    expect(await screen.findByText(/The token of Perso is renewed/)).toBeInTheDocument();
+  });
+
+  it("explains a billing summary that cannot be read", async () => {
+    const billing = fakeBilling();
+    billing.summary.mockRejectedValue(new BillingError("Gandi refused the request."));
+    const user = show(fakeApi(), billing);
+
+    const menu = await openActions(user, "Pro");
+    await user.click(menu.getByRole("button", { name: "Billing" }));
+
+    expect(await screen.findByText("Gandi refused the request.")).toBeInTheDocument();
+  });
+
+  it("says when an account has no prepaid account", async () => {
+    const billing = fakeBilling();
+    billing.summary.mockResolvedValue({ annualBalance: 3, outstandingAmount: null, prepaid: null });
+    const user = show(fakeApi(), billing);
+
+    const menu = await openActions(user, "Pro");
+    await user.click(menu.getByRole("button", { name: "Billing" }));
+
+    expect(await screen.findByText(/no prepaid account/)).toBeInTheDocument();
+    expect(screen.getByText("3")).toBeInTheDocument();
   });
 });

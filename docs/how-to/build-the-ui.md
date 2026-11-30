@@ -37,14 +37,18 @@ if the build changed, the hook fails; add the rebuilt files and commit again.
 
 ## Structure
 
-- `src/api/`: `AccountsApi`, `DomainsApi`, `LiveDnsApi` and `MailApi`
-  (abstractions) and, in `mcp/`, `McpAccountsApi` (app-only account tools),
+- `src/api/`: `AccountsApi`, `BillingApi`, `OrganizationsApi`, `DomainsApi`,
+  `LiveDnsApi` and `MailApi` (abstractions) and, in `mcp/`, `McpAccountsApi`
+  (app-only account tools), `McpBillingApi` (the `billing_summary` tool of the
+  model), `McpOrganizationsApi` (the app-only organization tools and the
+  confirmed removal tools of the model, see ADR 28),
   `McpDomainsApi` (the domain tools of the model, see ADR 12),
   `McpLiveDnsApi` (the app-only `app_livedns_records` and the LiveDNS tools of
   the model, see ADR 16), `McpMailApi` (the app-only `app_mail_*` tools and
   the mail tools of the model, see ADR 20) and `McpCertificatesApi` (the
   certificate read tools of the model, see ADR 25).
-- `src/components/`: the tabs, the "Accounts" screen (`accounts/`), the
+- `src/components/`: the tabs, the "Accounts" screen (`accounts/`, with its
+  "Billing" panel), the "Organizations" screen (`organizations/`), the
   "Domains" screen (`domains/`), the "DNS zone" screen (`livedns/`) and the
   "Mailboxes" screen (`mail/`) with their dialogs, and the read-only
   "Certificates" screen (`certificates/`).

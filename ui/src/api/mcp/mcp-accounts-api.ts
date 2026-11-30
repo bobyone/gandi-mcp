@@ -82,6 +82,14 @@ export class McpAccountsApi implements AccountsApi {
     return this.verified(await this.call("app_replace_account_token", { name, token }));
   }
 
+  async renewToken(name: string, confirmationId?: string): Promise<string | PendingConfirmation> {
+    const result = await this.call("renew_account_token", {
+      name,
+      ...(confirmationId !== undefined && { confirmation_id: confirmationId }),
+    });
+    return pendingOf(result) ?? String(result.expires_at);
+  }
+
   async changeEnvironment(
     name: string,
     environment: Environment,

@@ -154,6 +154,27 @@ describe("McpAccountsApi", () => {
     ]);
   });
 
+  it("renews a token, after a confirmation the server asks for", async () => {
+    const fake = {
+      callServerTool: vi
+        .fn()
+        .mockResolvedValueOnce({
+          structuredContent: { status: "confirmation_pending", confirmation_id: "c-1" },
+        })
+        .mockResolvedValueOnce({
+          structuredContent: { status: "renewed", expires_at: "2027-01-31T10:00:00+00:00" },
+        }),
+    };
+    const api = new McpAccountsApi(fake);
+
+    await expect(api.renewToken("Perso")).resolves.toEqual({ confirmationId: "c-1" });
+    await expect(api.renewToken("Perso", "c-1")).resolves.toBe("2027-01-31T10:00:00+00:00");
+    expect(fake.callServerTool).toHaveBeenLastCalledWith({
+      name: "renew_account_token",
+      arguments: { name: "Perso", confirmation_id: "c-1" },
+    });
+  });
+
   it("lists the organizations of an account as text", async () => {
     const fake = caller({
       structuredContent: {

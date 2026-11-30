@@ -121,6 +121,15 @@ defaults to `never`; `match` and `always` require an edited email address.
 An invalid selection raises `InvalidOrganizationInputError`. No configuration
 key is required.
 
+From the App, `OrganizationAppTools` builds the same commands with the details
+given as arguments (`preset`, a mapping of `DetailField` to text): they ask no
+input nor confirmation, and `OrganizationWrite` checks the given details before
+any call (only fields the write accepts, formats, required fields, at least one
+change; `InvalidOrganizationInputError` otherwise). For a change, the given
+fields replace the selected ones. `check_given` runs before the request:
+`CustomerChange` reads the customer first when the names change, to keep the
+names of an individual unchanged.
+
 ### Operation: `gandi_mcp.operations.operation.Operation`
 
 A command: one Gandi call on behalf of an account (ADR 4).
@@ -1056,6 +1065,7 @@ conversation and never to invent a confirmation identifier.
 | `app.app_resource` | Serves `ui://gandi/app.html` (`text/html;profile=mcp-app`, empty CSP domains) from `protocol/app/static/app.html`, built from `ui/` and committed (ADR 5); `AppResourceMissingError` when missing. |
 | `app.accounts_app_tools.AccountsAppTools` | `open_gandi_app` (model and app) and the app-only tools `app_list_accounts`, `app_add_account`, `app_update_account`, `app_replace_account_token`, `app_change_account_environment`, `app_remove_account`. Only these receive a token. They refuse clients that did not negotiate MCP Apps. Removing an account and allowing writes are confirmed through the same chain as for the model (elicitation, else local page); `app_update_account` and `app_remove_account` accept the `confirmation_id` of a pending confirmation. |
 | `app.mail_app_tools.MailAppTools` | The app-only `app_mail_mailboxes`, `app_mail_mailbox` and `app_mail_forwards`: the same reads with the `MailAppView` (addresses, aliases, destinations, responder message), presented with the secret filter only; and the app-only writes taking the private values as arguments, not confirmed again: `app_mail_mailbox_create`, `app_mail_mailbox_aliases_set`, `app_mail_mailbox_responder_set`, `app_mail_mailbox_password_set`, `app_mail_forward_create`, `app_mail_forward_update`. Refused unless the client negotiated MCP Apps. |
+| `app.organization_app_tools.OrganizationAppTools` | The app-only reads with the organization details, `app_user_identity`, `app_organization`, `app_organization_customers` and `app_organization_customer`, presented with the secret filter only (no `OrganizationRedactor`, ADR 28); and the app-only writes taking the details as arguments, not confirmed again: `app_organization_create`, `app_organization_update`, `app_customer_create`, `app_customer_update`. Deletions and releases go through the confirmed model tools. Refused unless the client negotiated MCP Apps. |
 | `app.livedns_app_tools.LiveDnsAppTools` | The app-only `app_livedns_records`: a page of records of a zone with their full values, for the "DNS zone" screen (ADR 16). Same parameters as `livedns_records`; its own `EndpointToolRunner` presents results with the secret filter only, without the long text filter. Refused unless the client negotiated MCP Apps. |
 
 The UI (`ui/src/`, TypeScript, React-Bootstrap) has the same layering:
