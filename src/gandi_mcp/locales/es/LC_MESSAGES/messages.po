@@ -1080,3 +1080,26 @@ msgstr "Introduzca al menos un dato que desee cambiar."
 # needs-review
 msgid "Enter an email address before applying it to domain owners."
 msgstr "Introduzca una dirección de correo electrónico antes de aplicarla a los titulares de los dominios."
+
+# needs-review
+#, python-brace-format
+msgid "Delete configuration template {template_id}."
+msgstr "Eliminar la plantilla {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Edit configuration template {template_id}."
+msgstr "Editar la plantilla {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Apply configuration template {template_id} to {domain}. This can replace live DNS settings."
+msgstr "Aplicar la plantilla {template_id} a {domain}. Esto puede reemplazar la configuración DNS activa."
+
+# needs-review
+msgid "Create a configuration template."
+msgstr "Crear plantilla"
+
+# needs-review
+msgid "Configuration template settings (JSON)"
+msgstr "Configuración (JSON)"

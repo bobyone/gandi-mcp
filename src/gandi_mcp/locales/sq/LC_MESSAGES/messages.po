@@ -1082,3 +1082,26 @@ msgstr "Vendosni të paktën një të dhënë për ta ndryshuar."
 # needs-review
 msgid "Enter an email address before applying it to domain owners."
 msgstr "Vendosni një adresë poste elektronike para se ta zbatoni për pronarët e domeneve."
+
+# needs-review
+#, python-brace-format
+msgid "Delete configuration template {template_id}."
+msgstr "Fshi modelin {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Edit configuration template {template_id}."
+msgstr "Redakto modelin {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Apply configuration template {template_id} to {domain}. This can replace live DNS settings."
+msgstr "Zbato modelin {template_id} te {domain}. Kjo mund të zëvendësojë cilësimet aktive të DNS-së."
+
+# needs-review
+msgid "Create a configuration template."
+msgstr "Krijo model"
+
+# needs-review
+msgid "Configuration template settings (JSON)"
+msgstr "Cilësimet (JSON)"

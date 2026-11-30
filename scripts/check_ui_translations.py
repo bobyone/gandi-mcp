@@ -96,6 +96,8 @@ GLOSSARY_KEYS = {
     "Release": "action.release",
     "Token renewal": "action.renewToken",
     "Organization": "tab.organizations",
+    "Configuration template": "tab.templates",
+    "Template dispatch": "template.dispatch",
 }
 SOURCE_LANGUAGE = "en"
 KEY_CALL = re.compile(r"""\bt\(\s*(["'`])((?:(?!\1).)+)\1""")

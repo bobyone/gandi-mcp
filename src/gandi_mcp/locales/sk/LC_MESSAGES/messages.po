@@ -1064,3 +1064,26 @@ msgstr "Zadajte aspoň jeden údaj, ktorý chcete zmeniť."
 # needs-review
 msgid "Enter an email address before applying it to domain owners."
 msgstr "Pred použitím u vlastníkov domén zadajte e-mailovú adresu."
+
+# needs-review
+#, python-brace-format
+msgid "Delete configuration template {template_id}."
+msgstr "Odstrániť šablónu {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Edit configuration template {template_id}."
+msgstr "Upraviť šablónu {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Apply configuration template {template_id} to {domain}. This can replace live DNS settings."
+msgstr "Použiť šablónu {template_id} pre doménu {domain}. Môže to nahradiť aktívne nastavenia DNS."
+
+# needs-review
+msgid "Create a configuration template."
+msgstr "Vytvoriť šablónu"
+
+# needs-review
+msgid "Configuration template settings (JSON)"
+msgstr "Nastavenia (JSON)"

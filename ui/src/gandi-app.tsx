@@ -15,12 +15,14 @@ import { McpDomainsApi } from "./api/mcp/mcp-domains-api";
 import { McpLiveDnsApi } from "./api/mcp/mcp-livedns-api";
 import { McpMailApi } from "./api/mcp/mcp-mail-api";
 import { McpOrganizationsApi } from "./api/mcp/mcp-organizations-api";
+import { McpTemplatesApi } from "./api/mcp/mcp-templates-api";
 import { AccountsScreen } from "./components/accounts/accounts-screen";
 import { CertificatesScreen } from "./components/certificates/certificates-screen";
 import { DomainsScreen } from "./components/domains/domains-screen";
 import { ZoneScreen } from "./components/livedns/zone-screen";
 import { MailScreen } from "./components/mail/mail-screen";
 import { OrganizationsScreen } from "./components/organizations/organizations-screen";
+import { TemplatesScreen } from "./components/templates/templates-screen";
 import { createI18n, negotiate } from "./i18n/i18n";
 
 export interface GandiAppProps {
@@ -62,6 +64,7 @@ export function GandiApp({ app, error }: GandiAppProps) {
             livedns: new McpLiveDnsApi(app),
             mail: new McpMailApi(app),
             certificates: new McpCertificatesApi(app),
+            templates: new McpTemplatesApi(app),
           }
         : null,
     [app],
@@ -97,6 +100,9 @@ export function GandiApp({ app, error }: GandiAppProps) {
           </Tab>
           <Tab eventKey="certificates" title={i18n.t("tab.certificates")}>
             <CertificatesScreen certificates={api.certificates} accounts={api.accounts} />
+          </Tab>
+          <Tab eventKey="templates" title={i18n.t("tab.templates")}>
+            <TemplatesScreen api={api.templates} accounts={api.accounts} />
           </Tab>
         </Tabs>
       )}

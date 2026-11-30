@@ -1065,3 +1065,26 @@ msgstr "Унесите бар један податак за измену."
 # needs-review
 msgid "Enter an email address before applying it to domain owners."
 msgstr "Унесите адресу е-поште пре примене на власнике домена."
+
+# needs-review
+#, python-brace-format
+msgid "Delete configuration template {template_id}."
+msgstr "Обришите шаблон {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Edit configuration template {template_id}."
+msgstr "Уредите шаблон {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Apply configuration template {template_id} to {domain}. This can replace live DNS settings."
+msgstr "Примените шаблон {template_id} на {domain}. Ово може заменити активна DNS подешавања."
+
+# needs-review
+msgid "Create a configuration template."
+msgstr "Направи шаблон"
+
+# needs-review
+msgid "Configuration template settings (JSON)"
+msgstr "Подешавања (JSON)"

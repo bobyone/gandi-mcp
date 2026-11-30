@@ -96,6 +96,7 @@ from gandi_mcp.secrets.exceptions import (
     SecretNotFoundError,
     SecretStoreError,
 )
+from gandi_mcp.templates.exceptions import InvalidTemplateInputError
 from gandi_mcp.token_entry.exceptions import TokenEntryError
 
 NO_ACCOUNT = N_("No Gandi account is configured: add one first.")
@@ -302,6 +303,7 @@ MESSAGES: Mapping[type[Exception], Message] = {
     InvalidEndpointArgumentsError: INVALID_INPUT,
     InvalidBillingInputError: INVALID_INPUT,
     InvalidOrganizationInputError: INVALID_INPUT,
+    InvalidTemplateInputError: INVALID_INPUT,
     SnapshotFailedError: SNAPSHOT_FAILED,
     TooManyRecordsError: TOO_MANY_RECORDS,
     InvalidRecordError: INVALID_RECORD,

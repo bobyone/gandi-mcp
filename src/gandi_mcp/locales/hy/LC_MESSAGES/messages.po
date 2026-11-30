@@ -1066,3 +1066,26 @@ msgstr "Մուտքագրեք փոփոխելու առնվազն մեկ տվյալ
 # needs-review
 msgid "Enter an email address before applying it to domain owners."
 msgstr "Մուտքագրեք էլփոստի հասցեն՝ նախքան այն տիրույթների սեփականատերերի վրա կիրառելը։"
+
+# needs-review
+#, python-brace-format
+msgid "Delete configuration template {template_id}."
+msgstr "Ջնջել {template_id} կաղապարը։"
+
+# needs-review
+#, python-brace-format
+msgid "Edit configuration template {template_id}."
+msgstr "Խմբագրել {template_id} կաղապարը։"
+
+# needs-review
+#, python-brace-format
+msgid "Apply configuration template {template_id} to {domain}. This can replace live DNS settings."
+msgstr "Կիրառել {template_id} կաղապարը {domain} տիրույթի համար։ Սա կարող է փոխարինել գործող DNS կարգավորումները։"
+
+# needs-review
+msgid "Create a configuration template."
+msgstr "Ստեղծել կաղապար"
+
+# needs-review
+msgid "Configuration template settings (JSON)"
+msgstr "Կարգավորումներ (JSON)"

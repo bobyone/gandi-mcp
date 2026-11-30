@@ -1074,3 +1074,26 @@ msgstr "Adjon meg legalább egy módosítandó adatot."
 # needs-review
 msgid "Enter an email address before applying it to domain owners."
 msgstr "Adjon meg e-mail-címet, mielőtt alkalmazná a domain tulajdonosaira."
+
+# needs-review
+#, python-brace-format
+msgid "Delete configuration template {template_id}."
+msgstr "A(z) {template_id} sablon törlése."
+
+# needs-review
+#, python-brace-format
+msgid "Edit configuration template {template_id}."
+msgstr "A(z) {template_id} sablon szerkesztése."
+
+# needs-review
+#, python-brace-format
+msgid "Apply configuration template {template_id} to {domain}. This can replace live DNS settings."
+msgstr "A(z) {template_id} sablon alkalmazása erre a tartományra: {domain}. Ez felülírhatja az aktív DNS-beállításokat."
+
+# needs-review
+msgid "Create a configuration template."
+msgstr "Sablon létrehozása"
+
+# needs-review
+msgid "Configuration template settings (JSON)"
+msgstr "Beállítások (JSON)"

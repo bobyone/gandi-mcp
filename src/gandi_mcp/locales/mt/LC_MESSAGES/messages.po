@@ -1117,3 +1117,26 @@ msgstr "Daħħal mill-inqas dettall wieħed x’tibdel."
 # needs-review
 msgid "Enter an email address before applying it to domain owners."
 msgstr "Daħħal indirizz tal-email qabel tapplikah għas-sidien tad-dominji."
+
+# needs-review
+#, python-brace-format
+msgid "Delete configuration template {template_id}."
+msgstr "Ħassar il-mudell {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Edit configuration template {template_id}."
+msgstr "Editja l-mudell {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Apply configuration template {template_id} to {domain}. This can replace live DNS settings."
+msgstr "Applika l-mudell {template_id} għal {domain}. Dan jista’ jissostitwixxi s-settings attivi tad-DNS."
+
+# needs-review
+msgid "Create a configuration template."
+msgstr "Oħloq mudell"
+
+# needs-review
+msgid "Configuration template settings (JSON)"
+msgstr "Issettjar (JSON)"

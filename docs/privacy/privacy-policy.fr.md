@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 # Politique de confidentialité (projet)
 
 > Projet à faire valider par un professionnel du droit ; ne constitue pas un
-> conseil juridique. Version 1.0 du 30 novembre 2026. **Cette version
+> conseil juridique. Version 1.1 du 30 novembre 2026. **Cette version
 > française fait foi** ; les autres langues en sont des traductions. Elle sera
 > accessible depuis l'interface de la MCP App.
 >
@@ -22,6 +22,11 @@ responsable des données que vous traitez avec lui.
 
 ## Ce que le logiciel traite
 
+- **Modèles de configuration**. Les réglages peuvent contenir des
+  identifiants de boîte mail ou des données personnelles dans les valeurs
+  DNS et les redirections web. L’application ou la page locale privée
+  conserve ces réglages en mémoire et les transmet à Gandi. Le modèle d’IA
+  reçoit des métadonnées limitées et les états des applications.
 - **Vos Personal Access Tokens Gandi** : conservés dans le trousseau de votre
   système d'exploitation, envoyés uniquement à l'API Gandi, jamais montrés au
   modèle d'IA. Vous les saisissez dans l'application ou sur une page

@@ -1099,3 +1099,26 @@ msgstr "Introduceți cel puțin un detaliu de modificat."
 # needs-review
 msgid "Enter an email address before applying it to domain owners."
 msgstr "Introduceți o adresă de e-mail înainte de a o aplica proprietarilor domeniilor."
+
+# needs-review
+#, python-brace-format
+msgid "Delete configuration template {template_id}."
+msgstr "Șterge șablonul {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Edit configuration template {template_id}."
+msgstr "Editează șablonul {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Apply configuration template {template_id} to {domain}. This can replace live DNS settings."
+msgstr "Aplică șablonul {template_id} la {domain}. Setările DNS active pot fi înlocuite."
+
+# needs-review
+msgid "Create a configuration template."
+msgstr "Creează șablon"
+
+# needs-review
+msgid "Configuration template settings (JSON)"
+msgstr "Setări (JSON)"
