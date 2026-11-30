@@ -1,6 +1,6 @@
 ---
 name: gandi-mcp-manage-web-hosting-virtual-hosts
-description: Create or delete a virtual host on a Gandi Web Hosting instance, or purge its cache. Use when a user asks to add or remove a virtual host or clear its cached responses.
+description: Manage virtual hosts on a Gandi Web Hosting instance. Use when a user asks to create or delete a virtual host, change its HTTPS strategy, or purge its cache.
 ---
 
 # Manage Web Hosting virtual hosts
@@ -21,6 +21,12 @@ description: Create or delete a virtual host on a Gandi Web Hosting instance, or
    the user and call `web_hosting_virtual_host_cache_purge`. Follow the
    same server confirmation flow. Report completion once the tool returns
    `status: done`.
+5. To change the HTTPS strategy, call
+   `web_hosting_virtual_host_https_strategy_update` with the same target
+   identifiers and the requested `https_strategy`. Map HTTP only to
+   `HTTP_only`, HTTP and HTTPS to `allow_HTTP_and_HTTPS`, and redirection
+   to HTTPS to `redirect_HTTP_to_HTTPS`. Follow the server confirmation
+   flow and report completion when the tool returns `status: done`.
 
 Read [the how-to](../../docs/how-to/manage-web-hosting-virtual-hosts.md) for
 the scope of these operations.

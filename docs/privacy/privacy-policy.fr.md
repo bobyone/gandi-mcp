@@ -107,8 +107,9 @@ responsable des données que vous traitez avec lui.
   leurs métadonnées HTTPS. Le logiciel filtre les informations de connexion
   et les paramètres des applications. Pour créer ou supprimer un hôte
   virtuel ou purger son cache, il transmet à Gandi l’identifiant de
-  l’instance et le nom de domaine. Il traite ces données en mémoire le
-  temps de la demande ou de la confirmation.
+  l’instance et le nom de domaine. Pour modifier la stratégie HTTPS,
+  il transmet également la stratégie que vous confirmez. Il traite ces
+  données en mémoire le temps de la demande ou de la confirmation.
 
 ## Qui les reçoit
 

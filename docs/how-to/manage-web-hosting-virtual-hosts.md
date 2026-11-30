@@ -23,6 +23,11 @@ SPDX-License-Identifier: GPL-2.0-or-later
    `web_hosting_virtual_host_cache_purge`. Verify the account, instance
    identifier and domain name in the confirmation prompt. The tool reports
    completion when Gandi confirms the purge.
+6. To change the HTTPS strategy, use
+   `web_hosting_virtual_host_https_strategy_update` with `https_strategy`
+   set to `HTTP_only`, `allow_HTTP_and_HTTPS` or `redirect_HTTP_to_HTTPS`.
+   Verify the account, instance identifier, domain name and strategy in the
+   server's confirmation prompt. Gandi requires a certificate for HTTPS.
 
 The integration tests use simulated responses based on the
 [Gandi Web Hosting API](https://api.gandi.net/docs/simplehosting/).

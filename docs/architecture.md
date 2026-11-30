@@ -1231,3 +1231,11 @@ It requires a writable account and a confirmation bound to the purge
 operation, account, instance identifier and domain name. The result
 adapter requires HTTP 204 and discards response data.
 See [ADR 32](decisions/0032-web-hosting-virtual-host-cache-purge.md).
+
+The HTTPS strategy update sends a PATCH request containing only
+`https_strategy`. `HttpsStrategy` accepts `HTTP_only`,
+`allow_HTTP_and_HTTPS` and `redirect_HTTP_to_HTTPS`. The update requires a
+writable account and a confirmation bound to the operation, account,
+instance identifier, domain name and strategy. The result adapter requires
+HTTP 200 and returns the allowlisted virtual host metadata.
+See [ADR 33](decisions/0033-web-hosting-https-strategy.md).

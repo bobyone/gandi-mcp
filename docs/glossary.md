@@ -144,6 +144,7 @@ in the UI says "not displayed".
 | Instance identifier | The UUID that Gandi assigns to a Web Hosting instance. | `instance_id` | not displayed |
 | Virtual host | A website served by one Web Hosting instance and identified within it by its domain name. | `virtual_host` | not displayed |
 | Virtual host cache | The temporary copies of responses served for one virtual host. Purging the cache removes those copies. | `virtual_host_cache` | server confirmation |
+| HTTPS strategy | The virtual host setting that selects HTTP only, both HTTP and HTTPS, or redirection from HTTP to HTTPS. | `https_strategy` | server confirmation |
 
 ## UI labels by language
 

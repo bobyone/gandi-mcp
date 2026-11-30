@@ -88,6 +88,13 @@ def purged_virtual_host_cache_view(result: UntrustedResult) -> JsonValue:
     return _empty_view(result, "expected Web Hosting virtual host cache purge confirmation")
 
 
+def updated_virtual_host_view(result: UntrustedResult) -> JsonValue:
+    """Project the virtual host returned after its HTTPS strategy changed."""
+    if result.status != HTTPStatus.OK:
+        raise GandiUnexpectedResponseError("expected Web Hosting virtual host update confirmation")
+    return virtual_host_view(result.data)
+
+
 def _empty_view(result: UntrustedResult, unexpected_response: str) -> JsonValue:
     if result.status != HTTPStatus.NO_CONTENT:
         raise GandiUnexpectedResponseError(unexpected_response)

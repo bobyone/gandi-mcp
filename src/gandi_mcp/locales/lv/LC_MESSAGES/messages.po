@@ -1106,3 +1106,10 @@ msgid ""
 "delete the virtual host {virtual_host} from Web Hosting instance "
 "{instance_id}"
 msgstr "dzēst virtuālo resursdatoru {virtual_host} no Web Hosting instances {instance_id}"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"set the HTTPS strategy of virtual host {virtual_host} on Web Hosting instance "
+"{instance_id} to {https_strategy}"
+msgstr "iestatīt virtuālā resursdatora {virtual_host} HTTPS stratēģiju uz {https_strategy} Web Hosting instancē {instance_id}"

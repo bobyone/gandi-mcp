@@ -13,6 +13,7 @@ All notable changes are documented here. The format follows
 
 ### Added
 
+- Change the HTTPS strategy of a Web Hosting virtual host through MCP with user confirmation. (#38)
 - Purge a Web Hosting virtual host cache through MCP with user confirmation. (#36)
 - Create Web Hosting virtual hosts and confirm their deletion through MCP. (#34)
 - List and inspect Gandi Web Hosting instances and virtual hosts through

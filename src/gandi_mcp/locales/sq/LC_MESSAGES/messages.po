@@ -1119,3 +1119,10 @@ msgid ""
 "delete the virtual host {virtual_host} from Web Hosting instance "
 "{instance_id}"
 msgstr "fshi hostin virtual {virtual_host} nga instanca Web Hosting {instance_id}"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"set the HTTPS strategy of virtual host {virtual_host} on Web Hosting instance "
+"{instance_id} to {https_strategy}"
+msgstr "cakto strategjinë HTTPS të hostit virtual {virtual_host} në instancën Web Hosting {instance_id} në {https_strategy}"
