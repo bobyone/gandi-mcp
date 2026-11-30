@@ -352,6 +352,7 @@
   "field.country.help": "Landskod med två bokstäver, till exempel SE.",
   "field.country.invalid": "Ange en landskod med två bokstäver.",
   "field.organizationLanguage": "Språk",
+  "field.organizationLanguage.unset": "Inte angivet",
   "field.reseller": "Återförsäljare",
   "field.required": "(obligatoriskt)",
   "field.emailPropagation": "Överföring av e-postadressen",

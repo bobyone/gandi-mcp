@@ -352,6 +352,7 @@
   "field.country.help": "Landcode mat zwee Buschtawen, zum Beispill LU.",
   "field.country.invalid": "Gitt e Landcode mat zwee Buschtawen an.",
   "field.organizationLanguage": "Sprooch",
+  "field.organizationLanguage.unset": "Net festgeluecht",
   "field.reseller": "Reseller",
   "field.required": "(obligatoresch)",
   "field.emailPropagation": "Iwwerhuele vun der E-Mail-Adress",

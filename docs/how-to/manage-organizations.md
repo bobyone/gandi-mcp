@@ -36,7 +36,10 @@ Open the Gandi app and choose the "Organizations" tab. Select the account, then
 A reseller also lists its customers, with "Add a customer" and, for each one,
 "Edit", "Release" and "Delete". "Create an organization" opens the same form.
 The details typed in the App go to Gandi only, never to the assistant. A
-deletion or a release is confirmed in the App, then again outside it.
+deletion or a release is confirmed in the App, then again outside it. Choose
+"Continue" to finish it on the account where it started, even after switching
+accounts. When the current language is unknown, the edit form shows "Not set".
+Choose a language to set it, including English.
 
 Gandi can refuse deletion if the organization or customer holds products, or
 if the organization still has prepaid money. See the

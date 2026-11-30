@@ -352,6 +352,7 @@
   "field.country.help": "Двубуквен код на държава, например BG.",
   "field.country.invalid": "Въведете двубуквен код на държава.",
   "field.organizationLanguage": "Език",
+  "field.organizationLanguage.unset": "Не е зададен",
   "field.reseller": "Дистрибутор",
   "field.required": "(задължително)",
   "field.emailPropagation": "Пренасяне на имейл адреса",

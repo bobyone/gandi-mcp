@@ -352,6 +352,7 @@
   "field.country.help": "Code dal pajais cun duas letras, per exempel CH.",
   "field.country.invalid": "Endatai in code dal pajais cun duas letras.",
   "field.organizationLanguage": "Lingua",
+  "field.organizationLanguage.unset": "Betg fix?",
   "field.reseller": "Revendider",
   "field.required": "(obligatoric)",
   "field.emailPropagation": "Transferiment da l'adressa d'e-mail",

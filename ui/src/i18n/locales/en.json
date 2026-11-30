@@ -352,6 +352,7 @@
   "field.country.help": "Two-letter country code, for example FR.",
   "field.country.invalid": "Enter a two-letter country code.",
   "field.organizationLanguage": "Language",
+  "field.organizationLanguage.unset": "Not set",
   "field.reseller": "Reseller",
   "field.required": "(required)",
   "field.emailPropagation": "Email propagation",

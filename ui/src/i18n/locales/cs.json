@@ -352,6 +352,7 @@
   "field.country.help": "Dvoupísmenný kód země, například CZ.",
   "field.country.invalid": "Zadejte dvoupísmenný kód země.",
   "field.organizationLanguage": "Jazyk",
+  "field.organizationLanguage.unset": "Nenastaveno",
   "field.reseller": "Prodejce",
   "field.required": "(povinné)",
   "field.emailPropagation": "Přenesení e-mailové adresy",

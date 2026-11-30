@@ -352,6 +352,7 @@
   "field.country.help": "Codi de país de dues lletres, per exemple AD.",
   "field.country.invalid": "Introduïu un codi de país de dues lletres.",
   "field.organizationLanguage": "Llengua",
+  "field.organizationLanguage.unset": "Sense definir",
   "field.reseller": "Revenedor",
   "field.required": "(obligatori)",
   "field.emailPropagation": "Propagació del correu",

@@ -352,6 +352,7 @@
   "field.country.help": "Landkode på to bokstavar, til dømes NO.",
   "field.country.invalid": "Skriv inn ein landkode på to bokstavar.",
   "field.organizationLanguage": "Språk",
+  "field.organizationLanguage.unset": "Ikkje oppgjeve",
   "field.reseller": "Forhandlar",
   "field.required": "(påkravd)",
   "field.emailPropagation": "Overføring av e-postadressa",

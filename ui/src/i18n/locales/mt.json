@@ -352,6 +352,7 @@
   "field.country.help": "Kodiċi tal-pajjiż b'żewġ ittri, pereżempju MT.",
   "field.country.invalid": "Daħħal kodiċi tal-pajjiż b'żewġ ittri.",
   "field.organizationLanguage": "Lingwa",
+  "field.organizationLanguage.unset": "Mhux issettjat",
   "field.reseller": "Rivenditur",
   "field.required": "(obbligatorju)",
   "field.emailPropagation": "Propagazzjoni tal-indirizz tal-email",

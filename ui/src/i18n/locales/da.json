@@ -352,6 +352,7 @@
   "field.country.help": "Landekode på to bogstaver, for eksempel DK.",
   "field.country.invalid": "Angiv en landekode på to bogstaver.",
   "field.organizationLanguage": "Sprog",
+  "field.organizationLanguage.unset": "Ikke angivet",
   "field.reseller": "Forhandler",
   "field.required": "(påkrævet)",
   "field.emailPropagation": "Overførsel af e-mailadressen",

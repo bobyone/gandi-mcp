@@ -352,6 +352,7 @@
   "field.country.help": "Cód tíre dhá litir, mar shampla IE.",
   "field.country.invalid": "Cuir isteach cód tíre dhá litir.",
   "field.organizationLanguage": "Teanga",
+  "field.organizationLanguage.unset": "Gan socrú",
   "field.reseller": "Athdhíoltóir",
   "field.required": "(riachtanach)",
   "field.emailPropagation": "Leathadh an ríomhphoist",

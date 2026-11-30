@@ -352,6 +352,7 @@
   "field.country.help": "Landcode van twee letters, bijvoorbeeld NL.",
   "field.country.invalid": "Voer een landcode van twee letters in.",
   "field.organizationLanguage": "Taal",
+  "field.organizationLanguage.unset": "Niet ingesteld",
   "field.reseller": "Wederverkoper",
   "field.required": "(verplicht)",
   "field.emailPropagation": "Doorvoeren van het e-mailadres",

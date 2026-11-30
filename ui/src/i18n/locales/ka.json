@@ -352,6 +352,7 @@
   "field.country.help": "ქვეყნის ორასოიანი კოდი, მაგალითად GE.",
   "field.country.invalid": "შეიყვანეთ ქვეყნის ორასოიანი კოდი.",
   "field.organizationLanguage": "ენა",
+  "field.organizationLanguage.unset": "არ არის მითითებული",
   "field.reseller": "გადამყიდველი",
   "field.required": "(სავალდებულო)",
   "field.emailPropagation": "ელფოსტის მისამართის გავრცელება",

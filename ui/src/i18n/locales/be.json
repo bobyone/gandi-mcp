@@ -352,6 +352,7 @@
   "field.country.help": "Двухлітарны код краіны, напрыклад BY.",
   "field.country.invalid": "Увядзіце двухлітарны код краіны.",
   "field.organizationLanguage": "Мова",
+  "field.organizationLanguage.unset": "Не зададзена",
   "field.reseller": "Рэселер",
   "field.required": "(абавязкова)",
   "field.emailPropagation": "Распаўсюджванне адраса эл. пошты",

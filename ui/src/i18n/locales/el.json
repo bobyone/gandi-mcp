@@ -352,6 +352,7 @@
   "field.country.help": "Κωδικός χώρας δύο γραμμάτων, για παράδειγμα GR.",
   "field.country.invalid": "Εισαγάγετε κωδικό χώρας δύο γραμμάτων.",
   "field.organizationLanguage": "Γλώσσα",
+  "field.organizationLanguage.unset": "Δεν έχει οριστεί",
   "field.reseller": "Μεταπωλητής",
   "field.required": "(υποχρεωτικό)",
   "field.emailPropagation": "Διάδοση του email",

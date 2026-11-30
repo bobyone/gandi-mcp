@@ -352,6 +352,7 @@
   "field.country.help": "Kaksikirjaiminen maakoodi, esimerkiksi FI.",
   "field.country.invalid": "Anna kaksikirjaiminen maakoodi.",
   "field.organizationLanguage": "Kieli",
+  "field.organizationLanguage.unset": "Ei asetettu",
   "field.reseller": "Jälleenmyyjä",
   "field.required": "(pakollinen)",
   "field.emailPropagation": "Sähköpostiosoitteen välitys",

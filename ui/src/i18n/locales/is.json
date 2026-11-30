@@ -352,6 +352,7 @@
   "field.country.help": "Tveggja stafa landskóði, til dæmis IS.",
   "field.country.invalid": "Sláðu inn tveggja stafa landskóða.",
   "field.organizationLanguage": "Tungumál",
+  "field.organizationLanguage.unset": "Ekki skilgreint",
   "field.reseller": "Endursöluaðili",
   "field.required": "(nauðsynlegt)",
   "field.emailPropagation": "Yfirfærsla netfangs",

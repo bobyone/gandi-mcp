@@ -352,6 +352,7 @@
   "field.country.help": "İki harfli ülke kodu, örneğin TR.",
   "field.country.invalid": "İki harfli bir ülke kodu girin.",
   "field.organizationLanguage": "Dil",
+  "field.organizationLanguage.unset": "Ayarlanmad?",
   "field.reseller": "Bayi",
   "field.required": "(zorunlu)",
   "field.emailPropagation": "E-posta adresinin aktarılması",

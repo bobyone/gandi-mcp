@@ -26,7 +26,8 @@ import { languageName } from "./names";
 export interface DetailsSettings {
   readonly type: OrganizationType;
   readonly country: string;
-  readonly language: Language;
+  /** The language, or null when Gandi does not give it (update only). */
+  readonly language: Language | null;
   readonly reseller: boolean;
   readonly emailPropagation: EmailPropagation;
 }
@@ -90,9 +91,14 @@ export function DetailsForm(props: DetailsFormProps) {
     show.country &&
     (mode === "create" || country !== initial.country) &&
     !COUNTRY_PATTERN.test(country);
+  /** An unknown language stays unset until the user picks one, English included. */
+  const language =
+    show.language && settings.language !== initial.language
+      ? (settings.language ?? undefined)
+      : undefined;
   const settingsChanged =
     (show.country && country !== initial.country) ||
-    (show.language && settings.language !== initial.language) ||
+    language !== undefined ||
     (show.reseller && settings.reseller !== initial.reseller);
   const nothing = mode === "update" && typed.length === 0 && !settingsChanged;
   const propagationInvalid =
@@ -109,7 +115,7 @@ export function DetailsForm(props: DetailsFormProps) {
       props.onSubmit({
         type: settings.type,
         country,
-        language: settings.language,
+        language: settings.language ?? "en",
         reseller: settings.reseller,
         details,
       });
@@ -117,8 +123,7 @@ export function DetailsForm(props: DetailsFormProps) {
     }
     props.onSubmit({
       ...(show.country && country !== initial.country && { country }),
-      ...(show.language &&
-        settings.language !== initial.language && { language: settings.language }),
+      ...(language !== undefined && { language }),
       ...(show.reseller && settings.reseller !== initial.reseller && { reseller: true }),
       ...(show.emailPropagation &&
         settings.emailPropagation !== "never" && {
@@ -193,11 +198,18 @@ export function DetailsForm(props: DetailsFormProps) {
                 <Form.Group controlId={`${id}-language`}>
                   <Form.Label>{t("field.organizationLanguage")}</Form.Label>
                   <Form.Select
-                    value={settings.language}
+                    value={settings.language ?? ""}
                     onChange={(event) => {
-                      setSettings({ ...settings, language: event.target.value as Language });
+                      const value = event.target.value;
+                      setSettings({
+                        ...settings,
+                        language: value === "" ? null : (value as Language),
+                      });
                     }}
                   >
+                    {initial.language === null && (
+                      <option value="">{t("field.organizationLanguage.unset")}</option>
+                    )}
                     {LANGUAGES.map((language) => (
                       <option key={language} value={language}>
                         {languageName(language, i18n.language)}

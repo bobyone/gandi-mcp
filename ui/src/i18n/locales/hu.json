@@ -352,6 +352,7 @@
   "field.country.help": "Kétbetűs országkód, például HU.",
   "field.country.invalid": "Adjon meg egy kétbetűs országkódot.",
   "field.organizationLanguage": "Nyelv",
+  "field.organizationLanguage.unset": "Nincs megadva",
   "field.reseller": "Viszonteladó",
   "field.required": "(kötelező)",
   "field.emailPropagation": "Az e-mail-cím átvezetése",

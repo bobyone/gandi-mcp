@@ -352,6 +352,7 @@
   "field.country.help": "Dvojpísmenový kód krajiny, napríklad SK.",
   "field.country.invalid": "Zadajte dvojpísmenový kód krajiny.",
   "field.organizationLanguage": "Jazyk",
+  "field.organizationLanguage.unset": "Nenastaven?",
   "field.reseller": "Predajca",
   "field.required": "(povinné)",
   "field.emailPropagation": "Prenesenie e-mailovej adresy",

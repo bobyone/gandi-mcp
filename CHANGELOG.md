@@ -21,7 +21,8 @@ All notable changes are documented here. The format follows
 - MCP App: a "Billing" panel in the "Accounts" screen, with the billing summary and
   the token renewal, and an "Organizations" screen to read, create, edit and delete
   organizations and the customers of a reseller. Its app-only tools read and write
-  the organization details, which the model never sees. (#27)
+  the organization details, which the model never sees. Pending removals stay
+  with their original account, and an unknown language stays unset until selected. (#27)
 - Create and update organizations and reseller customers through private confirmations.
   Updates prefill the selected contact details on the local page. (#27)
 

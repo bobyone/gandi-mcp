@@ -352,6 +352,7 @@
   "field.country.help": "Kodi dyshkronjësh i shtetit, për shembull AL.",
   "field.country.invalid": "Futni një kod shteti dyshkronjësh.",
   "field.organizationLanguage": "Gjuha",
+  "field.organizationLanguage.unset": "E pacaktuar",
   "field.reseller": "Rishitës",
   "field.required": "(e detyrueshme)",
   "field.emailPropagation": "Përhapja e adresës email",

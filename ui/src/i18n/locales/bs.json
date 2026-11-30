@@ -352,6 +352,7 @@
   "field.country.help": "Dvoslovni kod države, na primjer BA.",
   "field.country.invalid": "Unesite dvoslovni kod države.",
   "field.organizationLanguage": "Jezik",
+  "field.organizationLanguage.unset": "Nije postavljen",
   "field.reseller": "Preprodavač",
   "field.required": "(obavezno)",
   "field.emailPropagation": "Prenos adrese e-pošte",

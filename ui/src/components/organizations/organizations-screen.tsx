@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 bobyone
 // SPDX-License-Identifier: GPL-2.0-or-later
-import { useCallback, useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import Button from "react-bootstrap/Button";
 import Col from "react-bootstrap/Col";
 import Form from "react-bootstrap/Form";
@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import type { Account } from "../../api/account";
 import type { AccountsApi } from "../../api/accounts-api";
 import {
+  LANGUAGES,
   ORGANIZATION_TYPES,
   type Organization,
   type OrganizationDetails,
@@ -35,14 +36,19 @@ import { OrganizationPanel } from "./organization-panel";
 /** A removal the user confirms in the App, then again outside it (server confirmation). */
 type Removal = "deleteOrganization" | "deleteCustomer" | "releaseCustomer";
 
-type Dialog =
+type DialogKind =
   | { kind: "createOrganization" }
   | { kind: "editOrganization"; organization: OrganizationDetails }
   | { kind: "createCustomer"; organization: OrganizationDetails }
   | { kind: "editCustomer"; organization: OrganizationDetails; customer: OrganizationDetails }
   | { kind: Removal; organization: Organization; customer: Organization | null };
 
+/** A dialog stays bound to the account selected when it was opened. */
+type Dialog = DialogKind & { readonly account: string };
+
+/** A removal awaiting its server confirmation, bound to the account that started it. */
 type Pending = {
+  account: string;
   kind: Removal;
   organization: Organization;
   customer: Organization | null;
@@ -67,14 +73,7 @@ const DEFAULTS: DetailsSettings = {
 
 function settingsOf(organization: OrganizationDetails): DetailsSettings {
   const type = ORGANIZATION_TYPES.find((item) => item === organization.type) ?? "company";
-  const language =
-    organization.language === "es" ||
-    organization.language === "fr" ||
-    organization.language === "ja" ||
-    organization.language === "zh-hans" ||
-    organization.language === "zh-hant"
-      ? organization.language
-      : "en";
+  const language = LANGUAGES.find((item) => item === organization.language) ?? null;
   return {
     type,
     country: organization.country ?? "",
@@ -100,9 +99,17 @@ export function OrganizationsScreen({ organizations, accounts }: OrganizationsSc
   const [selected, setSelected] = useState<Organization | null>(null);
   const [revision, setRevision] = useState(0);
   const [dialog, setDialog] = useState<Dialog | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [writing, setWriting] = useState(false);
+  const [loadingCustomer, setLoadingCustomer] = useState(false);
+  const busy = writing || loadingCustomer;
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [pending, setPending] = useState<Pending | null>(null);
+  /** Incremented on each account change, to discard the reads started before it. */
+  const generation = useRef(0);
+
+  function open(kind: DialogKind) {
+    setDialog({ ...kind, account });
+  }
 
   const failed = useCallback(
     (reason: unknown) => {
@@ -167,7 +174,7 @@ export function OrganizationsScreen({ organizations, accounts }: OrganizationsSc
 
   /** Run a change; it returns its success text, or null while a confirmation is pending. */
   async function run(action: () => Promise<string | null>) {
-    setBusy(true);
+    setWriting(true);
     setFeedback(null);
     setPending(null);
     try {
@@ -179,13 +186,13 @@ export function OrganizationsScreen({ organizations, accounts }: OrganizationsSc
       setDialog(null);
       failed(error);
     } finally {
-      setBusy(false);
+      setWriting(false);
     }
   }
 
-  function createOrganization(result: DetailsFormResult) {
+  function createOrganization(owner: string, result: DetailsFormResult) {
     void run(async () => {
-      await organizations.createOrganization(account, {
+      await organizations.createOrganization(owner, {
         type: result.type ?? "company",
         country: result.country ?? "",
         language: result.language ?? "en",
@@ -196,9 +203,13 @@ export function OrganizationsScreen({ organizations, accounts }: OrganizationsSc
     });
   }
 
-  function updateOrganization(organization: OrganizationDetails, result: DetailsFormResult) {
+  function updateOrganization(
+    owner: string,
+    organization: OrganizationDetails,
+    result: DetailsFormResult,
+  ) {
     void run(async () => {
-      await organizations.updateOrganization(account, organization.id, {
+      await organizations.updateOrganization(owner, organization.id, {
         ...(result.country !== undefined && { country: result.country }),
         ...(result.language !== undefined && { language: result.language }),
         ...(result.reseller === true && { reseller: true }),
@@ -208,9 +219,13 @@ export function OrganizationsScreen({ organizations, accounts }: OrganizationsSc
     });
   }
 
-  function createCustomer(organization: OrganizationDetails, result: DetailsFormResult) {
+  function createCustomer(
+    owner: string,
+    organization: OrganizationDetails,
+    result: DetailsFormResult,
+  ) {
     void run(async () => {
-      await organizations.createCustomer(account, organization.id, {
+      await organizations.createCustomer(owner, organization.id, {
         type: result.type ?? "company",
         country: result.country ?? "",
         details: result.details,
@@ -220,12 +235,13 @@ export function OrganizationsScreen({ organizations, accounts }: OrganizationsSc
   }
 
   function updateCustomer(
+    owner: string,
     organization: OrganizationDetails,
     customer: OrganizationDetails,
     result: DetailsFormResult,
   ) {
     void run(async () => {
-      await organizations.updateCustomer(account, organization.id, customer.id, {
+      await organizations.updateCustomer(owner, organization.id, customer.id, {
         ...(result.country !== undefined && { country: result.country }),
         ...(result.language !== undefined && { language: result.language }),
         ...(result.emailPropagation !== undefined && {
@@ -238,47 +254,55 @@ export function OrganizationsScreen({ organizations, accounts }: OrganizationsSc
   }
 
   function remove(
+    owner: string,
     kind: Removal,
     organization: Organization,
     customer: Organization | null,
     confirmationId?: string,
   ) {
+    const started = generation.current;
     void run(async () => {
       const result =
         kind === "deleteOrganization"
-          ? await organizations.deleteOrganization(account, organization.id, confirmationId)
+          ? await organizations.deleteOrganization(owner, organization.id, confirmationId)
           : kind === "deleteCustomer" && customer !== null
             ? await organizations.deleteCustomer(
-                account,
+                owner,
                 organization.id,
                 customer.id,
                 confirmationId,
               )
             : await organizations.releaseCustomer(
-                account,
+                owner,
                 organization.id,
                 customer?.id ?? "",
                 confirmationId,
               );
       if (result !== null) {
-        setPending({ kind, organization, customer, ...result });
+        setPending({ account: owner, kind, organization, customer, ...result });
         return null;
       }
-      if (kind === "deleteOrganization") setSelected(null);
+      if (kind === "deleteOrganization" && owner === account && generation.current === started) {
+        setSelected((current) => (current?.id === organization.id ? null : current));
+      }
       return t(`feedback.${kind}`, { name: (customer ?? organization).name });
     });
   }
 
   function editCustomer(organization: OrganizationDetails, customer: Organization) {
-    setBusy(true);
+    const owner = account;
+    const started = generation.current;
+    setLoadingCustomer(true);
     setFeedback(null);
-    organizations.customer(account, organization.id, customer.id).then(
+    organizations.customer(owner, organization.id, customer.id).then(
       (found) => {
-        setBusy(false);
-        setDialog({ kind: "editCustomer", organization, customer: found });
+        if (generation.current !== started) return;
+        setLoadingCustomer(false);
+        setDialog({ kind: "editCustomer", organization, customer: found, account: owner });
       },
       (reason: unknown) => {
-        setBusy(false);
+        if (generation.current !== started) return;
+        setLoadingCustomer(false);
         failed(reason);
       },
     );
@@ -297,8 +321,9 @@ export function OrganizationsScreen({ organizations, accounts }: OrganizationsSc
         {account !== "" && (
           <Button
             variant="primary"
+            disabled={busy}
             onClick={() => {
-              setDialog({ kind: "createOrganization" });
+              open({ kind: "createOrganization" });
             }}
           >
             {t("action.createOrganization")}
@@ -311,7 +336,13 @@ export function OrganizationsScreen({ organizations, accounts }: OrganizationsSc
         busy={busy}
         onContinue={() => {
           if (pending)
-            remove(pending.kind, pending.organization, pending.customer, pending.confirmationId);
+            remove(
+              pending.account,
+              pending.kind,
+              pending.organization,
+              pending.customer,
+              pending.confirmationId,
+            );
         }}
         onDismiss={() => {
           setFeedback(null);
@@ -333,8 +364,11 @@ export function OrganizationsScreen({ organizations, accounts }: OrganizationsSc
                 <Form.Select
                   value={account}
                   onChange={(event) => {
+                    generation.current += 1;
                     setAccount(event.target.value);
                     setSelected(null);
+                    setLoadingCustomer(false);
+                    if (!writing) setDialog(null);
                   }}
                 >
                   {accountList.map((item) => (
@@ -405,17 +439,17 @@ export function OrganizationsScreen({ organizations, accounts }: OrganizationsSc
               busy={busy}
               onFailure={failed}
               onEdit={(organization) => {
-                setDialog({ kind: "editOrganization", organization });
+                open({ kind: "editOrganization", organization });
               }}
               onDelete={(organization) => {
-                setDialog({ kind: "deleteOrganization", organization, customer: null });
+                open({ kind: "deleteOrganization", organization, customer: null });
               }}
               onCreateCustomer={(organization) => {
-                setDialog({ kind: "createCustomer", organization });
+                open({ kind: "createCustomer", organization });
               }}
               onEditCustomer={editCustomer}
               onRemoveCustomer={(kind, organization, customer) => {
-                setDialog({ kind, organization, customer });
+                open({ kind, organization, customer });
               }}
             />
           )}
@@ -432,7 +466,9 @@ export function OrganizationsScreen({ organizations, accounts }: OrganizationsSc
           initial={DEFAULTS}
           initialDetails={{}}
           busy={busy}
-          onSubmit={createOrganization}
+          onSubmit={(result) => {
+            createOrganization(dialog.account, result);
+          }}
           onCancel={cancel}
         />
       )}
@@ -448,7 +484,7 @@ export function OrganizationsScreen({ organizations, accounts }: OrganizationsSc
           initialDetails={dialog.organization.details}
           busy={busy}
           onSubmit={(result) => {
-            updateOrganization(dialog.organization, result);
+            updateOrganization(dialog.account, dialog.organization, result);
           }}
           onCancel={cancel}
         />
@@ -465,7 +501,7 @@ export function OrganizationsScreen({ organizations, accounts }: OrganizationsSc
           initialDetails={{}}
           busy={busy}
           onSubmit={(result) => {
-            createCustomer(dialog.organization, result);
+            createCustomer(dialog.account, dialog.organization, result);
           }}
           onCancel={cancel}
         />
@@ -482,7 +518,7 @@ export function OrganizationsScreen({ organizations, accounts }: OrganizationsSc
           initialDetails={dialog.customer.details}
           busy={busy}
           onSubmit={(result) => {
-            updateCustomer(dialog.organization, dialog.customer, result);
+            updateCustomer(dialog.account, dialog.organization, dialog.customer, result);
           }}
           onCancel={cancel}
         />
@@ -499,7 +535,7 @@ export function OrganizationsScreen({ organizations, accounts }: OrganizationsSc
           variant="danger"
           busy={busy}
           onConfirm={() => {
-            remove(dialog.kind, dialog.organization, dialog.customer);
+            remove(dialog.account, dialog.kind, dialog.organization, dialog.customer);
           }}
           onCancel={cancel}
         />

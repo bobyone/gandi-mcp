@@ -352,6 +352,7 @@
   "field.country.help": "Dwuliterowy kod kraju, na przykład PL.",
   "field.country.invalid": "Wpisz dwuliterowy kod kraju.",
   "field.organizationLanguage": "Język",
+  "field.organizationLanguage.unset": "Nie ustawiono",
   "field.reseller": "Sprzedawca",
   "field.required": "(wymagane)",
   "field.emailPropagation": "Przeniesienie adresu e-mail",

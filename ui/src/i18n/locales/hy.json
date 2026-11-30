@@ -352,6 +352,7 @@
   "field.country.help": "Երկրի երկտառ կոդ, օրինակ՝ AM։",
   "field.country.invalid": "Մուտքագրեք երկրի երկտառ կոդ։",
   "field.organizationLanguage": "Լեզու",
+  "field.organizationLanguage.unset": "Սահմանված չէ",
   "field.reseller": "Վերավաճառող",
   "field.required": "(պարտադիր)",
   "field.emailPropagation": "Էլ. փոստի հասցեի փոխանցում",

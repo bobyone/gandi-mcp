@@ -352,6 +352,7 @@
   "field.country.help": "Divu burtu valsts kods, piemēram, LV.",
   "field.country.invalid": "Ievadiet divu burtu valsts kodu.",
   "field.organizationLanguage": "Valoda",
+  "field.organizationLanguage.unset": "Nav iestat?ta",
   "field.reseller": "Tālākpārdevējs",
   "field.required": "(obligāts)",
   "field.emailPropagation": "E-pasta adreses pārnešana",

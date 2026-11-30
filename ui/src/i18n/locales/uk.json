@@ -352,6 +352,7 @@
   "field.country.help": "Дволітерний код країни, наприклад UA.",
   "field.country.invalid": "Введіть дволітерний код країни.",
   "field.organizationLanguage": "Мова",
+  "field.organizationLanguage.unset": "?? ??????",
   "field.reseller": "Реселер",
   "field.required": "(обов'язково)",
   "field.emailPropagation": "Поширення адреси ел. пошти",

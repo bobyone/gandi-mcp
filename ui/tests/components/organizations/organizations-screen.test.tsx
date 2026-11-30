@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 bobyone
 // SPDX-License-Identifier: GPL-2.0-or-later
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { i18n as I18n } from "i18next";
 import { I18nextProvider } from "react-i18next";
@@ -54,9 +54,21 @@ beforeAll(async () => {
   i18n = await createI18n("en");
 });
 
+function deferred<T>() {
+  let resolve!: (value: T) => void;
+  let reject!: (reason: unknown) => void;
+  const promise = new Promise<T>((accept, refuse) => {
+    resolve = accept;
+    reject = refuse;
+  });
+  return { promise, resolve, reject };
+}
+
 function fakeAccounts() {
   return {
-    list: vi.fn<AccountsApi["list"]>().mockResolvedValue([PERSO]),
+    list: vi
+      .fn<AccountsApi["list"]>()
+      .mockResolvedValue([PERSO, { ...PERSO, name: "Pro", isDefault: false }]),
     add: vi.fn<AccountsApi["add"]>(),
     update: vi.fn<AccountsApi["update"]>(),
     replaceToken: vi.fn<AccountsApi["replaceToken"]>(),
@@ -319,6 +331,109 @@ describe("OrganizationsScreen", () => {
     expect(await screen.findByText("The customer Bob is deleted.")).toBeInTheDocument();
     expect(organizations.releaseCustomer).toHaveBeenCalledWith("Perso", "org-1", "c-1", undefined);
     expect(organizations.deleteCustomer).toHaveBeenCalledWith("Perso", "org-1", "c-1", undefined);
+  });
+
+  it.each(["success", "failure"])(
+    "ignores a customer read from the previous account on %s",
+    async (outcome) => {
+      const organizations = fakeOrganizations();
+      const previousRead = deferred<OrganizationDetails>();
+      organizations.customer.mockReturnValueOnce(previousRead.promise);
+      const user = show(organizations);
+      await openDetails(user);
+      let customers = await screen.findByRole("region", { name: "Customers of Ada SARL" });
+      await user.click(await within(customers).findByRole("button", { name: "Actions for Bob" }));
+      await user.click(within(customers).getByRole("button", { name: "Edit" }));
+      expect(organizations.customer).toHaveBeenNthCalledWith(1, "Perso", "org-1", "c-1");
+
+      await user.selectOptions(screen.getByLabelText("Account"), "Pro");
+      await openDetails(user);
+      customers = await screen.findByRole("region", { name: "Customers of Ada SARL" });
+      await user.click(await within(customers).findByRole("button", { name: "Actions for Bob" }));
+      await user.click(within(customers).getByRole("button", { name: "Edit" }));
+      const dialog = await screen.findByRole("dialog", { name: "Edit the customer Bob" });
+
+      await act(async () => {
+        if (outcome === "success") {
+          previousRead.resolve({ ...CUSTOMER, id: "previous-customer", name: "Previous customer" });
+        } else {
+          previousRead.reject(new OrganizationsError("Previous account refused."));
+        }
+        await previousRead.promise.catch(() => undefined);
+      });
+      expect(dialog).toBeVisible();
+      expect(screen.queryByText("Previous account refused.")).not.toBeInTheDocument();
+      const city = within(dialog).getByLabelText("City");
+      await user.clear(city);
+      await user.type(city, "Namur");
+      await user.click(within(dialog).getByRole("button", { name: "Save" }));
+
+      expect(organizations.customer).toHaveBeenNthCalledWith(2, "Pro", "org-1", "c-1");
+      expect(organizations.updateCustomer).toHaveBeenCalledExactlyOnceWith("Pro", "org-1", "c-1", {
+        details: { city: "Namur" },
+      });
+    },
+  );
+
+  it("continues a customer release with the original account after switching during confirmation", async () => {
+    const organizations = fakeOrganizations();
+    const confirmation = deferred<{ confirmationId: string }>();
+    organizations.releaseCustomer.mockReturnValueOnce(confirmation.promise);
+    const user = show(organizations);
+    await openDetails(user);
+    const customers = await screen.findByRole("region", { name: "Customers of Ada SARL" });
+    await user.click(await within(customers).findByRole("button", { name: "Actions for Bob" }));
+    await user.click(within(customers).getByRole("button", { name: "Release" }));
+    const dialog = screen.getByRole("dialog", { name: "Release the customer Bob?" });
+    await user.click(within(dialog).getByRole("button", { name: "Release" }));
+    expect(organizations.releaseCustomer).toHaveBeenNthCalledWith(
+      1,
+      "Perso",
+      "org-1",
+      "c-1",
+      undefined,
+    );
+
+    await user.selectOptions(screen.getByLabelText("Account"), "Pro");
+    await act(async () => {
+      confirmation.resolve({ confirmationId: "c-9" });
+      await confirmation.promise;
+    });
+    await user.click(await screen.findByRole("button", { name: "Continue" }));
+
+    expect(organizations.releaseCustomer).toHaveBeenNthCalledWith(
+      2,
+      "Perso",
+      "org-1",
+      "c-1",
+      "c-9",
+    );
+    expect(await screen.findByText("The customer Bob is released.")).toBeInTheDocument();
+    expect(screen.getByLabelText("Account")).toHaveValue("Pro");
+  });
+
+  it("sets English explicitly when the customer language is missing", async () => {
+    const organizations = fakeOrganizations();
+    organizations.customer.mockResolvedValue({ ...CUSTOMER, language: null });
+    const user = show(organizations);
+    await openDetails(user);
+    const customers = await screen.findByRole("region", { name: "Customers of Ada SARL" });
+    await user.click(await within(customers).findByRole("button", { name: "Actions for Bob" }));
+    await user.click(within(customers).getByRole("button", { name: "Edit" }));
+    const dialog = await screen.findByRole("dialog", { name: "Edit the customer Bob" });
+    const language = within(dialog).getByLabelText("Language");
+    const save = within(dialog).getByRole("button", { name: "Save" });
+    expect(language).toHaveDisplayValue("Not set");
+    await user.click(save);
+    expect(organizations.updateCustomer).not.toHaveBeenCalled();
+
+    await user.selectOptions(language, "en");
+    await user.click(save);
+
+    expect(organizations.updateCustomer).toHaveBeenCalledExactlyOnceWith("Perso", "org-1", "c-1", {
+      language: "en",
+      details: {},
+    });
   });
 
   it("explains a refused read", async () => {

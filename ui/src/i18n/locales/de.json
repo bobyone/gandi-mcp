@@ -352,6 +352,7 @@
   "field.country.help": "Zweistelliger Ländercode, zum Beispiel DE.",
   "field.country.invalid": "Geben Sie einen zweistelligen Ländercode ein.",
   "field.organizationLanguage": "Sprache",
+  "field.organizationLanguage.unset": "Nicht festgelegt",
   "field.reseller": "Wiederverkäufer",
   "field.required": "(Pflichtfeld)",
   "field.emailPropagation": "Übernahme der E-Mail-Adresse",

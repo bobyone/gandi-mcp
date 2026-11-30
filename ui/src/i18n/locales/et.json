@@ -352,6 +352,7 @@
   "field.country.help": "Kahetäheline riigikood, näiteks EE.",
   "field.country.invalid": "Sisestage kahetäheline riigikood.",
   "field.organizationLanguage": "Keel",
+  "field.organizationLanguage.unset": "Määramata",
   "field.reseller": "Edasimüüja",
   "field.required": "(kohustuslik)",
   "field.emailPropagation": "E-posti aadressi edastamine",

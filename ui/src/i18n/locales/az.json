@@ -352,6 +352,7 @@
   "field.country.help": "İki hərfli ölkə kodu, məsələn AZ.",
   "field.country.invalid": "İki hərfli ölkə kodu daxil edin.",
   "field.organizationLanguage": "Dil",
+  "field.organizationLanguage.unset": "Təyin edilməyib",
   "field.reseller": "Reseller",
   "field.required": "(məcburi)",
   "field.emailPropagation": "E-poçt ünvanının ötürülməsi",

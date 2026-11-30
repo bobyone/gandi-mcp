@@ -352,6 +352,7 @@
   "field.country.help": "Código de país de dos letras, por ejemplo ES.",
   "field.country.invalid": "Introduzca un código de país de dos letras.",
   "field.organizationLanguage": "Idioma",
+  "field.organizationLanguage.unset": "Sin definir",
   "field.reseller": "Revendedor",
   "field.required": "(obligatorio)",
   "field.emailPropagation": "Propagación del correo",

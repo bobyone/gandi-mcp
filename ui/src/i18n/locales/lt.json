@@ -352,6 +352,7 @@
   "field.country.help": "Dviejų raidžių šalies kodas, pavyzdžiui, LT.",
   "field.country.invalid": "Įveskite dviejų raidžių šalies kodą.",
   "field.organizationLanguage": "Kalba",
+  "field.organizationLanguage.unset": "Nenustatyta",
   "field.reseller": "Perpardavėjas",
   "field.required": "(privaloma)",
   "field.emailPropagation": "El. pašto adreso perdavimas",
