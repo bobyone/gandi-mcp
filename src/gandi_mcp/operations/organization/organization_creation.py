@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Create an organization using privately entered contact details."""
 
+from collections.abc import Mapping
+
 from gandi_mcp.operations.organization import organization_endpoints as endpoints
 from gandi_mcp.operations.organization.organization_write import OrganizationWrite
 from gandi_mcp.organizations.detail_field import OPTIONAL_CONTACT, REQUIRED_CONTACT, DetailField
@@ -20,6 +22,7 @@ class OrganizationCreation(OrganizationWrite):
         language: Language,
         *,
         reseller: bool,
+        preset: Mapping[DetailField, str] | None = None,
     ) -> None:
         if organization_type is OrganizationType.INDIVIDUAL:
             raise InvalidOrganizationInputError("Gandi cannot create an individual organization")
@@ -29,4 +32,5 @@ class OrganizationCreation(OrganizationWrite):
             {"type": organization_type, "country": country, "lang": language, "reseller": reseller},
             (*REQUIRED, *OPTIONAL_CONTACT, DetailField.SIREN, DetailField.VAT_NUMBER),
             required=REQUIRED,
+            preset=preset,
         )

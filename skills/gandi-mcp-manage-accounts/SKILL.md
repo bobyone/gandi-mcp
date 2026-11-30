@@ -46,4 +46,5 @@ To renew a token that is still valid, call `renew_account_token` and have the
 user confirm. An optional `expires_at` is an ISO 8601 timestamp with timezone.
 If confirmation is pending, resume with the same arguments and returned
 `confirmation_id` after the user answers. Remind the user to delete the old
-token in the Gandi administration once the replacement works.
+token in the Gandi administration once the replacement works. In the Gandi app,
+the "Billing" action of an account offers the same renewal.

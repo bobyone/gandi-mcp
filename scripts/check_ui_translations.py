@@ -85,6 +85,17 @@ GLOSSARY_KEYS = {
     "Certificate package": "field.certificatePackage",
     "Certificate status": "field.certificateStatus",
     "Domain control validation (DCV)": "certificates.validation",
+    "Billing summary": "action.showBilling",
+    "Prepaid account": "billing.prepaidAccount",
+    "Outstanding amount": "billing.outstandingAmount",
+    "User identity": "organizations.user",
+    "Organization type": "field.organizationType",
+    "Reseller": "field.reseller",
+    "Customer": "organizations.customers",
+    "Email propagation": "field.emailPropagation",
+    "Release": "action.release",
+    "Token renewal": "action.renewToken",
+    "Organization": "tab.organizations",
 }
 SOURCE_LANGUAGE = "en"
 KEY_CALL = re.compile(r"""\bt\(\s*(["'`])((?:(?!\1).)+)\1""")

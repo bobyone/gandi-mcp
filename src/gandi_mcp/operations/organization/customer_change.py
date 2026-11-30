@@ -34,7 +34,11 @@ class CustomerChange(OrganizationWrite):
         country: str | None,
         language: Language | None,
         email_propagation: EmailPropagation,
+        preset: Mapping[DetailField, str] | None = None,
     ) -> None:
+        """``preset`` gives the details from the App; they replace ``fields``."""
+        if preset is not None:
+            fields = tuple(preset)
         settings: dict[str, str | bool] = {
             key: value
             for key, value in (
@@ -60,6 +64,7 @@ class CustomerChange(OrganizationWrite):
             {"organization": organization, "customer": customer},
             settings,
             fields,
+            preset=preset,
         )
 
     @override
@@ -67,6 +72,13 @@ class CustomerChange(OrganizationWrite):
         self, client: GandiClient, environment: Environment, token: PersonalAccessToken
     ) -> None:
         if self.inputs():
+            await self.read_current(endpoints.CUSTOMER, client, environment, token)
+
+    @override
+    async def check_given(
+        self, client: GandiClient, environment: Environment, token: PersonalAccessToken
+    ) -> None:
+        if self._updates_name:
             await self.read_current(endpoints.CUSTOMER, client, environment, token)
 
     @override

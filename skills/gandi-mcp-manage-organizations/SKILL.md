@@ -13,5 +13,9 @@ the names of the contact fields to edit. Direct the user to the private page
 to enter or edit their contact details. Keep customer email propagation at
 `never` unless the user asks to update domain owner addresses.
 
+When the client renders MCP Apps, the user can also manage organizations and
+customers in the "Organizations" screen of the Gandi app (`open_gandi_app`),
+where they read and type the contact details themselves.
+
 Each write opens a private confirmation page. Resume only after the user has
 answered, using the same arguments and the returned `confirmation_id`.

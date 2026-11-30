@@ -30,6 +30,11 @@ export interface AccountsApi {
     environment: Environment,
     token: string,
   ): Promise<VerifiedAccount>;
+  /**
+   * Have Gandi issue a new token with the same rights and save it; confirmed by the
+   * user, so it may come back pending. Returns the expiry of the new token.
+   */
+  renewToken(name: string, confirmationId?: string): Promise<string | PendingConfirmation>;
   /** Removing is confirmed by the user: it may come back pending. */
   remove(name: string, confirmationId?: string): Promise<PendingConfirmation | null>;
   /** The Gandi organizations of an account, which can pay its orders. */

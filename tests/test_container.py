@@ -73,6 +73,11 @@ APP_CALLED_TOOLS = {
     "mail_settings_set",
     "certificate_list",
     "certificate_dcv_details",
+    "billing_summary",
+    "renew_account_token",
+    "organization_delete",
+    "organization_customer_delete",
+    "organization_customer_release",
 }
 
 

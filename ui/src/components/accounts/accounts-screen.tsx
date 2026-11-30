@@ -10,7 +10,10 @@ import { useTranslation } from "react-i18next";
 import { AccountsError, type Account, type AccountChanges } from "../../api/account";
 import { isPending } from "../../api/pending-confirmation";
 import type { AccountsApi } from "../../api/accounts-api";
+import type { BillingApi } from "../../api/billing-api";
+import { formatDateTime } from "../domains/format";
 import { AccountForm, type AccountFormValues } from "./account-form";
+import { BillingPanel } from "./billing-panel";
 import { ConfirmDialog } from "../confirm-dialog";
 import { FeedbackArea, type Feedback } from "../feedback-area";
 import { PayingOrganizationForm } from "./paying-organization-form";
@@ -25,22 +28,24 @@ type Dialog =
         | "changeEnvironment"
         | "remove"
         | "allowWrites"
-        | "payingOrganization";
+        | "payingOrganization"
+        | "billing";
       account: Account;
     };
 
 /** A change the server asked the user to confirm outside the App. */
 type Pending =
-  | { kind: "remove"; account: Account; confirmationId: string }
+  | { kind: "remove" | "renewToken"; account: Account; confirmationId: string }
   | { kind: "update"; account: Account; changes: AccountChanges; confirmationId: string };
 
 export interface AccountsScreenProps {
   readonly api: AccountsApi;
+  readonly billing: BillingApi;
 }
 
-/** The "Accounts" screen: list the accounts and manage them. */
-export function AccountsScreen({ api }: AccountsScreenProps) {
-  const { t } = useTranslation();
+/** The "Accounts" screen: list the accounts and manage them, with their billing. */
+export function AccountsScreen({ api, billing }: AccountsScreenProps) {
+  const { t, i18n } = useTranslation();
   const [accounts, setAccounts] = useState<Account[] | null>(null);
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const [busy, setBusy] = useState(false);
@@ -144,9 +149,31 @@ export function AccountsScreen({ api }: AccountsScreenProps) {
     });
   }
 
+  function renewToken(account: Account, confirmationId?: string) {
+    void run(async () => {
+      const renewed = await api.renewToken(account.name, confirmationId);
+      if (isPending(renewed)) {
+        setPending({ kind: "renewToken", account, ...renewed });
+        return null;
+      }
+      return t("feedback.tokenRenewed", {
+        name: account.name,
+        expiry: formatDateTime(renewed, i18n.language) ?? renewed,
+      });
+    });
+  }
+
   function resume(waiting: Pending) {
-    if (waiting.kind === "remove") remove(waiting.account, waiting.confirmationId);
-    else update(waiting.account, waiting.changes, waiting.confirmationId);
+    switch (waiting.kind) {
+      case "remove":
+        remove(waiting.account, waiting.confirmationId);
+        break;
+      case "renewToken":
+        renewToken(waiting.account, waiting.confirmationId);
+        break;
+      case "update":
+        update(waiting.account, waiting.changes, waiting.confirmationId);
+    }
   }
 
   const cancel = () => {
@@ -254,6 +281,13 @@ export function AccountsScreen({ api }: AccountsScreenProps) {
                         >
                           {t("action.choosePayingOrganization")}
                         </Dropdown.Item>
+                        <Dropdown.Item
+                          onClick={() => {
+                            setDialog({ kind: "billing", account });
+                          }}
+                        >
+                          {t("action.showBilling")}
+                        </Dropdown.Item>
                         {!account.isDefault && (
                           <Dropdown.Item
                             onClick={() => {
@@ -352,6 +386,17 @@ export function AccountsScreen({ api }: AccountsScreenProps) {
             choosePayingOrganization(dialog.account, organizationId);
           }}
           onCancel={cancel}
+        />
+      )}
+      {dialog?.kind === "billing" && (
+        <BillingPanel
+          billing={billing}
+          account={dialog.account}
+          busy={busy}
+          onRenewToken={() => {
+            renewToken(dialog.account);
+          }}
+          onClose={cancel}
         />
       )}
       {dialog?.kind === "remove" && (

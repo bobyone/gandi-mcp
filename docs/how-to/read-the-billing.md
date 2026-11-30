@@ -15,4 +15,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 3. Interpret a price band as a price per unit of duration. Read the currency of
    the response before quoting a price. A request can return an empty catalogue.
 
+In the MCP App, open the "Accounts" tab and choose "Billing" in the actions of
+an account: the panel shows its billing summary and offers "Renew the token".
+
 Both tools work on a read-only account. See the [Billing API](https://api.gandi.net/docs/billing/).
