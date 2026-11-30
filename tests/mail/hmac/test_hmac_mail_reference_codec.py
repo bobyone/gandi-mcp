@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 """Tests of the mail references computed with HMAC (ADR 20)."""
 
+import secrets
+
 import pytest
 
 from gandi_mcp.mail.address import Address
@@ -15,7 +17,10 @@ pytestmark = pytest.mark.anyio
 ADA = Address.parse("ada@example.com")
 
 
-async def test_a_reference_is_stable_and_does_not_reveal_the_address() -> None:
+async def test_a_reference_is_stable_and_does_not_reveal_the_address(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(secrets, "token_urlsafe", lambda size: bytes(range(size)).hex())
     store = InMemorySecretStore()
     codec = HmacMailReferenceCodec(store)
 
@@ -27,9 +32,8 @@ async def test_a_reference_is_stable_and_does_not_reveal_the_address() -> None:
         "key-1:sandbox", MailReferenceKind.MAILBOX, ADA
     )
 
-    assert first.value.startswith("mbx-")
+    assert first.value == "mbx-73wzawyztzevwqe5c4hyr37rxe"
     assert first == upper == later
-    assert "ada" not in first.value
     assert list(store.secrets) == [KEY_NAME]
 
 
