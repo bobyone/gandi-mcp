@@ -32,7 +32,7 @@ beforeAll(async () => {
   i18n = await createI18n("en");
 });
 
-function show(accounts = [OTHER, ACCOUNT]) {
+function show(accounts = [OTHER, ACCOUNT], translations = i18n) {
   const api = {
     instances: vi.fn<WebHostingApi["instances"]>().mockResolvedValue({
       items: [INSTANCE],
@@ -51,7 +51,7 @@ function show(accounts = [OTHER, ACCOUNT]) {
   };
   const list = vi.fn().mockResolvedValue(accounts);
   render(
-    <I18nextProvider i18n={i18n}>
+    <I18nextProvider i18n={translations}>
       <WebHostingScreen accounts={{ list }} api={api} />
     </I18nextProvider>,
   );
@@ -66,13 +66,13 @@ describe("Web Hosting screen", () => {
     expect(await screen.findByText("created")).toBeInTheDocument();
     expect(api.instance).toHaveBeenCalledWith("Default", INSTANCE.id);
     await user.click(await screen.findByRole("button", { name: HOST.fqdn }));
-    expect(await screen.findByText(HOST.httpsStrategy)).toBeInTheDocument();
+    expect(await screen.findByText("Redirect HTTP to HTTPS")).toBeInTheDocument();
     expect(api.virtualHost).toHaveBeenCalledWith("Default", INSTANCE.id, HOST.fqdn);
     api.virtualHosts.mockResolvedValueOnce({ items: [], total: 26, page: 2, perPage: 25 });
     const hostPager = screen.getByRole("navigation", { name: "Virtual hosts" });
     await user.click(within(hostPager).getByLabelText("Next page"));
     expect(await screen.findByText("No results.")).toBeInTheDocument();
-    expect(screen.queryByText(HOST.httpsStrategy)).not.toBeInTheDocument();
+    expect(screen.queryByText("Redirect HTTP to HTTPS")).not.toBeInTheDocument();
     expect(api.virtualHosts).toHaveBeenLastCalledWith("Default", INSTANCE.id, 2);
 
     api.instances.mockResolvedValueOnce({ items: [], total: 26, page: 2, perPage: 25 });
@@ -81,6 +81,22 @@ describe("Web Hosting screen", () => {
     expect(await screen.findByText("No results.")).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Virtual hosts" })).not.toBeInTheDocument();
     expect(api.instances).toHaveBeenLastCalledWith("Default", 2);
+  });
+
+  it.each([
+    ["HTTP_only", "HTTP uniquement"],
+    ["allow_HTTP_and_HTTPS", "Autoriser HTTP et HTTPS"],
+    ["redirect_HTTP_to_HTTPS", "Rediriger HTTP vers HTTPS"],
+    ["future_strategy", "future_strategy"],
+    [null, "Aucun"],
+  ])("shows the French label for HTTPS strategy %s", async (httpsStrategy, label) => {
+    const { api, user } = show([ACCOUNT], await createI18n("fr"));
+    api.virtualHost.mockResolvedValueOnce({ ...HOST, httpsStrategy });
+
+    await user.click(await screen.findByRole("button", { name: INSTANCE.name }));
+    await user.click(await screen.findByRole("button", { name: HOST.fqdn }));
+
+    expect(await screen.findByText(label)).toBeInTheDocument();
   });
 
   it("discards a pending detail read when the account changes", async () => {

@@ -221,6 +221,20 @@ function VirtualHostDetails({
     () => api.virtualHost(account, instanceId, fqdn),
     [api, account, instanceId, fqdn],
   );
+
+  function httpsStrategyLabel(value: string | null): string {
+    switch (value) {
+      case "HTTP_only":
+        return t("httpsStrategy.HTTP_only");
+      case "allow_HTTP_and_HTTPS":
+        return t("httpsStrategy.allow_HTTP_and_HTTPS");
+      case "redirect_HTTP_to_HTTPS":
+        return t("httpsStrategy.redirect_HTTP_to_HTTPS");
+      default:
+        return value ?? t("details.none");
+    }
+  }
+
   return (
     <section className="my-3">
       <h5 className="h6 text-break">{fqdn}</h5>
@@ -230,7 +244,7 @@ function VirtualHostDetails({
             <dt>{t("column.status")}</dt>
             <dd className="text-break">{details.status ?? t("details.none")}</dd>
             <dt>{t("hosting.httpsStrategy")}</dt>
-            <dd className="text-break">{details.httpsStrategy ?? t("details.none")}</dd>
+            <dd className="text-break">{httpsStrategyLabel(details.httpsStrategy)}</dd>
           </dl>
         )}
       </HostingRead>
