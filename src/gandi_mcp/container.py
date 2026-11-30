@@ -23,6 +23,7 @@ from gandi_mcp.content.certificate_redactor import CertificateRedactor
 from gandi_mcp.content.long_text_filter import LongTextFilter
 from gandi_mcp.content.organization_redactor import OrganizationRedactor
 from gandi_mcp.content.secret_field_filter import SecretFieldFilter
+from gandi_mcp.content.template_metadata_filter import TemplateMetadataFilter
 from gandi_mcp.domains.contacts.contact_redactor import ContactRedactor
 from gandi_mcp.domains.quotes.domain_quote_request import DomainQuoteRequest
 from gandi_mcp.domains.quotes.gandi.gandi_domain_quote_provider import GandiDomainQuoteProvider
@@ -58,6 +59,7 @@ from gandi_mcp.protocol.app.app_resource import load_app_html
 from gandi_mcp.protocol.app.livedns_app_tools import LiveDnsAppTools
 from gandi_mcp.protocol.app.mail_app_tools import MailAppTools
 from gandi_mcp.protocol.app.organization_app_tools import OrganizationAppTools
+from gandi_mcp.protocol.app.template_app_tools import TemplateAppTools
 from gandi_mcp.protocol.error_presenter import ErrorPresenter
 from gandi_mcp.protocol.server_factory import create_server
 from gandi_mcp.protocol.tools.accounts_tools import AccountsTools
@@ -95,6 +97,7 @@ from gandi_mcp.protocol.tools.organization_tools import OrganizationTools
 from gandi_mcp.protocol.tools.organizations.organization_resource_tools import (
     OrganizationResourceTools,
 )
+from gandi_mcp.protocol.tools.templates.template_tools import TemplateTools
 from gandi_mcp.quotes.composite.composite_quote_provider import CompositeQuoteProvider
 from gandi_mcp.secrets.keyring.keyring_secret_store import KeyringSecretStore
 from gandi_mcp.token_entry.token_entry_service import TokenEntryService
@@ -206,6 +209,13 @@ class ApplicationContainer(containers.DeclarativeContainer):
             providers.Singleton(OrganizationRedactor), secret_field_filter, long_text_filter
         ),
     )
+
+    template_tool_runner = providers.Singleton(
+        EndpointToolRunner,
+        operation_executor,
+        accounts_tools,
+        providers.List(providers.Singleton(TemplateMetadataFilter, long_text_filter)),
+    )
     legacy_mail_gateway = providers.Singleton(LegacyMailGateway)
     current_mail_gateway = providers.Singleton(CurrentMailGateway)
     order_executor = providers.Singleton(
@@ -285,6 +295,7 @@ class ApplicationContainer(containers.DeclarativeContainer):
         providers.Singleton(OrganizationTools, organization_service, accounts_tools),
         providers.Singleton(BillingTools, endpoint_tool_runner),
         providers.Singleton(OrganizationResourceTools, organization_tool_runner),
+        providers.Singleton(TemplateTools, template_tool_runner),
         providers.Singleton(AvailabilityTools, endpoint_tool_runner),
         providers.Singleton(DomainsTools, endpoint_tool_runner),
         providers.Singleton(NameserverTools, endpoint_tool_runner),
@@ -375,7 +386,11 @@ class ApplicationContainer(containers.DeclarativeContainer):
         version=config.app.version,
         tool_modules=tool_modules,
         app_modules=providers.List(
-            accounts_app_tools, livedns_app_tools, mail_app_tools, organization_app_tools
+            accounts_app_tools,
+            livedns_app_tools,
+            mail_app_tools,
+            organization_app_tools,
+            providers.Singleton(TemplateAppTools, app_tool_runner, accounts_tools),
         ),
         closers=providers.List(gandi_client.provided.close, local_pages.provided.close),
     )

@@ -31,6 +31,7 @@ operating system keyring and never reaches the model.
   [manage your SSL certificates](docs/how-to/manage-certificates.md),
   [read the billing](docs/how-to/read-the-billing.md),
   [manage organizations and customers](docs/how-to/manage-organizations.md),
+  [manage configuration templates](docs/how-to/manage-configuration-templates.md),
   [add a Gandi operation](docs/how-to/add-an-operation.md),
   [run the checks](docs/how-to/run-the-checks.md),
   [build and test the MCP App](docs/how-to/build-the-ui.md),

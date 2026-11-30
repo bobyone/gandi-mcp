@@ -1082,3 +1082,26 @@ msgstr "Anna vähintään yksi muutettava tieto."
 # needs-review
 msgid "Enter an email address before applying it to domain owners."
 msgstr "Anna sähköpostiosoite ennen sen käyttämistä verkkotunnusten omistajille."
+
+# needs-review
+#, python-brace-format
+msgid "Delete configuration template {template_id}."
+msgstr "Poista malli {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Edit configuration template {template_id}."
+msgstr "Muokkaa mallia {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Apply configuration template {template_id} to {domain}. This can replace live DNS settings."
+msgstr "Ota malli {template_id} käyttöön verkkotunnukselle {domain}. Tämä voi korvata aktiiviset DNS-asetukset."
+
+# needs-review
+msgid "Create a configuration template."
+msgstr "Luo malli"
+
+# needs-review
+msgid "Configuration template settings (JSON)"
+msgstr "Asetukset (JSON)"

@@ -869,3 +869,21 @@ msgstr ""
 
 msgid "Enter an email address before applying it to domain owners."
 msgstr ""
+
+#, python-brace-format
+msgid "Delete configuration template {template_id}."
+msgstr ""
+
+#, python-brace-format
+msgid "Edit configuration template {template_id}."
+msgstr ""
+
+#, python-brace-format
+msgid "Apply configuration template {template_id} to {domain}. This can replace live DNS settings."
+msgstr ""
+
+msgid "Create a configuration template."
+msgstr ""
+
+msgid "Configuration template settings (JSON)"
+msgstr ""

@@ -1068,3 +1068,26 @@ msgstr "შეიყვანეთ მინიმუმ ერთი შეს
 # needs-review
 msgid "Enter an email address before applying it to domain owners."
 msgstr "შეიყვანეთ ელფოსტის მისამართი დომენების მფლობელებზე მის გამოყენებამდე."
+
+# needs-review
+#, python-brace-format
+msgid "Delete configuration template {template_id}."
+msgstr "წაშალეთ შაბლონი {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Edit configuration template {template_id}."
+msgstr "შეცვალეთ შაბლონი {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Apply configuration template {template_id} to {domain}. This can replace live DNS settings."
+msgstr "გამოიყენეთ შაბლონი {template_id} დომენისთვის {domain}. ამან შეიძლება შეცვალოს მოქმედი DNS პარამეტრები."
+
+# needs-review
+msgid "Create a configuration template."
+msgstr "შაბლონის შექმნა"
+
+# needs-review
+msgid "Configuration template settings (JSON)"
+msgstr "პარამეტრები (JSON)"

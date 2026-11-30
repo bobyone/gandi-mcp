@@ -143,3 +143,26 @@ unless asked), through `operations/text_file_exporter.py` `TextFileExporter.expo
 | Renewal replaces the saved token only after Gandi verifies the same sharing identifier. | `tests/accounts/test_token_renewal.py::test_renewal_keeps_the_previous_token_until_identity_matches` |
 | Organization details reach the App only: the model tools keep minimizing them, and the App tools are refused to a client without MCP Apps. | `tests/protocol/app/test_organization_app_tools.py::test_the_app_reads_the_full_details`, `::test_the_model_tool_still_hides_the_details`, `::test_the_tools_are_refused_without_mcp_apps` |
 | Details given by the App reach Gandi only when they are fields the write accepts, in the expected format, without control characters, with every required field; a read-only account writes nothing; an individual customer's names stay unchanged. | `tests/protocol/app/test_organization_app_tools.py::test_invalid_details_send_nothing`, `::test_a_read_only_account_writes_nothing`, `::test_individual_customer_names_stay_read_only`, `::test_updates_send_only_the_changed_values` |
+
+## Configuration template entry points
+
+| Entry point | Who can call it | Control |
+| --- | --- | --- |
+| `template_list` | MCP client with a selected account | `TemplateTools.template_list`, `OperationExecutor.run` |
+| `template_details` | MCP client with a selected account | `TemplateTools.template_details`, `OperationExecutor.run` |
+| `template_dispatch_status` | MCP client with a selected account | `TemplateTools.template_dispatch_status`, `OperationExecutor.run` |
+| `template_create` | Writable account with private confirmation | `TemplateTools.template_create`, `OperationExecutor.run` |
+| `template_update` | Writable account, with private confirmation for settings | `TemplateTools.template_update`, `OperationExecutor.run`, `TemplateWrite.execute` |
+| `template_delete` | Writable account and user confirmation | `TemplateTools.template_delete`, `OperationExecutor.run`, `TemplateDeletion.execute` |
+| `template_apply` | Writable account and user confirmation | `TemplateTools.template_apply`, `OperationExecutor.run`, `TemplateApplication.execute` |
+| `app_template_details` | MCP App and selected account | `TemplateAppTools._only_apps`, `OperationExecutor.run` |
+| `app_template_create` | MCP App and writable account | `TemplateAppTools._only_apps`, `OperationExecutor.run` |
+| `app_template_update` | MCP App and writable account | `TemplateAppTools._only_apps`, `OperationExecutor.run`, `TemplateWrite.execute` |
+
+| Guarantee | Regression test |
+| --- | --- |
+| A read-only account changes no configuration template or domain. | `tests/protocol/tools/templates/test_template_tools.py::test_read_only_accounts_refuse_all_template_writes` |
+| Template settings stay private. The model sees metadata and dispatch states only. | `tests/protocol/tools/templates/test_template_tools.py::test_metadata_stays_minimized_and_app_reads_private_settings`, `::test_create_collects_settings_privately_and_ignores_echo`, `::test_edit_and_delete_enforce_editability_and_hide_errors` |
+| A configuration template is applied only to the confirmed domain. A template dispatch is read from a fixed Gandi path. | `tests/protocol/tools/templates/test_template_tools.py::test_application_requires_confirmation_and_returns_dispatch_id`, `tests/templates/test_template_values.py::test_extract_reference_without_exposing_the_url` |
+| Only editable configuration templates can be updated or deleted. Deletion requires confirmation. | `tests/protocol/tools/templates/test_template_tools.py::test_edit_and_delete_enforce_editability_and_hide_errors` |
+| Malformed settings are refused without revealing private values. | `tests/templates/test_template_values.py::test_invalid_settings_are_refused_without_private_values` |

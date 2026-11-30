@@ -1188,3 +1188,16 @@ renews in the configured account environment, with an optional expiry. The
 account service verifies the old and renewed tokens and updates the same keyring
 entry while holding the preferences transaction. See [ADR 27](decisions/0027-token-renewal.md)
 and [ADR 28](decisions/0028-organization-result-minimization.md).
+
+### Configuration templates
+
+`TemplateTools` calls the Template endpoint catalogue. `TemplateWrite`,
+`TemplateDeletion` and `TemplateApplication` specialize `EndpointOperation`
+for private settings, editability checks and dispatch creation. The operation
+executor selects the account and enforces read-only access and confirmations.
+The Template payload validator applies the existing record, domain and mail
+value contracts before a write. `dispatch_view` maps the global and task
+states to the public dispatch summary. `TemplateAppTools` adds the private
+read and form writes using the App runner. The container registers both
+modules. See [ADR 29](decisions/0029-configuration-templates.md) and the
+[how-to](how-to/manage-configuration-templates.md).

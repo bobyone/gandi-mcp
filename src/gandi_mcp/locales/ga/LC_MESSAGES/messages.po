@@ -1140,3 +1140,26 @@ msgstr "Cuir isteach sonra amháin ar a laghad le hathrú."
 # needs-review
 msgid "Enter an email address before applying it to domain owners."
 msgstr "Cuir isteach seoladh ríomhphoist sula gcuirtear i bhfeidhm é ar úinéirí na bhfearann."
+
+# needs-review
+#, python-brace-format
+msgid "Delete configuration template {template_id}."
+msgstr "Scrios an teimpléad {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Edit configuration template {template_id}."
+msgstr "Cuir an teimpléad {template_id} in eagar."
+
+# needs-review
+#, python-brace-format
+msgid "Apply configuration template {template_id} to {domain}. This can replace live DNS settings."
+msgstr "Cuir an teimpléad {template_id} i bhfeidhm ar {domain}. D’fhéadfaí na socruithe gníomhacha DNS a athsholáthar."
+
+# needs-review
+msgid "Create a configuration template."
+msgstr "Cruthaigh teimpléad"
+
+# needs-review
+msgid "Configuration template settings (JSON)"
+msgstr "Socruithe (JSON)"

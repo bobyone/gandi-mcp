@@ -1068,3 +1068,26 @@ msgstr "Skriv inn minst éi opplysning du vil endre."
 # needs-review
 msgid "Enter an email address before applying it to domain owners."
 msgstr "Skriv inn ei e-postadresse før ho blir brukt for domeneeigarane."
+
+# needs-review
+#, python-brace-format
+msgid "Delete configuration template {template_id}."
+msgstr "Slett malen {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Edit configuration template {template_id}."
+msgstr "Rediger malen {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Apply configuration template {template_id} to {domain}. This can replace live DNS settings."
+msgstr "Bruk malen {template_id} på {domain}. Dette kan erstatte aktive DNS-innstillingar."
+
+# needs-review
+msgid "Create a configuration template."
+msgstr "Opprett mal"
+
+# needs-review
+msgid "Configuration template settings (JSON)"
+msgstr "Innstillingar (JSON)"

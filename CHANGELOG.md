@@ -13,6 +13,8 @@ All notable changes are documented here. The format follows
 
 ### Added
 
+- Manage Gandi configuration templates, confirm their application to domains,
+  and follow dispatches in MCP and the Templates screen. (#27)
 - Read billing summaries, price catalogues, user identity, organizations and reseller
   customers. Filter organization and customer contact details from model results.
   Confirm deletions and customer releases outside the model. Renew a Personal Access

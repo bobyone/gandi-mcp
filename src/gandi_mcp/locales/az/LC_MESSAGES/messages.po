@@ -1066,3 +1066,26 @@ msgstr "Dəyişmək üçün ən azı bir məlumat daxil edin."
 # needs-review
 msgid "Enter an email address before applying it to domain owners."
 msgstr "Domen sahiblərinə tətbiq etməzdən əvvəl e-poçt ünvanını daxil edin."
+
+# needs-review
+#, python-brace-format
+msgid "Delete configuration template {template_id}."
+msgstr "{template_id} şablonunu silin."
+
+# needs-review
+#, python-brace-format
+msgid "Edit configuration template {template_id}."
+msgstr "{template_id} şablonunu redaktə edin."
+
+# needs-review
+#, python-brace-format
+msgid "Apply configuration template {template_id} to {domain}. This can replace live DNS settings."
+msgstr "{template_id} şablonunu {domain} domeninə tətbiq edin. Bu, aktiv DNS parametrlərini əvəz edə bilər."
+
+# needs-review
+msgid "Create a configuration template."
+msgstr "Şablon yarat"
+
+# needs-review
+msgid "Configuration template settings (JSON)"
+msgstr "Parametrlər (JSON)"

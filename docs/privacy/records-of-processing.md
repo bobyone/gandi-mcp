@@ -105,3 +105,16 @@ generated and held in server memory. Neither is sent to a recipient or logged.
 | Transfers outside the EU | Minimized tool results: depending on the LLM provider, as in P1. |
 | Retention | Fetched on demand and kept in memory for the tool call or pending confirmation. LLM retention follows P1. |
 | Security measures | An allowlist limits model results. Gandi error details are removed. The MCP App shows the full details and sends the ones the user types there to Gandi; its tools are refused to a client that does not render the App, and their results never reach the model. Organization and customer writes from the model require private local confirmation. The local page shows only the selected current contact details and collects the new ones. The initial values expire or are discarded when the page is answered. Creation results contain only the created identifier. |
+
+## P7. Configuration templates
+
+| Field | Description |
+| --- | --- |
+| Controller | [Same as P1] |
+| Purpose | Read, manage and apply reusable domain settings and track the results. |
+| Legal basis | [Same as P1] |
+| Data and people | Template metadata, domain settings (which can include mailbox logins and personal data in DNS record values or redirection URLs), dispatch identifier and task states. Data may relate to domain users or people named in the settings. |
+| Recipients | Gandi SAS receives the settings. The LLM provider receives allowlisted template metadata and dispatch states. |
+| Transfers outside the EU | Minimized tool results depend on the LLM provider, as in P1. |
+| Retention | The server keeps data in memory during the request or pending confirmation. The App retains its displayed data in memory while open. Gandi's retention follows its own policy. |
+| Security | Private forms and App-only settings, bounded input, filtered responses, suppressed upstream error details and confirmation of deletions and applications. |

@@ -1080,3 +1080,26 @@ msgstr "Vul ten minste één te wijzigen gegeven in."
 # needs-review
 msgid "Enter an email address before applying it to domain owners."
 msgstr "Vul een e-mailadres in voordat u het toepast op de domeineigenaren."
+
+# needs-review
+#, python-brace-format
+msgid "Delete configuration template {template_id}."
+msgstr "Verwijder sjabloon {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Edit configuration template {template_id}."
+msgstr "Bewerk sjabloon {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Apply configuration template {template_id} to {domain}. This can replace live DNS settings."
+msgstr "Pas sjabloon {template_id} toe op {domain}. Dit kan actieve DNS-instellingen vervangen."
+
+# needs-review
+msgid "Create a configuration template."
+msgstr "Sjabloon maken"
+
+# needs-review
+msgid "Configuration template settings (JSON)"
+msgstr "Instellingen (JSON)"

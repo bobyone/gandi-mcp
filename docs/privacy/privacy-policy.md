@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 # Privacy policy (draft)
 
 > Draft to be validated by a legal professional; not legal advice. Version
-> 1.0, 2026-11-30. **The [French version](privacy-policy.fr.md) is
+> 1.1, 2026-11-30. **The [French version](privacy-policy.fr.md) is
 > authoritative**; this English text and the other languages are
 > translations. It will be made accessible from the MCP App UI.
 >
@@ -35,6 +35,10 @@ organization) remain responsible for the data you process with it.
   shows the selected current contact details and sends your changes to Gandi
   after confirmation. The software only keeps these details in memory during
   the operation and withholds them from the model.
+- **Configuration templates**. Your settings may include mailbox logins or
+  personal data in DNS values and web redirections. The App or private
+  local page handles the settings in memory and sends them to Gandi. The
+  model sees limited metadata and dispatch states.
 - **Your account settings** (the name you give each account, its environment,
   whether it is read-only, the default account): stored in a preferences file
   on your computer, without any secret, and sent to the AI model when it lists

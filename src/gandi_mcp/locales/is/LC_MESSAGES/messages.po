@@ -1068,3 +1068,26 @@ msgstr "Sláðu inn að minnsta kosti eina breytingu."
 # needs-review
 msgid "Enter an email address before applying it to domain owners."
 msgstr "Sláðu inn netfang áður en það er notað fyrir eigendur léna."
+
+# needs-review
+#, python-brace-format
+msgid "Delete configuration template {template_id}."
+msgstr "Eyða sniðmátinu {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Edit configuration template {template_id}."
+msgstr "Breyta sniðmátinu {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Apply configuration template {template_id} to {domain}. This can replace live DNS settings."
+msgstr "Nota sniðmátið {template_id} á {domain}. Þetta getur skipt út virkum DNS-stillingum."
+
+# needs-review
+msgid "Create a configuration template."
+msgstr "Búa til sniðmát"
+
+# needs-review
+msgid "Configuration template settings (JSON)"
+msgstr "Stillingar (JSON)"

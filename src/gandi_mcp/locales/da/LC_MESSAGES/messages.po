@@ -1064,3 +1064,26 @@ msgstr "Indtast mindst én oplysning, der skal ændres."
 # needs-review
 msgid "Enter an email address before applying it to domain owners."
 msgstr "Indtast en e-mailadresse, før den anvendes på domæneejerne."
+
+# needs-review
+#, python-brace-format
+msgid "Delete configuration template {template_id}."
+msgstr "Slet skabelonen {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Edit configuration template {template_id}."
+msgstr "Rediger skabelonen {template_id}."
+
+# needs-review
+#, python-brace-format
+msgid "Apply configuration template {template_id} to {domain}. This can replace live DNS settings."
+msgstr "Anvend skabelonen {template_id} på {domain}. Dette kan erstatte de aktive DNS-indstillinger."
+
+# needs-review
+msgid "Create a configuration template."
+msgstr "Opret skabelon"
+
+# needs-review
+msgid "Configuration template settings (JSON)"
+msgstr "Indstillinger (JSON)"
