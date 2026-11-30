@@ -1098,3 +1098,10 @@ msgstr "Izradi predložak"
 # needs-review
 msgid "Configuration template settings (JSON)"
 msgstr "Postavke (JSON)"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"delete the virtual host {virtual_host} from Web Hosting instance "
+"{instance_id}"
+msgstr "izbriši virtualni host {virtual_host} iz instance Web Hosting {instance_id}"

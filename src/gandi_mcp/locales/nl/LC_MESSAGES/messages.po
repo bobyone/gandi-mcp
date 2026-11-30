@@ -1103,3 +1103,10 @@ msgstr "Sjabloon maken"
 # needs-review
 msgid "Configuration template settings (JSON)"
 msgstr "Instellingen (JSON)"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"delete the virtual host {virtual_host} from Web Hosting instance "
+"{instance_id}"
+msgstr "de virtuele host {virtual_host} uit de Web Hosting-instantie {instance_id} verwijderen"

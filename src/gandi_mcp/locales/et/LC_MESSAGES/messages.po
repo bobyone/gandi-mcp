@@ -1085,3 +1085,10 @@ msgstr "Loo mall"
 # needs-review
 msgid "Configuration template settings (JSON)"
 msgstr "Seaded (JSON)"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"delete the virtual host {virtual_host} from Web Hosting instance "
+"{instance_id}"
+msgstr "kustuta virtuaalhost {virtual_host} Web Hostingu eksemplarist {instance_id}"

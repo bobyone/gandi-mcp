@@ -5,12 +5,14 @@
 """Project Web Hosting results onto operational metadata for the model."""
 
 from collections.abc import Callable
+from http import HTTPStatus
 from uuid import UUID
 
 from gandi_mcp.domains.domain_name import DomainName
 from gandi_mcp.domains.exceptions import InvalidDomainNameError
 from gandi_mcp.gandi.exceptions import GandiUnexpectedResponseError
 from gandi_mcp.gandi.gandi_response import JsonValue
+from gandi_mcp.operations.untrusted_result import UntrustedResult
 
 INSTANCE_TEXT = frozenset({"name", "size", "status", "created_at", "expire_at"})
 INSTANCE_FLAGS = frozenset({"available_upgrade", "snapshot_enabled", "subscription_cancelled"})
@@ -67,3 +69,19 @@ def collection_view(data: JsonValue, view: Callable[[JsonValue], JsonValue]) -> 
     if not isinstance(data, list):
         raise GandiUnexpectedResponseError("expected a Web Hosting resource list")
     return [view(item) for item in data]
+
+
+def created_virtual_host_view(result: UntrustedResult) -> JsonValue:
+    """Project the virtual host returned with the acceptance of its creation."""
+    if result.status != HTTPStatus.ACCEPTED:
+        raise GandiUnexpectedResponseError("expected Web Hosting virtual host creation acceptance")
+    return virtual_host_view(result.data)
+
+
+def deleted_virtual_host_view(result: UntrustedResult) -> JsonValue:
+    """Check that Gandi confirmed deletion and discard its response data."""
+    if result.status != HTTPStatus.NO_CONTENT:
+        raise GandiUnexpectedResponseError(
+            "expected Web Hosting virtual host deletion confirmation"
+        )
+    return {}

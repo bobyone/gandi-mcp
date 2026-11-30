@@ -105,8 +105,10 @@ responsable des données que vous traitez avec lui.
 - **Vos ressources Web Hosting** : l'assistant reçoit les identifiants, les
   noms et les états des instances, les noms de domaine des hôtes virtuels et
   leurs métadonnées HTTPS. Le logiciel filtre les informations de connexion
-  et les paramètres des applications. Il lit les données à la demande sans
-  les conserver localement.
+  et les paramètres des applications. Pour créer ou supprimer un hôte
+  virtuel, il transmet à Gandi l’identifiant de l’instance et le nom de
+  domaine. Il traite ces données en mémoire le temps de la demande ou de
+  la confirmation de suppression.
 
 ## Qui les reçoit
 

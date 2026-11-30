@@ -1205,7 +1205,7 @@ modules. See [ADR 29](decisions/0029-configuration-templates.md) and the
 ### Web Hosting
 
 `WebHostingTools` uses the injected `EndpointToolRunner` and the Web Hosting
-endpoint catalogue. Each read uses the selected account, or the default
+endpoint catalogue. Each operation uses the selected account, or the default
 account when omitted. A Web Hosting instance takes a UUID `instance_id`.
 A virtual host additionally takes its domain name as `virtual_host`, which
 `DomainName` validates and converts to ASCII for the request. The two list
@@ -1216,3 +1216,12 @@ allowlisted scalar metadata. They reject unexpected result shapes. The runner
 then applies the shared result filters and untrusted-data framing. The endpoints
 suppress Gandi error details. See [ADR 30](decisions/0030-web-hosting-read-tools.md)
 and the [how-to](how-to/read-web-hosting.md).
+
+Creation sends the normalized domain name as `fqdn`. Gandi's HTTP 202 response
+is projected through `virtual_host_view` and presented as accepted. The
+details tool reports the virtual host's status. Deletion requires confirmation
+bound to the account, instance identifier and domain name, and expects
+HTTP 204. The shared write runner applies the Web Hosting result adapters
+before filtering and presentation. Both operations require a writable account.
+See [ADR 31](decisions/0031-web-hosting-virtual-host-writes.md) and the
+[virtual host how-to](how-to/manage-web-hosting-virtual-hosts.md).

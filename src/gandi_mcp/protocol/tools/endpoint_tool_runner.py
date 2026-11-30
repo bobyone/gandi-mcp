@@ -242,12 +242,14 @@ class EndpointToolRunner:
         query: Callable[[], Mapping[str, QueryValue | None]] | None = None,
         description_params: Callable[[], Mapping[str, object]] | None = None,
         confirmation_id: str | None = None,
+        adapt: Callable[[UntrustedResult], JsonValue] | None = None,
     ) -> dict[str, Any]:
         """Change something through ``endpoint``; confirmed when its category says so.
 
         Path values, query, body and the parameters of the confirmation description
         (the path values by default) are given as functions, so that their validation
-        errors are explained like the others.
+        errors are explained like the others. The adapter can validate the response
+        and project its data before filtering.
         """
 
         async def run() -> dict[str, Any]:
@@ -267,7 +269,7 @@ class EndpointToolRunner:
             )
             if isinstance(outcome, ConfirmationDecision):
                 return pending(outcome)
-            data = filtered(self._filters, outcome.data, Disclosure())
+            data = filtered(self._filters, adapt(outcome) if adapt else outcome.data, Disclosure())
             framed = present(outcome, data)
             if outcome.status == endpoint.unchanged_status:
                 framed["status"] = "unchanged"

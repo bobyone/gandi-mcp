@@ -2,8 +2,9 @@
 # SPDX-FileContributor: bobyone
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-"""Exercise Web Hosting reads from MCP to the HTTP transport."""
+"""Exercise Web Hosting tools from MCP to the HTTP transport."""
 
+import json
 from collections.abc import Callable
 
 import httpx2
@@ -168,3 +169,139 @@ async def test_failed_reads_keep_upstream_content_private(
     assert result.is_error
     assert error_text(result).endswith(message)
     assert "private connection information" not in error_text(result)
+
+
+WRITE_ARGUMENTS: dict[str, object] = {
+    "account": "Write",
+    "instance_id": INSTANCE_ID,
+    "virtual_host": "bücher.example",
+}
+CREATE_TOOL = "web_hosting_virtual_host_create"
+DELETE_TOOL = "web_hosting_virtual_host_delete"
+
+
+async def test_creation_sends_only_domain_name_and_reports_acceptance(
+    hosting_client: HostingClient, setup: Setup
+) -> None:
+    await accounts_tests.add(setup, "Write")
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        assert request.method == "POST"
+        assert request.url.path == VIRTUAL_HOSTS_PATH
+        assert request.headers["Authorization"] == f"Bearer {TOKEN.reveal()}"
+        assert json.loads(request.content) == {"fqdn": FQDN}
+        return httpx2.Response(
+            202,
+            json={"fqdn": FQDN, "status": "pending", "application": {"password": "private"}},
+            headers={"Content-Location": f"{VIRTUAL_HOSTS_PATH}/{FQDN}"},
+        )
+
+    async with hosting_client(handler) as session:
+        result = data(await session.call_tool(CREATE_TOOL, WRITE_ARGUMENTS))
+
+    assert result["status"] == "accepted"
+    assert "web_hosting_virtual_host_details" in result["next_step"]
+    assert result["notice"] == UNTRUSTED_NOTICE
+    assert result["untrusted_data"] == {"fqdn": FQDN, "status": "pending"}
+
+
+@pytest.mark.parametrize("tool", [CREATE_TOOL, DELETE_TOOL])
+async def test_writes_require_writable_account_and_valid_target(
+    hosting_client: HostingClient, setup: Setup, tool: str
+) -> None:
+    await accounts_tests.add(setup, "Write")
+    requests: list[httpx2.Request] = []
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        requests.append(request)
+        return httpx2.Response(500)
+
+    async with hosting_client(handler) as session:
+        listed = {item.name: item for item in (await session.list_tools()).tools}
+        annotations = listed[tool].annotations
+        assert annotations is not None
+        assert annotations.read_only_hint is False
+        assert annotations.destructive_hint is (tool == DELETE_TOOL)
+        refused = await session.call_tool(tool, {**WRITE_ARGUMENTS, "account": "Tests"})
+        assert "read-only" in error_text(refused)
+        for invalid in ({"instance_id": "invalid"}, {"virtual_host": "../example"}):
+            assert (await session.call_tool(tool, {**WRITE_ARGUMENTS, **invalid})).is_error
+    assert requests == []
+
+
+async def test_deletion_requires_one_confirmation_for_the_account_and_target(
+    hosting_client: HostingClient, setup: Setup
+) -> None:
+    alternate_token = accounts_tests.RENEWED
+    setup.verifier.accept(Environment.SANDBOX, alternate_token)
+    await setup.accounts.add(
+        AccountDraft(AccountName("Write"), Environment.SANDBOX), alternate_token
+    )
+    await accounts_tests.add(setup, "Other")
+    requests: list[httpx2.Request] = []
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        requests.append(request)
+        assert request.method == "DELETE"
+        assert request.url.path == f"{VIRTUAL_HOSTS_PATH}/{FQDN}"
+        assert request.headers["Authorization"] == f"Bearer {alternate_token.reveal()}"
+        assert request.content == b""
+        return httpx2.Response(204)
+
+    async with hosting_client(handler) as session:
+        declined = data(await session.call_tool(DELETE_TOOL, WRITE_ARGUMENTS))
+        setup.pending.answer(declined["confirmation_id"], False)
+        refused = await session.call_tool(
+            DELETE_TOOL, {**WRITE_ARGUMENTS, "confirmation_id": declined["confirmation_id"]}
+        )
+        assert refused.is_error
+        pending = data(await session.call_tool(DELETE_TOOL, WRITE_ARGUMENTS))
+        assert pending["status"] == "confirmation_pending"
+        resume = {**WRITE_ARGUMENTS, "confirmation_id": pending["confirmation_id"]}
+        assert (
+            data(await session.call_tool(DELETE_TOOL, resume))["status"] == "confirmation_pending"
+        )
+        setup.pending.answer(pending["confirmation_id"], True)
+        for different in (
+            {"account": "Other"},
+            {"instance_id": "17401f1a-ebd4-43ae-9115-14a33da19f32"},
+            {"virtual_host": "other.example"},
+        ):
+            assert (await session.call_tool(DELETE_TOOL, {**resume, **different})).is_error
+        assert requests == []
+        result = data(await session.call_tool(DELETE_TOOL, resume))
+        assert result["status"] == "done"
+        assert result["untrusted_data"] == {}
+        assert (await session.call_tool(DELETE_TOOL, resume)).is_error
+    assert len(requests) == 1
+
+
+@pytest.mark.parametrize(
+    ("tool", "status", "body", "message"),
+    [
+        (CREATE_TOOL, 403, {"message": "private"}, PERMISSION.singular),
+        (CREATE_TOOL, 200, {"fqdn": FQDN, "application": "private"}, UNEXPECTED_ANSWER.singular),
+        (CREATE_TOOL, 202, {"application": "private"}, UNEXPECTED_ANSWER.singular),
+        (DELETE_TOOL, 403, {"message": "private"}, PERMISSION.singular),
+        (DELETE_TOOL, 200, {"message": "private"}, UNEXPECTED_ANSWER.singular),
+    ],
+)
+async def test_failed_writes_keep_upstream_content_private(
+    hosting_client: HostingClient,
+    setup: Setup,
+    *,
+    tool: str,
+    status: int,
+    body: dict[str, str],
+    message: str,
+) -> None:
+    await accounts_tests.add(setup, "Write")
+    async with hosting_client(lambda request: httpx2.Response(status, json=body)) as session:
+        arguments = WRITE_ARGUMENTS
+        if tool == DELETE_TOOL:
+            pending = data(await session.call_tool(tool, arguments))
+            setup.pending.answer(pending["confirmation_id"], True)
+            arguments = {**arguments, "confirmation_id": pending["confirmation_id"]}
+        result = await session.call_tool(tool, arguments)
+    assert error_text(result).endswith(message)
+    assert "private" not in error_text(result)

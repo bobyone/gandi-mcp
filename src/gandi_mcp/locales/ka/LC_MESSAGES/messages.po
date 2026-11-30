@@ -1091,3 +1091,10 @@ msgstr "შაბლონის შექმნა"
 # needs-review
 msgid "Configuration template settings (JSON)"
 msgstr "პარამეტრები (JSON)"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"delete the virtual host {virtual_host} from Web Hosting instance "
+"{instance_id}"
+msgstr "წაშალეთ ვირტუალური ჰოსტი {virtual_host} Web Hosting-ის ინსტანსიდან {instance_id}"

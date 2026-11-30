@@ -1087,3 +1087,10 @@ msgstr "Opret skabelon"
 # needs-review
 msgid "Configuration template settings (JSON)"
 msgstr "Indstillinger (JSON)"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"delete the virtual host {virtual_host} from Web Hosting instance "
+"{instance_id}"
+msgstr "slet den virtuelle vært {virtual_host} fra Web Hosting-instansen {instance_id}"

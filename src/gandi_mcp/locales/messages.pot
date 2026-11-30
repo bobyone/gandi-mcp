@@ -887,3 +887,9 @@ msgstr ""
 
 msgid "Configuration template settings (JSON)"
 msgstr ""
+
+#, python-brace-format
+msgid ""
+"delete the virtual host {virtual_host} from Web Hosting instance "
+"{instance_id}"
+msgstr ""

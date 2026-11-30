@@ -1111,3 +1111,10 @@ msgstr "Virlag erstellen"
 # needs-review
 msgid "Configuration template settings (JSON)"
 msgstr "Astellungen (JSON)"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"delete the virtual host {virtual_host} from Web Hosting instance "
+"{instance_id}"
+msgstr "de virtuelle Host {virtual_host} aus der Web Hosting-Instanz {instance_id} läschen"

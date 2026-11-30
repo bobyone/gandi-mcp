@@ -2,7 +2,7 @@
 # SPDX-FileContributor: bobyone
 # SPDX-License-Identifier: GPL-2.0-or-later
 
-"""Read Gandi Web Hosting instances and virtual hosts over MCP."""
+"""Manage Gandi Web Hosting instances and virtual hosts over MCP."""
 
 from typing import Annotated, Any
 from uuid import UUID
@@ -16,12 +16,20 @@ from gandi_mcp.operations.web_hosting import web_hosting_endpoints as endpoints
 from gandi_mcp.protocol.tool_module import ToolModule
 from gandi_mcp.protocol.tools.endpoint_tool_runner import (
     AccountParameter,
+    ConfirmationIdParameter,
     EndpointToolRunner,
     PageParameter,
     PerPageParameter,
     add_read_tool,
+    add_write_tool,
 )
-from gandi_mcp.web_hosting.web_hosting_view import collection_view, instance_view, virtual_host_view
+from gandi_mcp.web_hosting.web_hosting_view import (
+    collection_view,
+    created_virtual_host_view,
+    deleted_virtual_host_view,
+    instance_view,
+    virtual_host_view,
+)
 
 InstanceParameter = Annotated[UUID, Field(description="The Web Hosting instance identifier.")]
 VirtualHostParameter = Annotated[
@@ -30,7 +38,7 @@ VirtualHostParameter = Annotated[
 
 
 class WebHostingTools(ToolModule):
-    """Expose the read operations for Web Hosting resources."""
+    """Expose reads and virtual host changes for Web Hosting resources."""
 
     def __init__(self, runner: EndpointToolRunner) -> None:
         self._runner = runner
@@ -63,6 +71,21 @@ class WebHostingTools(ToolModule):
             endpoints.VIRTUAL_HOST_DETAILS,
             "Read a virtual host",
             "Read the status and HTTPS metadata of a virtual host on a Web Hosting instance.",
+        )
+        add_write_tool(
+            server,
+            self.virtual_host_create,
+            endpoints.VIRTUAL_HOST_CREATE,
+            "Create a virtual host",
+            "Request a virtual host on a Web Hosting instance without requesting DNS alteration. "
+            "Check its status with web_hosting_virtual_host_details.",
+        )
+        add_write_tool(
+            server,
+            self.virtual_host_delete,
+            endpoints.VIRTUAL_HOST_DELETE,
+            "Delete a virtual host",
+            "Delete a virtual host from a Web Hosting instance.",
         )
 
     async def instance_list(
@@ -129,4 +152,44 @@ class WebHostingTools(ToolModule):
                 "virtual_host": DomainName(virtual_host).value,
             },
             adapt=virtual_host_view,
+        )
+
+    async def virtual_host_create(
+        self,
+        ctx: Context[Any, Any],
+        instance_id: InstanceParameter,
+        virtual_host: VirtualHostParameter,
+        *,
+        account: AccountParameter = None,
+    ) -> dict[str, Any]:
+        result = await self._runner.write(
+            ctx,
+            endpoints.VIRTUAL_HOST_CREATE,
+            account,
+            lambda: {"instance_id": str(instance_id)},
+            body=lambda: {"fqdn": DomainName(virtual_host).value},
+            adapt=created_virtual_host_view,
+        )
+        result["status"] = "accepted"
+        return result
+
+    async def virtual_host_delete(
+        self,
+        ctx: Context[Any, Any],
+        instance_id: InstanceParameter,
+        virtual_host: VirtualHostParameter,
+        *,
+        account: AccountParameter = None,
+        confirmation_id: ConfirmationIdParameter = None,
+    ) -> dict[str, Any]:
+        return await self._runner.write(
+            ctx,
+            endpoints.VIRTUAL_HOST_DELETE,
+            account,
+            lambda: {
+                "instance_id": str(instance_id),
+                "virtual_host": DomainName(virtual_host).value,
+            },
+            confirmation_id=confirmation_id,
+            adapt=deleted_virtual_host_view,
         )

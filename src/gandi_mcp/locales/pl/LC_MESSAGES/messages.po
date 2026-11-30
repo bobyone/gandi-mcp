@@ -1096,3 +1096,10 @@ msgstr "Utwórz szablon"
 # needs-review
 msgid "Configuration template settings (JSON)"
 msgstr "Ustawienia (JSON)"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"delete the virtual host {virtual_host} from Web Hosting instance "
+"{instance_id}"
+msgstr "usuń host wirtualny {virtual_host} z instancji Web Hosting {instance_id}"

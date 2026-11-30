@@ -1107,3 +1107,10 @@ msgstr "Создај шаблон"
 # needs-review
 msgid "Configuration template settings (JSON)"
 msgstr "Поставки (JSON)"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"delete the virtual host {virtual_host} from Web Hosting instance "
+"{instance_id}"
+msgstr "избриши го виртуелниот хост {virtual_host} од инстанцата на Web Hosting {instance_id}"

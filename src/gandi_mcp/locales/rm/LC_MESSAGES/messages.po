@@ -1123,3 +1123,10 @@ msgstr "Crear in model"
 # needs-review
 msgid "Configuration template settings (JSON)"
 msgstr "Parameters (JSON)"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"delete the virtual host {virtual_host} from Web Hosting instance "
+"{instance_id}"
+msgstr "stizzar l'host virtual {virtual_host} da l'instanza Web Hosting {instance_id}"
