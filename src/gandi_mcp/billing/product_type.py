@@ -4,8 +4,6 @@
 
 from enum import StrEnum
 
-from gandi_mcp.billing.exceptions import InvalidBillingInputError
-
 
 class ProductType(StrEnum):
     """A product type of ``GET /billing/price/{type}``, as Gandi names it."""
@@ -19,11 +17,3 @@ class ProductType(StrEnum):
     PHONE_ADVISORY = "phone_advisory"
     SIMPLE_HOSTING = "simple-hosting"
     TMCH = "tmch"
-
-    @classmethod
-    def parse(cls, text: str) -> "ProductType":
-        """Raises: InvalidBillingInputError for an unknown type."""
-        try:
-            return cls(text.strip().lower())
-        except ValueError as error:
-            raise InvalidBillingInputError("unknown product type") from error

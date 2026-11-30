@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 bobyone
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Exercise Billing and Organization through the MCP protocol."""
+"""Exercise Organization through the MCP protocol."""
 
 import pytest
 from mcp.client import Client
@@ -15,8 +15,8 @@ from gandi_mcp.gandi.exceptions import GandiConflictError
 from gandi_mcp.gandi.gandi_response import GandiResponse
 from gandi_mcp.interaction.link_presenter import LinkPresenter
 from gandi_mcp.operations.operation_executor import OperationExecutor
+from gandi_mcp.protocol.error_presenter import DELETION_CONFLICT
 from gandi_mcp.protocol.server_factory import create_server
-from gandi_mcp.protocol.tools.billing.billing_tools import BillingTools
 from gandi_mcp.protocol.tools.endpoint_tool_runner import EndpointToolRunner
 from gandi_mcp.protocol.tools.organizations.organization_resource_tools import (
     OrganizationResourceTools,
@@ -43,7 +43,6 @@ def resource_client(setup: Setup, gandi: FakeGandiClient) -> Client:
         create_server(
             "1.0.0",
             [
-                BillingTools(EndpointToolRunner(executor, setup.tools, ())),
                 OrganizationResourceTools(
                     EndpointToolRunner(executor, setup.tools, (OrganizationRedactor(),))
                 ),
@@ -52,12 +51,10 @@ def resource_client(setup: Setup, gandi: FakeGandiClient) -> Client:
     )
 
 
-async def test_account_can_read_prices_and_minimized_identity(setup: Setup) -> None:
+async def test_account_can_read_minimized_identity_and_organizations(setup: Setup) -> None:
     await setup.accounts.add(AccountDraft(AccountName("Tests"), Environment.SANDBOX, True), TOKEN)
     gandi = FakeGandiClient(
         [
-            GandiResponse(200, {"annual_balance": 123, "outstanding_amount": 0}),
-            GandiResponse(200, {"currency": "EUR", "products": []}),
             GandiResponse(
                 200,
                 {
@@ -84,17 +81,6 @@ async def test_account_can_read_prices_and_minimized_identity(setup: Setup) -> N
         ]
     )
     async with resource_client(setup, gandi) as session:
-        summary = data(
-            await session.call_tool("billing_summary", {"organization_id": ORGANIZATION})
-        )
-        assert summary["untrusted_data"]["annual_balance"] == 123
-        prices = data(
-            await session.call_tool(
-                "billing_prices",
-                {"product_type": "domain", "names": [".com"], "processes": ["create"]},
-            )
-        )
-        assert prices["untrusted_data"]["currency"] == "EUR"
         identity = data(await session.call_tool("user_identity", {}))
         assert identity["untrusted_data"] == {"id": ORGANIZATION, "username": "alice", "lang": "en"}
         customers = data(
@@ -107,19 +93,7 @@ async def test_account_can_read_prices_and_minimized_identity(setup: Setup) -> N
             "organization_details", {"organization_id": ORGANIZATION}
         )
         assert "private" not in error_text(conflict)
-        rejected = await session.call_tool(
-            "organization_customer_release",
-            {"organization_id": ORGANIZATION, "customer_id": CUSTOMER},
-        )
-        assert "read-only" in error_text(rejected)
-    assert gandi.calls[0].path == ("billing", "info", ORGANIZATION)
-    assert gandi.calls[1].query == {
-        "name": [".com"],
-        "processes": ["create"],
-        "page": 1,
-        "per_page": 100,
-    }
-    assert len(gandi.calls) == 5
+    assert len(gandi.calls) == 3
 
 
 async def test_customer_release_requires_confirmation_of_the_target(setup: Setup) -> None:
@@ -151,3 +125,79 @@ async def test_customer_release_requires_confirmation_of_the_target(setup: Setup
     assert gandi.calls[1].method == "POST"
     assert gandi.calls[1].path == ("organization", "organizations", ORGANIZATION, "action")
     assert gandi.calls[1].body == {"action": "release_resellee", "params": {"id": CUSTOMER}}
+
+
+REMOVALS = [
+    ("organization_delete", {"organization_id": ORGANIZATION}),
+    ("organization_customer_delete", {"organization_id": ORGANIZATION, "customer_id": CUSTOMER}),
+    ("organization_customer_release", {"organization_id": ORGANIZATION, "customer_id": CUSTOMER}),
+]
+
+
+@pytest.mark.parametrize(("tool", "arguments"), REMOVALS)
+async def test_read_only_account_cannot_remove_organizations_or_customers(
+    setup: Setup, tool: str, arguments: dict[str, str]
+) -> None:
+    await setup.accounts.add(AccountDraft(AccountName("Tests"), Environment.SANDBOX, True), TOKEN)
+    gandi = FakeGandiClient()
+    async with resource_client(setup, gandi) as session:
+        assert "read-only" in error_text(await session.call_tool(tool, arguments))
+
+    assert not gandi.calls
+    assert not setup.browser.opened
+
+
+@pytest.mark.parametrize(("tool", "arguments"), REMOVALS[:2])
+async def test_deletion_waits_for_confirmation_and_explains_a_gandi_conflict(
+    setup: Setup, tool: str, arguments: dict[str, str]
+) -> None:
+    await setup.accounts.add(AccountDraft(AccountName("Tests"), Environment.SANDBOX), TOKEN)
+    gandi = FakeGandiClient(
+        [
+            GandiResponse(200, {"name": "Private reference"}),
+            GandiConflictError("Gandi refused", details=("Private billing address",)),
+        ]
+    )
+    async with resource_client(setup, gandi) as session:
+        first = data(await session.call_tool(tool, arguments))
+        resume = {**arguments, "confirmation_id": first["confirmation_id"]}
+        waiting = data(await session.call_tool(tool, resume))
+        assert first["status"] == waiting["status"] == "confirmation_pending"
+        assert "Private reference" not in str(first)
+        assert "Private reference" not in str(waiting)
+        assert [call.method for call in gandi.calls] == ["GET"]
+        assert len(setup.browser.opened) == 1
+
+        setup.pending.answer(first["confirmation_id"], True)
+        conflict = error_text(await session.call_tool(tool, resume))
+
+    assert conflict.endswith(DELETION_CONFLICT.singular)
+    assert "Private billing address" not in conflict
+    read, deletion = gandi.calls
+    assert deletion.method == "DELETE"
+    assert deletion.path == read.path
+
+
+@pytest.mark.parametrize(("tool", "arguments"), REMOVALS)
+async def test_removal_confirmation_cannot_be_reused_for_another_target(
+    setup: Setup, tool: str, arguments: dict[str, str]
+) -> None:
+    await setup.accounts.add(AccountDraft(AccountName("Tests"), Environment.SANDBOX), TOKEN)
+    gandi = FakeGandiClient([GandiResponse(200, {"name": "First target"})])
+    other = "886178f3-fc7d-42a5-9515-446f46304044"
+    target = "customer_id" if "customer_id" in arguments else "organization_id"
+    async with resource_client(setup, gandi) as session:
+        first = data(await session.call_tool(tool, arguments))
+        confirmation_id = first["confirmation_id"]
+        setup.pending.answer(confirmation_id, True)
+        result = await session.call_tool(
+            tool,
+            {
+                **arguments,
+                target: other,
+                "confirmation_id": confirmation_id,
+            },
+        )
+
+    assert "for another operation" in error_text(result)
+    assert [call.method for call in gandi.calls] == ["GET"]

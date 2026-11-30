@@ -975,3 +975,7 @@ msgstr "poista jälleenmyyjän {organization} asiakas {target}"
 #, python-brace-format
 msgid "release the customer {target} from reseller {organization}"
 msgstr "vapauta asiakas {target} jälleenmyyjältä {organization}"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi hylkäsi poistamisen. Tarkista ennen uutta yritystä, onko tuotteita tai ennakkoon maksettuja varoja jäljellä."

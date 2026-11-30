@@ -1003,3 +1003,7 @@ msgstr "διαγραφή του πελάτη {target} του μεταπωλητ�
 #, python-brace-format
 msgid "release the customer {target} from reseller {organization}"
 msgstr "αποδέσμευση του πελάτη {target} από τον μεταπωλητή {organization}"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Η Gandi απέρριψε τη διαγραφή. Ελέγξτε αν υπάρχουν προϊόντα ή προπληρωμένα ποσά πριν δοκιμάσετε ξανά."

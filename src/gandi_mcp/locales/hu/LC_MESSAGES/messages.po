@@ -967,3 +967,7 @@ msgstr "a(z) {organization} viszonteladó {target} ügyfelének törlése"
 #, python-brace-format
 msgid "release the customer {target} from reseller {organization}"
 msgstr "a(z) {target} ügyfél leválasztása a(z) {organization} viszonteladóról"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "A Gandi elutasította a törlést. Újrapróbálkozás előtt ellenőrizze, maradt-e termék vagy előre fizetett egyenleg."

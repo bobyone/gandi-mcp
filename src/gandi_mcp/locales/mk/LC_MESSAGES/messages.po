@@ -977,3 +977,7 @@ msgstr "избриши го клиентот {target} на препродава�
 #, python-brace-format
 msgid "release the customer {target} from reseller {organization}"
 msgstr "ослободи го клиентот {target} од препродавачот {organization}"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi го одби бришењето. Проверете дали има преостанати производи или однапред уплатени средства пред да се обидете повторно."

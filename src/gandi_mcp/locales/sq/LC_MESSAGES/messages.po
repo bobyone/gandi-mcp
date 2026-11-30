@@ -975,3 +975,7 @@ msgstr "fshi klientin {target} të rishitësit {organization}"
 #, python-brace-format
 msgid "release the customer {target} from reseller {organization}"
 msgstr "shkëpute klientin {target} nga rishitësi {organization}"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi e refuzoi fshirjen. Përpara se të provoni sërish, kontrolloni nëse kanë mbetur produkte ose fonde të parapaguara."

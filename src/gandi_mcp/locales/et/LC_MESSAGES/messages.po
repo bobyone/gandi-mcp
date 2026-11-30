@@ -955,3 +955,7 @@ msgstr "kustuta edasimüüja {organization} klient {target}"
 #, python-brace-format
 msgid "release the customer {target} from reseller {organization}"
 msgstr "vabasta klient {target} edasimüüja {organization} alt"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi keeldus kustutamisest. Enne uuesti proovimist kontrollige, kas alles on tooteid või ettemakstud raha."

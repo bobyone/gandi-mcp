@@ -966,3 +966,7 @@ msgstr "видалити клієнта {target} посередника {organiz
 #, python-brace-format
 msgid "release the customer {target} from reseller {organization}"
 msgstr "від’єднати клієнта {target} від посередника {organization}"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi відхилила видалення. Перш ніж повторити спробу, перевірте, чи залишилися продукти або передплачені кошти."

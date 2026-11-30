@@ -973,3 +973,7 @@ msgstr "eliminar el cliente {target} del revendedor {organization}"
 #, python-brace-format
 msgid "release the customer {target} from reseller {organization}"
 msgstr "liberar al cliente {target} del revendedor {organization}"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi ha rechazado la eliminación. Compruebe si quedan productos o fondos prepagados antes de volver a intentarlo."

@@ -1010,3 +1010,7 @@ msgstr "ħassar il-klijent {target} tal-bejjiegħ mill-ġdid {organization}"
 #, python-brace-format
 msgid "release the customer {target} from reseller {organization}"
 msgstr "issepara l-klijent {target} mill-bejjiegħ mill-ġdid {organization}"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi rrifjuta t-tħassir. Iċċekkja jekk għadx hemm prodotti jew fondi mħallsa bil-quddiem qabel terġa’ tipprova."

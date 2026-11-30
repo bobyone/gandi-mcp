@@ -965,3 +965,7 @@ msgstr "{organization} bayisinin {target} müşterisini sil"
 #, python-brace-format
 msgid "release the customer {target} from reseller {organization}"
 msgstr "{target} müşterisini {organization} bayisinden ayır"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi silme işlemini reddetti. Yeniden denemeden önce kalan ürün veya ön ödemeli bakiye olup olmadığını kontrol edin."

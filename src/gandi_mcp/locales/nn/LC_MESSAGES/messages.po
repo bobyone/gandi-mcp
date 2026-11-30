@@ -961,3 +961,7 @@ msgstr "slett kunden {target} hjå forhandlaren {organization}"
 #, python-brace-format
 msgid "release the customer {target} from reseller {organization}"
 msgstr "frigjer kunden {target} frå forhandlaren {organization}"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi avslo slettinga. Sjekk om det finst attverande produkt eller førehandsbetalte midlar før du prøver igjen."

@@ -45,6 +45,8 @@ ORG_ID = "5a53edc7-b514-416a-98c2-2d477a288eb9"
 OTHER_ID = "0b1c2d3e-4f50-4617-8899-aabbccddeeff"
 pytestmark = pytest.mark.anyio
 
+THIRD_ID = "80ed771d-d5e1-4b8d-acbd-ad91873a1079"
+
 TOKEN = PersonalAccessToken("pat_sandbox_0123456789")
 ORGANIZATIONS: JsonValue = [
     {
@@ -143,3 +145,35 @@ async def test_errors_are_explained() -> None:
 
     assert invalid.endswith(INVALID_ORGANIZATION.singular)
     assert unknown.endswith(UNKNOWN_ORGANIZATION.singular)
+
+
+@pytest.mark.parametrize(
+    ("filters", "expected"),
+    [
+        ({}, [ORG_ID, OTHER_ID, THIRD_ID]),
+        ({"name": "aDA cORP"}, [ORG_ID]),
+        ({"organization_type": "association"}, [OTHER_ID, THIRD_ID]),
+        ({"name": "ada corp", "organization_type": "association"}, []),
+        ({"sort": "name"}, [ORG_ID, THIRD_ID, OTHER_ID]),
+        ({"sort": "type"}, [OTHER_ID, THIRD_ID, ORG_ID]),
+        ({"sort": "id"}, [OTHER_ID, ORG_ID, THIRD_ID]),
+    ],
+)
+async def test_list_organizations_filters_and_sorts_public_fields(
+    filters: dict[str, str], expected: list[str]
+) -> None:
+    mcp_server, gandi = await server()
+    entries: list[dict[str, JsonValue]] = [
+        {"id": ORG_ID, "name": "Ada Corp", "type": "company"},
+        {"id": OTHER_ID, "name": "Zeta", "type": "association"},
+        {"id": THIRD_ID, "name": "Beta", "type": "association"},
+    ]
+    gandi.outcomes.append(
+        GandiResponse(200, [{**entry, "email": "private@example.org"} for entry in entries])
+    )
+    async with Client(mcp_server) as session:
+        listed = content(await session.call_tool("list_organizations", filters))
+
+    by_id = {str(entry["id"]): entry for entry in entries}
+    assert set(listed) == {"notice", "untrusted_data"}
+    assert listed["untrusted_data"] == [by_id[identifier] for identifier in expected]

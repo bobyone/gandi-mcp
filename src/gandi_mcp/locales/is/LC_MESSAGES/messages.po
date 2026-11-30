@@ -961,3 +961,7 @@ msgstr "eyða viðskiptavininum {target} hjá endursöluaðilanum {organization}
 #, python-brace-format
 msgid "release the customer {target} from reseller {organization}"
 msgstr "leysa viðskiptavininn {target} frá endursöluaðilanum {organization}"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi hafnaði eyðingunni. Athugaðu hvort vörur eða fyrirframgreiddir fjármunir séu eftir áður en þú reynir aftur."

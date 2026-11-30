@@ -16,7 +16,8 @@ All notable changes are documented here. The format follows
 - Read billing summaries, price catalogues, user identity, organizations and reseller
   customers. Filter organization and customer contact details from model results.
   Confirm deletions and customer releases outside the model. Renew a Personal Access
-  Token and store the replacement in the OS keyring after checking the Gandi user. (#27)
+  Token and store the replacement in the OS keyring after checking the Gandi user.
+  Explain what to check when Gandi refuses an organization or customer deletion. (#27)
 
 - Project initialization: framing and technology stack ADRs, MCP server
   skeleton over `stdio`, configuration example, translation catalogs for 42

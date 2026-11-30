@@ -1033,3 +1033,7 @@ msgstr "scrios custaiméir {target} an athdhíoltóra {organization}"
 #, python-brace-format
 msgid "release the customer {target} from reseller {organization}"
 msgstr "scaoil an custaiméir {target} ón athdhíoltóir {organization}"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Dhiúltaigh Gandi don scriosadh. Seiceáil an bhfuil táirgí nó cistí réamhíoctha fágtha sula mbainfidh tú triail eile as."

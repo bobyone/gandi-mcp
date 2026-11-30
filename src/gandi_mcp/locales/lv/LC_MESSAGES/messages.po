@@ -962,3 +962,7 @@ msgstr "dzēst tālākpārdevēja {organization} klientu {target}"
 #, python-brace-format
 msgid "release the customer {target} from reseller {organization}"
 msgstr "atbrīvot klientu {target} no tālākpārdevēja {organization}"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi noraidīja dzēšanu. Pirms mēģināt vēlreiz, pārbaudiet, vai nav atlikušu produktu vai priekšapmaksas līdzekļu."

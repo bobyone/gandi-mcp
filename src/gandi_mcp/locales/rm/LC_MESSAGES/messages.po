@@ -993,3 +993,7 @@ msgstr "stizzar il client {target} dal revendider {organization}"
 #, python-brace-format
 msgid "release the customer {target} from reseller {organization}"
 msgstr "liberar il client {target} dal revendider {organization}"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi ha refusà da stizzar. Controllai avant d’empruvar danovamain sch’i dat anc products u daners pajads ordavant."

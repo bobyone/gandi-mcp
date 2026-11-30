@@ -127,15 +127,10 @@ unless asked), through `operations/text_file_exporter.py` `TextFileExporter.expo
 
 ### Billing, Organization and token renewal
 
-- An account can read its billing summary and the billing summary of an organization
-  Gandi gives it access to.
-- A model can read the sharing identifier, user name and language of the user identity.
-  Organization and customer results expose only the public fields allowed by
-  `OrganizationRedactor.filter`. Organization API errors show localized explanations
-  with the upstream free-text details removed.
-- An account can delete an organization or delete or release a customer only if it is
-  writable and the user confirms the specific target on the local page.
-- A user can renew the Personal Access Token of a read-only or writable account after
-  confirming its account and expiry. The keyring token is replaced only when Gandi
-  verifies the same sharing identifier. The result contains the expiry and an
-  instruction to delete the previous token in Gandi.
+| Guarantee | Tests that try to break it |
+| --- | --- |
+| A read-only account can read its own billing summary and prices. Gandi controls access to another organization's billing summary. | `tests/protocol/tools/billing/test_billing_tools.py::test_read_only_account_can_read_its_billing_and_gandi_controls_other_access`, `::test_read_only_account_can_read_prices_with_filters` |
+| User identity exposes only the sharing identifier, user name and language. Organization and customer results expose only the public fields allowed by `OrganizationRedactor.filter`. Organization API errors omit upstream free text. | `tests/protocol/tools/organizations/test_organization_resource_tools.py::test_account_can_read_minimized_identity_and_organizations`, `::test_deletion_waits_for_confirmation_and_explains_a_gandi_conflict`, `tests/protocol/tools/test_organization_tools.py::test_list_organizations_filters_and_sorts_public_fields`, `tests/content/test_organization_redactor.py::test_personal_names_in_orgname_are_withheld`, `::test_nested_and_mistyped_fields_cannot_expose_private_data` |
+| Deleting an organization, deleting a customer and releasing a customer require a writable account and confirmation for that target on the local page. | `tests/protocol/tools/organizations/test_organization_resource_tools.py::test_read_only_account_cannot_remove_organizations_or_customers`, `::test_deletion_waits_for_confirmation_and_explains_a_gandi_conflict`, `::test_customer_release_requires_confirmation_of_the_target`, `::test_removal_confirmation_cannot_be_reused_for_another_target` |
+| Renewal accepts writable and read-only accounts and runs only after confirmation of the account and its valid expiry, when provided. The result gives the expiry and next step without exposing either token. | `tests/protocol/tools/test_accounts_tools.py::test_token_renewal_waits_for_confirmation_and_hides_tokens`, `::test_invalid_token_expiry_is_refused_before_confirmation`, `::test_renewal_confirmation_is_bound_to_its_account_and_expiry` |
+| Renewal replaces the saved token only after Gandi verifies the same sharing identifier. | `tests/accounts/test_token_renewal.py::test_renewal_keeps_the_previous_token_until_identity_matches` |

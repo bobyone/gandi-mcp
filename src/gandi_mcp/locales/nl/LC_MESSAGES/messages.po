@@ -973,3 +973,7 @@ msgstr "klant {target} van wederverkoper {organization} verwijderen"
 #, python-brace-format
 msgid "release the customer {target} from reseller {organization}"
 msgstr "klant {target} loskoppelen van wederverkoper {organization}"
+
+# needs-review
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr "Gandi heeft de verwijdering geweigerd. Controleer of er nog producten of vooruitbetaald tegoed zijn voordat u het opnieuw probeert."

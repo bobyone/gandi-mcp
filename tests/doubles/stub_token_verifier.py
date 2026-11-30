@@ -18,6 +18,7 @@ class StubTokenVerifier(TokenVerifier):
     accepted: dict[Environment, set[str]] = field(default_factory=dict)
     failure: Exception | None = None
     calls: list[Environment] = field(default_factory=list)
+    identifier: str | None = None
 
     def accept(self, environment: Environment, token: PersonalAccessToken) -> None:
         self.accepted.setdefault(environment, set()).add(token.reveal())
@@ -28,4 +29,4 @@ class StubTokenVerifier(TokenVerifier):
             raise self.failure
         if token.reveal() not in self.accepted.get(environment, set()):
             raise TokenRejectedError(f"rejected in {environment.value}")
-        return AccountIdentity("ada", "Ada Lovelace")
+        return AccountIdentity("ada", "Ada Lovelace", self.identifier)

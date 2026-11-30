@@ -787,3 +787,6 @@ msgstr ""
 #, python-brace-format
 msgid "release the customer {target} from reseller {organization}"
 msgstr ""
+
+msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
+msgstr ""
