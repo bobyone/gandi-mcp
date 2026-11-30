@@ -1108,3 +1108,10 @@ msgid ""
 "delete the virtual host {virtual_host} from Web Hosting instance "
 "{instance_id}"
 msgstr "ištrinti virtualųjį pagrindinį kompiuterį {virtual_host} iš „Web Hosting“ egzemplioriaus {instance_id}"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"set the HTTPS strategy of virtual host {virtual_host} on Web Hosting instance "
+"{instance_id} to {https_strategy}"
+msgstr "nustatyti virtualiojo serverio {virtual_host} HTTPS strategiją į {https_strategy} Web Hosting egzemplioriuje {instance_id}"

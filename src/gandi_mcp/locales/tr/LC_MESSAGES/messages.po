@@ -1109,3 +1109,10 @@ msgid ""
 "delete the virtual host {virtual_host} from Web Hosting instance "
 "{instance_id}"
 msgstr "{virtual_host} sanal ana bilgisayarını {instance_id} Web Hosting örneğinden sil"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"set the HTTPS strategy of virtual host {virtual_host} on Web Hosting instance "
+"{instance_id} to {https_strategy}"
+msgstr "Web Hosting {instance_id} örneğindeki {virtual_host} sanal ana bilgisayarının HTTPS stratejisini {https_strategy} olarak ayarla"

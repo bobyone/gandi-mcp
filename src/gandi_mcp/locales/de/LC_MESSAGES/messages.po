@@ -1130,3 +1130,10 @@ msgid ""
 "delete the virtual host {virtual_host} from Web Hosting instance "
 "{instance_id}"
 msgstr "den virtuellen Host {virtual_host} aus der Web-Hosting-Instanz {instance_id} löschen"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"set the HTTPS strategy of virtual host {virtual_host} on Web Hosting instance "
+"{instance_id} to {https_strategy}"
+msgstr "die HTTPS-Strategie des virtuellen Hosts {virtual_host} auf der Web Hosting-Instanz {instance_id} auf {https_strategy} setzen"

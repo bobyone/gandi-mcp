@@ -124,10 +124,10 @@ generated and held in server memory. Neither is sent to a recipient or logged.
 | Field | Description |
 | --- | --- |
 | Controller | [Same as P1] |
-| Purpose | Let the user inspect their Web Hosting instances, inspect, create or delete their virtual hosts, and purge virtual host caches. |
+| Purpose | Let the user inspect their Web Hosting instances, inspect, create or delete their virtual hosts, change their HTTPS strategy, and purge virtual host caches. |
 | Legal basis | [Same as P1] |
 | Data subjects | Users and site owners who may be named in an instance name or a domain name. |
-| Data categories | Instance identifiers, names, status, plan size, dates and service flags, plus virtual host domain names, status and HTTPS metadata. Connection information and application settings returned by Gandi only transit through the server. |
+| Data categories | Instance identifiers, names, status, plan size, dates and service flags, plus virtual host domain names, status, HTTPS metadata and the requested HTTPS strategy. Connection information and application settings returned by Gandi only transit through the server. |
 | Recipients | Gandi SAS handles each operation. The LLM provider receives allowlisted operational metadata. |
 | Transfers outside the EU | Tool results depend on the LLM provider, as in P1. |
 | Retention | The software handles the data on demand and holds it in memory for the request or pending confirmation. LLM retention follows P1. |

@@ -15,8 +15,8 @@ operating system keyring and never reaches the model.
 
 > **Status: pre-alpha.** Manage accounts, domains, DNS, mail, certificates,
 > organizations and configuration templates, and consult billing and Web
-> Hosting resources. Create and delete Web Hosting virtual hosts and purge
-> their caches. See
+> Hosting resources. Create and delete Web Hosting virtual hosts, change
+> their HTTPS strategy and purge their caches. See
 > [ADR 1](docs/decisions/0001-project-framing.md) for the delivery plan.
 
 ## Documentation

@@ -1177,3 +1177,10 @@ msgid ""
 "delete the virtual host {virtual_host} from Web Hosting instance "
 "{instance_id}"
 msgstr "scrios an t-óstach fíorúil {virtual_host} ón ásc Web Hosting {instance_id}"
+
+# needs-review
+#, python-brace-format
+msgid ""
+"set the HTTPS strategy of virtual host {virtual_host} on Web Hosting instance "
+"{instance_id} to {https_strategy}"
+msgstr "straitéis HTTPS an óstaigh fhíorúil {virtual_host} ar an ásc Web Hosting {instance_id} a shocrú go {https_strategy}"

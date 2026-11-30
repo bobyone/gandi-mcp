@@ -179,6 +179,9 @@ WRITE_ARGUMENTS: dict[str, object] = {
 CREATE_TOOL = "web_hosting_virtual_host_create"
 DELETE_TOOL = "web_hosting_virtual_host_delete"
 PURGE_TOOL = "web_hosting_virtual_host_cache_purge"
+HTTPS_STRATEGY_TOOL = "web_hosting_virtual_host_https_strategy_update"
+HTTPS_STRATEGY = "redirect_HTTP_to_HTTPS"
+HTTPS_ARGUMENTS = {**WRITE_ARGUMENTS, "https_strategy": HTTPS_STRATEGY}
 
 
 async def test_creation_sends_only_domain_name_and_reports_acceptance(
@@ -206,7 +209,7 @@ async def test_creation_sends_only_domain_name_and_reports_acceptance(
     assert result["untrusted_data"] == {"fqdn": FQDN, "status": "pending"}
 
 
-@pytest.mark.parametrize("tool", [CREATE_TOOL, DELETE_TOOL, PURGE_TOOL])
+@pytest.mark.parametrize("tool", [CREATE_TOOL, DELETE_TOOL, PURGE_TOOL, HTTPS_STRATEGY_TOOL])
 async def test_writes_require_writable_account_and_valid_target(
     hosting_client: HostingClient, setup: Setup, tool: str
 ) -> None:
@@ -223,10 +226,17 @@ async def test_writes_require_writable_account_and_valid_target(
         assert annotations is not None
         assert annotations.read_only_hint is False
         assert annotations.destructive_hint is (tool != CREATE_TOOL)
-        refused = await session.call_tool(tool, {**WRITE_ARGUMENTS, "account": "Tests"})
+        arguments = HTTPS_ARGUMENTS if tool == HTTPS_STRATEGY_TOOL else WRITE_ARGUMENTS
+        refused = await session.call_tool(tool, {**arguments, "account": "Tests"})
         assert "read-only" in error_text(refused)
         for invalid in ({"instance_id": "invalid"}, {"virtual_host": "../example"}):
-            assert (await session.call_tool(tool, {**WRITE_ARGUMENTS, **invalid})).is_error
+            assert (await session.call_tool(tool, {**arguments, **invalid})).is_error
+        if tool == HTTPS_STRATEGY_TOOL:
+            for invalid_strategy in ("redirect", {"redirect": True}):
+                result = await session.call_tool(
+                    tool, {**arguments, "https_strategy": invalid_strategy}
+                )
+                assert result.is_error
     assert requests == []
 
 
@@ -278,6 +288,72 @@ async def test_destructive_writes_require_one_confirmation_for_the_operation_and
     assert len(requests) == 1
 
 
+async def test_https_strategy_update_requires_confirmation_of_the_exact_change(
+    hosting_client: HostingClient, setup: Setup
+) -> None:
+    alternate_token = accounts_tests.RENEWED
+    setup.verifier.accept(Environment.SANDBOX, alternate_token)
+    await setup.accounts.add(
+        AccountDraft(AccountName("Write"), Environment.SANDBOX), alternate_token
+    )
+    await accounts_tests.add(setup, "Other")
+    requests: list[httpx2.Request] = []
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        requests.append(request)
+        assert request.method == "PATCH"
+        assert request.url.path == f"{VIRTUAL_HOSTS_PATH}/{FQDN}"
+        assert request.headers["Authorization"] == f"Bearer {alternate_token.reveal()}"
+        assert json.loads(request.content) == {"https_strategy": HTTPS_STRATEGY}
+        return httpx2.Response(
+            200,
+            json={
+                "fqdn": FQDN,
+                "https_strategy": HTTPS_STRATEGY,
+                "status": "running",
+                "application": {"parameters": {"password": "private"}},
+                "linked_dns_zone": {"allow_alteration": True},
+            },
+        )
+
+    async with hosting_client(handler) as session:
+        pending = data(await session.call_tool(HTTPS_STRATEGY_TOOL, HTTPS_ARGUMENTS))
+        assert pending["status"] == "confirmation_pending"
+        confirmation_id = pending["confirmation_id"]
+        prompt = setup.pending.get(confirmation_id).request
+        assert prompt.account == AccountName("Write")
+        assert prompt.description.params == {
+            "instance_id": INSTANCE_ID,
+            "virtual_host": FQDN,
+            "https_strategy": HTTPS_STRATEGY,
+        }
+        resume = {**HTTPS_ARGUMENTS, "confirmation_id": confirmation_id}
+        waiting = data(await session.call_tool(HTTPS_STRATEGY_TOOL, resume))
+        assert waiting["status"] == "confirmation_pending"
+        setup.pending.answer(confirmation_id, True)
+        for different in (
+            {"https_strategy": "HTTP_only"},
+            {"https_strategy": "allow_HTTP_and_HTTPS"},
+            {"account": "Other"},
+            {"instance_id": "17401f1a-ebd4-43ae-9115-14a33da19f32"},
+            {"virtual_host": "other.example"},
+        ):
+            assert (await session.call_tool(HTTPS_STRATEGY_TOOL, {**resume, **different})).is_error
+        other_operation = {**WRITE_ARGUMENTS, "confirmation_id": confirmation_id}
+        assert (await session.call_tool(DELETE_TOOL, other_operation)).is_error
+        assert requests == []
+        result = data(await session.call_tool(HTTPS_STRATEGY_TOOL, resume))
+        assert result["status"] == "done"
+        assert result["notice"] == UNTRUSTED_NOTICE
+        assert result["untrusted_data"] == {
+            "fqdn": FQDN,
+            "https_strategy": HTTPS_STRATEGY,
+            "status": "running",
+        }
+        assert (await session.call_tool(HTTPS_STRATEGY_TOOL, resume)).is_error
+    assert len(requests) == 1
+
+
 @pytest.mark.parametrize(
     ("tool", "status", "body", "message"),
     [
@@ -288,6 +364,14 @@ async def test_destructive_writes_require_one_confirmation_for_the_operation_and
         (DELETE_TOOL, 200, {"message": "private"}, UNEXPECTED_ANSWER.singular),
         (PURGE_TOOL, 403, {"message": "private"}, PERMISSION.singular),
         (PURGE_TOOL, 200, {"message": "private"}, UNEXPECTED_ANSWER.singular),
+        (HTTPS_STRATEGY_TOOL, 403, {"message": "private"}, PERMISSION.singular),
+        (
+            HTTPS_STRATEGY_TOOL,
+            202,
+            {"fqdn": FQDN, "application": "private"},
+            UNEXPECTED_ANSWER.singular,
+        ),
+        (HTTPS_STRATEGY_TOOL, 200, {"application": "private"}, UNEXPECTED_ANSWER.singular),
     ],
 )
 async def test_failed_writes_keep_upstream_content_private(
@@ -301,7 +385,7 @@ async def test_failed_writes_keep_upstream_content_private(
 ) -> None:
     await accounts_tests.add(setup, "Write")
     async with hosting_client(lambda request: httpx2.Response(status, json=body)) as session:
-        arguments = WRITE_ARGUMENTS
+        arguments = HTTPS_ARGUMENTS if tool == HTTPS_STRATEGY_TOOL else WRITE_ARGUMENTS
         if tool != CREATE_TOOL:
             pending = data(await session.call_tool(tool, arguments))
             setup.pending.answer(pending["confirmation_id"], True)

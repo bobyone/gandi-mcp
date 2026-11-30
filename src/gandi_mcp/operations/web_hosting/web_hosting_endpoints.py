@@ -55,3 +55,14 @@ VIRTUAL_HOST_CACHE_PURGE = Endpoint(
     ),
     private_errors=True,
 )
+VIRTUAL_HOST_HTTPS_STRATEGY_UPDATE = Endpoint(
+    "web_hosting_virtual_host_https_strategy_update",
+    "PATCH",
+    VIRTUAL_HOST,
+    OperationCategory.DESTRUCTIVE,
+    description=N_(
+        "set the HTTPS strategy of virtual host {virtual_host} on Web Hosting instance "
+        "{instance_id} to {https_strategy}"
+    ),
+    private_errors=True,
+)

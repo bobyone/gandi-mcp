@@ -23,12 +23,14 @@ from gandi_mcp.protocol.tools.endpoint_tool_runner import (
     add_read_tool,
     add_write_tool,
 )
+from gandi_mcp.web_hosting.https_strategy import HttpsStrategy
 from gandi_mcp.web_hosting.web_hosting_view import (
     collection_view,
     created_virtual_host_view,
     deleted_virtual_host_view,
     instance_view,
     purged_virtual_host_cache_view,
+    updated_virtual_host_view,
     virtual_host_view,
 )
 
@@ -94,6 +96,14 @@ class WebHostingTools(ToolModule):
             endpoints.VIRTUAL_HOST_CACHE_PURGE,
             "Purge a virtual host cache",
             "Purge cached responses for one virtual host on a Web Hosting instance.",
+        )
+        add_write_tool(
+            server,
+            self.virtual_host_https_strategy_update,
+            endpoints.VIRTUAL_HOST_HTTPS_STRATEGY_UPDATE,
+            "Change a virtual host HTTPS strategy",
+            "Set HTTP only, allow both HTTP and HTTPS, or redirect HTTP to HTTPS "
+            "for one virtual host on a Web Hosting instance.",
         )
 
     async def instance_list(
@@ -221,4 +231,28 @@ class WebHostingTools(ToolModule):
             },
             confirmation_id=confirmation_id,
             adapt=purged_virtual_host_cache_view,
+        )
+
+    async def virtual_host_https_strategy_update(
+        self,
+        ctx: Context[Any, Any],
+        instance_id: InstanceParameter,
+        virtual_host: VirtualHostParameter,
+        https_strategy: HttpsStrategy,
+        *,
+        account: AccountParameter = None,
+        confirmation_id: ConfirmationIdParameter = None,
+    ) -> dict[str, Any]:
+        def target() -> dict[str, str]:
+            return {"instance_id": str(instance_id), "virtual_host": DomainName(virtual_host).value}
+
+        return await self._runner.write(
+            ctx,
+            endpoints.VIRTUAL_HOST_HTTPS_STRATEGY_UPDATE,
+            account,
+            target,
+            body=lambda: {"https_strategy": https_strategy.value},
+            description_params=lambda: {**target(), "https_strategy": https_strategy.value},
+            confirmation_id=confirmation_id,
+            adapt=updated_virtual_host_view,
         )
