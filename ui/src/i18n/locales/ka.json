@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "ვებჰოსტინგი",
+  "hosting.instances": "ვებჰოსტინგის ინსტანსები",
+  "hosting.virtualHosts": "ვირტუალური ჰოსტები",
+  "hosting.instanceId": "ინსტანსის იდენტიფიკატორი",
+  "hosting.httpsStrategy": "HTTPS-ის სტრატეგია",
+  "hosting.loading": "იტვირთება…",
+  "hosting.empty": "შედეგები არ არის.",
+  "hosting.retry": "ხელახლა ცდა",
   "app.title": "Gandi-ის ანგარიშები",
   "app.connecting": "კლიენტთან დაკავშირება…",
   "app.connectionFailed": "Gandi აპლიკაციამ ვერ დაუკავშირდა კლიენტს. დახურეთ და ხელახლა გახსენით.",

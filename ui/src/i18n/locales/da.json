@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Webhosting",
+  "hosting.instances": "Webhostinginstanser",
+  "hosting.virtualHosts": "Virtuelle værter",
+  "hosting.instanceId": "Instans-id",
+  "hosting.httpsStrategy": "HTTPS-strategi",
+  "hosting.loading": "Indlæser…",
+  "hosting.empty": "Ingen resultater.",
+  "hosting.retry": "Prøv igen",
   "app.title": "Gandi-konti",
   "app.connecting": "Forbinder til klienten…",
   "app.connectionFailed": "Gandi-appen kunne ikke forbinde til klienten. Luk den, og åbn den igen.",

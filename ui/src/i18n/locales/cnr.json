@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Veb hosting",
+  "hosting.instances": "Instance veb hostinga",
+  "hosting.virtualHosts": "Virtuelni hostovi",
+  "hosting.instanceId": "Identifikator instance",
+  "hosting.httpsStrategy": "HTTPS strategija",
+  "hosting.loading": "Učitavanje…",
+  "hosting.empty": "Nema rezultata.",
+  "hosting.retry": "Pokušaj ponovo",
   "app.title": "Gandi nalozi",
   "app.connecting": "Povezivanje sa klijentom…",
   "app.connectionFailed": "Aplikacija Gandi nije mogla da se poveže sa klijentom. Zatvorite je i ponovo otvorite.",

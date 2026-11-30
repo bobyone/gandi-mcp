@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 bobyone
+// SPDX-FileContributor: bobyone
 // SPDX-License-Identifier: GPL-2.0-or-later
 import type { App } from "@modelcontextprotocol/ext-apps";
 import { useHostStyles } from "@modelcontextprotocol/ext-apps/react";
@@ -16,6 +17,7 @@ import { McpLiveDnsApi } from "./api/mcp/mcp-livedns-api";
 import { McpMailApi } from "./api/mcp/mcp-mail-api";
 import { McpOrganizationsApi } from "./api/mcp/mcp-organizations-api";
 import { McpTemplatesApi } from "./api/mcp/mcp-templates-api";
+import { McpWebHostingApi } from "./api/mcp/mcp-web-hosting-api";
 import { AccountsScreen } from "./components/accounts/accounts-screen";
 import { CertificatesScreen } from "./components/certificates/certificates-screen";
 import { DomainsScreen } from "./components/domains/domains-screen";
@@ -23,6 +25,7 @@ import { ZoneScreen } from "./components/livedns/zone-screen";
 import { MailScreen } from "./components/mail/mail-screen";
 import { OrganizationsScreen } from "./components/organizations/organizations-screen";
 import { TemplatesScreen } from "./components/templates/templates-screen";
+import { WebHostingScreen } from "./components/web-hosting/web-hosting-screen";
 import { createI18n, negotiate } from "./i18n/i18n";
 
 export interface GandiAppProps {
@@ -31,7 +34,7 @@ export interface GandiAppProps {
   readonly error: Error | null;
 }
 
-/** Root of the MCP App: host theme and language, then the accounts, organizations, domains, DNS zone, mailboxes and certificates tabs. */
+/** Apply the host theme and language and assemble the MCP App tabs. */
 export function GandiApp({ app, error }: GandiAppProps) {
   const context = app?.getHostContext();
   useHostStyles(app, context ?? null);
@@ -65,6 +68,7 @@ export function GandiApp({ app, error }: GandiAppProps) {
             mail: new McpMailApi(app),
             certificates: new McpCertificatesApi(app),
             templates: new McpTemplatesApi(app),
+            webHosting: new McpWebHostingApi(app),
           }
         : null,
     [app],
@@ -103,6 +107,9 @@ export function GandiApp({ app, error }: GandiAppProps) {
           </Tab>
           <Tab eventKey="templates" title={i18n.t("tab.templates")}>
             <TemplatesScreen api={api.templates} accounts={api.accounts} />
+          </Tab>
+          <Tab eventKey="webHosting" title={i18n.t("tab.webHosting")}>
+            <WebHostingScreen api={api.webHosting} accounts={api.accounts} />
           </Tab>
         </Tabs>
       )}

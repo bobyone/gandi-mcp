@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Webhotelli",
+  "hosting.instances": "Webhotelli-instanssit",
+  "hosting.virtualHosts": "Virtuaalipalvelimet",
+  "hosting.instanceId": "Instanssin tunniste",
+  "hosting.httpsStrategy": "HTTPS-strategia",
+  "hosting.loading": "Ladataan…",
+  "hosting.empty": "Ei tuloksia.",
+  "hosting.retry": "Yritä uudelleen",
   "app.title": "Gandi-tilit",
   "app.connecting": "Yhdistetään asiakasohjelmaan…",
   "app.connectionFailed": "Gandi-sovellus ei voinut muodostaa yhteyttä asiakasohjelmaan. Sulje se ja avaa uudelleen.",

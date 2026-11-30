@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Găzduire web",
+  "hosting.instances": "Instanțe de găzduire web",
+  "hosting.virtualHosts": "Gazde virtuale",
+  "hosting.instanceId": "Identificatorul instanței",
+  "hosting.httpsStrategy": "Strategie HTTPS",
+  "hosting.loading": "Se încarcă…",
+  "hosting.empty": "Niciun rezultat.",
+  "hosting.retry": "Încearcă din nou",
   "app.title": "Conturi Gandi",
   "app.connecting": "Conectare la client…",
   "app.connectionFailed": "Aplicația Gandi nu s-a putut conecta la client. Închideți-o și deschideți-o din nou.",

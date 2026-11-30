@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Վեբ հոսթինգ",
+  "hosting.instances": "Վեբ հոսթինգի օրինակներ",
+  "hosting.virtualHosts": "Վիրտուալ հոսթեր",
+  "hosting.instanceId": "Օրինակի նույնացուցիչ",
+  "hosting.httpsStrategy": "HTTPS ռազմավարություն",
+  "hosting.loading": "Բեռնվում է…",
+  "hosting.empty": "Արդյունքներ չկան։",
+  "hosting.retry": "Կրկին փորձել",
   "app.title": "Gandi հաշիվներ",
   "app.connecting": "Միացում հաճախորդին…",
   "app.connectionFailed": "Gandi հավելվածը չկարողացավ միանալ հաճախորդին։ Փակեք այն և կրկին բացեք։",

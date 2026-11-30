@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Hosting web",
+  "hosting.instances": "Instanzas dal hosting web",
+  "hosting.virtualHosts": "Hosts virtuals",
+  "hosting.instanceId": "Identificatur da l’instanza",
+  "hosting.httpsStrategy": "Strategia HTTPS",
+  "hosting.loading": "Chargia…",
+  "hosting.empty": "Nagins resultats.",
+  "hosting.retry": "Empruvar anc ina giada",
   "app.title": "Contos da Gandi",
   "app.connecting": "Colliar cun il client…",
   "app.connectionFailed": "L'app Gandi n'ha betg pudì sa colliar cun il client. Serrai ella ed avri ella danovamain.",

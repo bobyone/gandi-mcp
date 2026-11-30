@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Φιλοξενία ιστοτόπων",
+  "hosting.instances": "Παρουσίες φιλοξενίας ιστοτόπων",
+  "hosting.virtualHosts": "Εικονικοί υπολογιστές φιλοξενίας",
+  "hosting.instanceId": "Αναγνωριστικό παρουσίας",
+  "hosting.httpsStrategy": "Στρατηγική HTTPS",
+  "hosting.loading": "Φόρτωση…",
+  "hosting.empty": "Κανένα αποτέλεσμα.",
+  "hosting.retry": "Δοκιμάστε ξανά",
   "app.title": "Λογαριασμοί Gandi",
   "app.connecting": "Σύνδεση με τον πελάτη…",
   "app.connectionFailed": "Η εφαρμογή Gandi δεν μπόρεσε να συνδεθεί με τον πελάτη. Κλείστε την και ανοίξτε την ξανά.",

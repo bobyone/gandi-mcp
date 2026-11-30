@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Hébergement Web",
+  "hosting.instances": "Instances d’hébergement Web",
+  "hosting.virtualHosts": "Hôtes virtuels",
+  "hosting.instanceId": "Identifiant de l’instance",
+  "hosting.httpsStrategy": "Stratégie HTTPS",
+  "hosting.loading": "Chargement…",
+  "hosting.empty": "Aucun résultat.",
+  "hosting.retry": "Réessayer",
   "app.title": "Comptes Gandi",
   "app.connecting": "Connexion au client…",
   "app.connectionFailed": "L'application Gandi n'a pas pu se connecter au client. Fermez-la puis rouvrez-la.",

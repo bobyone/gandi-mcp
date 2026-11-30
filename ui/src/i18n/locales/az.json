@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Veb hostinq",
+  "hosting.instances": "Veb hostinq instansiyaları",
+  "hosting.virtualHosts": "Virtual hostlar",
+  "hosting.instanceId": "İnstansiya identifikatoru",
+  "hosting.httpsStrategy": "HTTPS strategiyası",
+  "hosting.loading": "Yüklənir…",
+  "hosting.empty": "Nəticə yoxdur.",
+  "hosting.retry": "Yenidən cəhd et",
   "app.title": "Gandi hesabları",
   "app.connecting": "Müştəriyə qoşulur…",
   "app.connectionFailed": "Gandi tətbiqi müştəriyə qoşula bilmədi. Onu bağlayıb yenidən açın.",

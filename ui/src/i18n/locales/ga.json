@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Óstáil Gréasáin",
+  "hosting.instances": "Áscthaí óstála gréasáin",
+  "hosting.virtualHosts": "Óstaigh fhíorúla",
+  "hosting.instanceId": "Aitheantóir áisc",
+  "hosting.httpsStrategy": "Straitéis HTTPS",
+  "hosting.loading": "Á lódáil…",
+  "hosting.empty": "Gan torthaí.",
+  "hosting.retry": "Bain triail eile as",
   "app.title": "Cuntais Gandi",
   "app.connecting": "Ag nascadh leis an gcliant…",
   "app.connectionFailed": "Níorbh fhéidir leis an aip Gandi nascadh leis an gcliant. Dún í agus oscail arís í.",

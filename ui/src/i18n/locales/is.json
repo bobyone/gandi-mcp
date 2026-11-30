@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Vefhýsing",
+  "hosting.instances": "Tilvik vefhýsingar",
+  "hosting.virtualHosts": "Sýndarhýslar",
+  "hosting.instanceId": "Auðkenni tilviks",
+  "hosting.httpsStrategy": "HTTPS-stefna",
+  "hosting.loading": "Hleður…",
+  "hosting.empty": "Engar niðurstöður.",
+  "hosting.retry": "Reyna aftur",
   "app.title": "Gandi-reikningar",
   "app.connecting": "Tengist biðlaranum…",
   "app.connectionFailed": "Gandi-forritið gat ekki tengst biðlaranum. Lokaðu því og opnaðu aftur.",

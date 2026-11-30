@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Webhosting",
+  "hosting.instances": "Webhostinginstanties",
+  "hosting.virtualHosts": "Virtuele hosts",
+  "hosting.instanceId": "Instantie-ID",
+  "hosting.httpsStrategy": "HTTPS-strategie",
+  "hosting.loading": "Bezig met laden…",
+  "hosting.empty": "Geen resultaten.",
+  "hosting.retry": "Opnieuw proberen",
   "app.title": "Gandi-accounts",
   "app.connecting": "Verbinding maken met de client…",
   "app.connectionFailed": "De Gandi-app kon geen verbinding maken met de client. Sluit de app en open hem opnieuw.",

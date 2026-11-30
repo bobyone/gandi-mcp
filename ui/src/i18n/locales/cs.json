@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Webhosting",
+  "hosting.instances": "Instance webhostingu",
+  "hosting.virtualHosts": "Virtuální hostitelé",
+  "hosting.instanceId": "Identifikátor instance",
+  "hosting.httpsStrategy": "Strategie HTTPS",
+  "hosting.loading": "Načítání…",
+  "hosting.empty": "Žádné výsledky.",
+  "hosting.retry": "Zkusit znovu",
   "app.title": "Účty Gandi",
   "app.connecting": "Připojování ke klientovi…",
   "app.connectionFailed": "Aplikace Gandi se nemohla připojit ke klientovi. Zavřete ji a znovu otevřete.",

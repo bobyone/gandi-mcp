@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Allotjament web",
+  "hosting.instances": "Instàncies d’allotjament web",
+  "hosting.virtualHosts": "Amfitrions virtuals",
+  "hosting.instanceId": "Identificador de la instància",
+  "hosting.httpsStrategy": "Estratègia HTTPS",
+  "hosting.loading": "S’està carregant…",
+  "hosting.empty": "Cap resultat.",
+  "hosting.retry": "Torna-ho a provar",
   "app.title": "Comptes de Gandi",
   "app.connecting": "S'està connectant amb el client…",
   "app.connectionFailed": "L'aplicació Gandi no s'ha pogut connectar al client. Tanqueu-la i torneu-la a obrir.",

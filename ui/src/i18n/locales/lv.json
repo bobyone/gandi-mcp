@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Tīmekļa mitināšana",
+  "hosting.instances": "Tīmekļa mitināšanas instances",
+  "hosting.virtualHosts": "Virtuālie resursdatori",
+  "hosting.instanceId": "Instances identifikators",
+  "hosting.httpsStrategy": "HTTPS stratēģija",
+  "hosting.loading": "Notiek ielāde…",
+  "hosting.empty": "Nav rezultātu.",
+  "hosting.retry": "Mēģināt vēlreiz",
   "app.title": "Gandi konti",
   "app.connecting": "Savienojas ar klientu…",
   "app.connectionFailed": "Gandi lietotne nevarēja izveidot savienojumu ar klientu. Aizveriet to un atveriet vēlreiz.",

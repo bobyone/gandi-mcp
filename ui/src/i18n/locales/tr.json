@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Web barındırma",
+  "hosting.instances": "Web barındırma örnekleri",
+  "hosting.virtualHosts": "Sanal ana makineler",
+  "hosting.instanceId": "Örnek tanımlayıcısı",
+  "hosting.httpsStrategy": "HTTPS stratejisi",
+  "hosting.loading": "Yükleniyor…",
+  "hosting.empty": "Sonuç yok.",
+  "hosting.retry": "Yeniden dene",
   "app.title": "Gandi hesapları",
   "app.connecting": "İstemciye bağlanılıyor…",
   "app.connectionFailed": "Gandi uygulaması istemciye bağlanamadı. Kapatıp yeniden açın.",

@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Spletno gostovanje",
+  "hosting.instances": "Primerki spletnega gostovanja",
+  "hosting.virtualHosts": "Navidezni gostitelji",
+  "hosting.instanceId": "Identifikator primerka",
+  "hosting.httpsStrategy": "Strategija HTTPS",
+  "hosting.loading": "Nalaganje…",
+  "hosting.empty": "Ni rezultatov.",
+  "hosting.retry": "Poskusi znova",
   "app.title": "Računi Gandi",
   "app.connecting": "Povezovanje z odjemalcem…",
   "app.connectionFailed": "Aplikacija Gandi se ni mogla povezati z odjemalcem. Zaprite jo in jo znova odprite.",

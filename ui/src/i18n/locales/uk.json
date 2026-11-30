@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Вебхостинг",
+  "hosting.instances": "Екземпляри вебхостингу",
+  "hosting.virtualHosts": "Віртуальні хости",
+  "hosting.instanceId": "Ідентифікатор екземпляра",
+  "hosting.httpsStrategy": "Стратегія HTTPS",
+  "hosting.loading": "Завантаження…",
+  "hosting.empty": "Немає результатів.",
+  "hosting.retry": "Спробувати ще раз",
   "app.title": "Облікові записи Gandi",
   "app.connecting": "Підключення до клієнта…",
   "app.connectionFailed": "Застосунку Gandi не вдалося підключитися до клієнта. Закрийте його й відкрийте знову.",

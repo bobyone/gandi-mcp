@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Уеб хостинг",
+  "hosting.instances": "Инстанции за уеб хостинг",
+  "hosting.virtualHosts": "Виртуални хостове",
+  "hosting.instanceId": "Идентификатор на инстанцията",
+  "hosting.httpsStrategy": "Стратегия за HTTPS",
+  "hosting.loading": "Зареждане…",
+  "hosting.empty": "Няма резултати.",
+  "hosting.retry": "Опитайте отново",
   "app.title": "Акаунти в Gandi",
   "app.connecting": "Свързване с клиента…",
   "app.connectionFailed": "Приложението Gandi не успя да се свърже с клиента. Затворете го и го отворете отново.",

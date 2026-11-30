@@ -48,12 +48,15 @@ if the build changed, the hook fails; add the rebuilt files and commit again.
   the mail tools of the model, see ADR 20) and `McpCertificatesApi` (the
   certificate read tools of the model, see ADR 25). The `TemplatesApi` and
   `McpTemplatesApi` use model and App-only Template tools (ADR 29).
+  `McpWebHostingApi` implements `WebHostingApi` over the existing Web Hosting
+  read tools (ADR 34).
 - `src/components/`: the tabs, the "Accounts" screen (`accounts/`, with its
   "Billing" panel), the "Organizations" screen (`organizations/`), the
   "Domains" screen (`domains/`), the "DNS zone" screen (`livedns/`) and the
   "Mailboxes" screen (`mail/`) with their dialogs, and the read-only
   "Certificates" screen (`certificates/`). The "Templates" screen
-  (`templates/`) follows template dispatches.
+  (`templates/`) follows template dispatches. The read-only "Web Hosting"
+  screen (`web-hosting/`) browses instances and their virtual hosts.
 - `src/i18n/`: language negotiation, i18next with ICU messages, and one
   catalog per language in `locales/`; `needs-review.json` lists the
   translations awaiting a native speaker.

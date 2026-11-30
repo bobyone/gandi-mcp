@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Strehim në ueb",
+  "hosting.instances": "Instancat e strehimit në ueb",
+  "hosting.virtualHosts": "Pritësit virtualë",
+  "hosting.instanceId": "Identifikuesi i instancës",
+  "hosting.httpsStrategy": "Strategjia HTTPS",
+  "hosting.loading": "Po ngarkohet…",
+  "hosting.empty": "Nuk ka rezultate.",
+  "hosting.retry": "Provo përsëri",
   "app.title": "Llogaritë Gandi",
   "app.connecting": "Po lidhet me klientin…",
   "app.connectionFailed": "Aplikacioni Gandi nuk mundi të lidhej me klientin. Mbylleni dhe hapeni sërish.",

@@ -1204,6 +1204,12 @@ modules. See [ADR 29](decisions/0029-configuration-templates.md) and the
 
 ### Web Hosting
 
+The read-only Web Hosting tab receives `WebHostingApi` and the existing
+accounts API. `McpWebHostingApi` implements the four reads via the existing MCP
+tools and maps their results to display fields. `WebHostingScreen` scopes
+each list and detail panel by account and selection, drops results when their
+scope is unmounted, and uses the shared `Pager` for both collections.
+
 `WebHostingTools` uses the injected `EndpointToolRunner` and the Web Hosting
 endpoint catalogue. Each operation uses the selected account, or the default
 account when omitted. A Web Hosting instance takes a UUID `instance_id`.

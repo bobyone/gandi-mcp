@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Veebimajutus",
+  "hosting.instances": "Veebimajutuse eksemplarid",
+  "hosting.virtualHosts": "Virtuaalhostid",
+  "hosting.instanceId": "Eksemplari tunnus",
+  "hosting.httpsStrategy": "HTTPS-i strateegia",
+  "hosting.loading": "Laadimine…",
+  "hosting.empty": "Tulemusi pole.",
+  "hosting.retry": "Proovi uuesti",
   "app.title": "Gandi kontod",
   "app.connecting": "Ühendamine kliendiga…",
   "app.connectionFailed": "Gandi rakendus ei saanud kliendiga ühendust. Sulgege see ja avage uuesti.",

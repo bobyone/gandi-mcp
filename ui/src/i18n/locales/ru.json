@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Веб-хостинг",
+  "hosting.instances": "Экземпляры веб-хостинга",
+  "hosting.virtualHosts": "Виртуальные хосты",
+  "hosting.instanceId": "Идентификатор экземпляра",
+  "hosting.httpsStrategy": "Стратегия HTTPS",
+  "hosting.loading": "Загрузка…",
+  "hosting.empty": "Нет результатов.",
+  "hosting.retry": "Повторить",
   "app.title": "Учётные записи Gandi",
   "app.connecting": "Подключение к клиенту…",
   "app.connectionFailed": "Приложению Gandi не удалось подключиться к клиенту. Закройте его и откройте снова.",

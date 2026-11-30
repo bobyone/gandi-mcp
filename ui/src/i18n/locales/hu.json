@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Webtárhely",
+  "hosting.instances": "Webtárhelypéldányok",
+  "hosting.virtualHosts": "Virtuális hosztok",
+  "hosting.instanceId": "Példányazonosító",
+  "hosting.httpsStrategy": "HTTPS-stratégia",
+  "hosting.loading": "Betöltés…",
+  "hosting.empty": "Nincs találat.",
+  "hosting.retry": "Újrapróbálkozás",
   "app.title": "Gandi-fiókok",
   "app.connecting": "Csatlakozás az ügyfélprogramhoz…",
   "app.connectionFailed": "A Gandi alkalmazás nem tudott csatlakozni az ügyfélprogramhoz. Zárja be, majd nyissa meg újra.",

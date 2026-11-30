@@ -13,6 +13,7 @@ All notable changes are documented here. The format follows
 
 ### Added
 
+- Browse Web Hosting instances and virtual hosts in the MCP App. (#40)
 - Change the HTTPS strategy of a Web Hosting virtual host through MCP with user confirmation. (#38)
 - Purge a Web Hosting virtual host cache through MCP with user confirmation. (#36)
 - Create Web Hosting virtual hosts and confirm their deletion through MCP. (#34)

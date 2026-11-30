@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Svetainių priegloba",
+  "hosting.instances": "Svetainių prieglobos egzemplioriai",
+  "hosting.virtualHosts": "Virtualieji prieglobos serveriai",
+  "hosting.instanceId": "Egzemplioriaus identifikatorius",
+  "hosting.httpsStrategy": "HTTPS strategija",
+  "hosting.loading": "Įkeliama…",
+  "hosting.empty": "Rezultatų nėra.",
+  "hosting.retry": "Bandyti dar kartą",
   "app.title": "Gandi paskyros",
   "app.connecting": "Jungiamasi prie kliento…",
   "app.connectionFailed": "Gandi programai nepavyko prisijungti prie kliento. Uždarykite ją ir atidarykite iš naujo.",

@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Nettstadshosting",
+  "hosting.instances": "Instansar for nettstadshosting",
+  "hosting.virtualHosts": "Virtuelle vertar",
+  "hosting.instanceId": "Instans-ID",
+  "hosting.httpsStrategy": "HTTPS-strategi",
+  "hosting.loading": "Lastar inn…",
+  "hosting.empty": "Ingen resultat.",
+  "hosting.retry": "Prøv på nytt",
   "app.title": "Gandi-kontoar",
   "app.connecting": "Koplar til klienten…",
   "app.connectionFailed": "Gandi-appen kunne ikkje kople til klienten. Lukk han og opna han på nytt.",

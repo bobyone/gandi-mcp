@@ -1,4 +1,12 @@
 {
+  "tab.webHosting": "Webhosting",
+  "hosting.instances": "Webhosting-Instanzen",
+  "hosting.virtualHosts": "Virtuelle Hosts",
+  "hosting.instanceId": "Instanzkennung",
+  "hosting.httpsStrategy": "HTTPS-Strategie",
+  "hosting.loading": "Wird geladen…",
+  "hosting.empty": "Keine Ergebnisse.",
+  "hosting.retry": "Erneut versuchen",
   "app.title": "Gandi-Konten",
   "app.connecting": "Verbindung zum Client wird hergestellt…",
   "app.connectionFailed": "Die Gandi-App konnte keine Verbindung zum Client herstellen. Schließen Sie sie und öffnen Sie sie erneut.",
