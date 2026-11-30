@@ -45,3 +45,13 @@ VIRTUAL_HOST_DELETE = Endpoint(
     ),
     private_errors=True,
 )
+VIRTUAL_HOST_CACHE_PURGE = Endpoint(
+    "web_hosting_virtual_host_cache_purge",
+    "DELETE",
+    (*VIRTUAL_HOST, "cache"),
+    OperationCategory.DESTRUCTIVE,
+    description=N_(
+        "purge the cache of virtual host {virtual_host} on Web Hosting instance {instance_id}"
+    ),
+    private_errors=True,
+)

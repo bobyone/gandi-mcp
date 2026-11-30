@@ -80,8 +80,15 @@ def created_virtual_host_view(result: UntrustedResult) -> JsonValue:
 
 def deleted_virtual_host_view(result: UntrustedResult) -> JsonValue:
     """Check that Gandi confirmed deletion and discard its response data."""
+    return _empty_view(result, "expected Web Hosting virtual host deletion confirmation")
+
+
+def purged_virtual_host_cache_view(result: UntrustedResult) -> JsonValue:
+    """Check that Gandi confirmed the cache purge and discard its response data."""
+    return _empty_view(result, "expected Web Hosting virtual host cache purge confirmation")
+
+
+def _empty_view(result: UntrustedResult, unexpected_response: str) -> JsonValue:
     if result.status != HTTPStatus.NO_CONTENT:
-        raise GandiUnexpectedResponseError(
-            "expected Web Hosting virtual host deletion confirmation"
-        )
+        raise GandiUnexpectedResponseError(unexpected_response)
     return {}

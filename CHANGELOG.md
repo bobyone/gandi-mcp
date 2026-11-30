@@ -13,6 +13,7 @@ All notable changes are documented here. The format follows
 
 ### Added
 
+- Purge a Web Hosting virtual host cache through MCP with user confirmation. (#36)
 - Create Web Hosting virtual hosts and confirm their deletion through MCP. (#34)
 - List and inspect Gandi Web Hosting instances and virtual hosts through
   read-only MCP tools with filtered operational metadata. (#32)

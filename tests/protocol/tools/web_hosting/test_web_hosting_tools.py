@@ -178,6 +178,7 @@ WRITE_ARGUMENTS: dict[str, object] = {
 }
 CREATE_TOOL = "web_hosting_virtual_host_create"
 DELETE_TOOL = "web_hosting_virtual_host_delete"
+PURGE_TOOL = "web_hosting_virtual_host_cache_purge"
 
 
 async def test_creation_sends_only_domain_name_and_reports_acceptance(
@@ -205,7 +206,7 @@ async def test_creation_sends_only_domain_name_and_reports_acceptance(
     assert result["untrusted_data"] == {"fqdn": FQDN, "status": "pending"}
 
 
-@pytest.mark.parametrize("tool", [CREATE_TOOL, DELETE_TOOL])
+@pytest.mark.parametrize("tool", [CREATE_TOOL, DELETE_TOOL, PURGE_TOOL])
 async def test_writes_require_writable_account_and_valid_target(
     hosting_client: HostingClient, setup: Setup, tool: str
 ) -> None:
@@ -221,7 +222,7 @@ async def test_writes_require_writable_account_and_valid_target(
         annotations = listed[tool].annotations
         assert annotations is not None
         assert annotations.read_only_hint is False
-        assert annotations.destructive_hint is (tool == DELETE_TOOL)
+        assert annotations.destructive_hint is (tool != CREATE_TOOL)
         refused = await session.call_tool(tool, {**WRITE_ARGUMENTS, "account": "Tests"})
         assert "read-only" in error_text(refused)
         for invalid in ({"instance_id": "invalid"}, {"virtual_host": "../example"}):
@@ -229,8 +230,9 @@ async def test_writes_require_writable_account_and_valid_target(
     assert requests == []
 
 
-async def test_deletion_requires_one_confirmation_for_the_account_and_target(
-    hosting_client: HostingClient, setup: Setup
+@pytest.mark.parametrize(("tool", "suffix"), [(DELETE_TOOL, ""), (PURGE_TOOL, "/cache")])
+async def test_destructive_writes_require_one_confirmation_for_the_operation_and_target(
+    hosting_client: HostingClient, setup: Setup, tool: str, suffix: str
 ) -> None:
     alternate_token = accounts_tests.RENEWED
     setup.verifier.accept(Environment.SANDBOX, alternate_token)
@@ -243,36 +245,36 @@ async def test_deletion_requires_one_confirmation_for_the_account_and_target(
     def handler(request: httpx2.Request) -> httpx2.Response:
         requests.append(request)
         assert request.method == "DELETE"
-        assert request.url.path == f"{VIRTUAL_HOSTS_PATH}/{FQDN}"
+        assert request.url.path == f"{VIRTUAL_HOSTS_PATH}/{FQDN}{suffix}"
         assert request.headers["Authorization"] == f"Bearer {alternate_token.reveal()}"
         assert request.content == b""
         return httpx2.Response(204)
 
     async with hosting_client(handler) as session:
-        declined = data(await session.call_tool(DELETE_TOOL, WRITE_ARGUMENTS))
+        declined = data(await session.call_tool(tool, WRITE_ARGUMENTS))
         setup.pending.answer(declined["confirmation_id"], False)
         refused = await session.call_tool(
-            DELETE_TOOL, {**WRITE_ARGUMENTS, "confirmation_id": declined["confirmation_id"]}
+            tool, {**WRITE_ARGUMENTS, "confirmation_id": declined["confirmation_id"]}
         )
         assert refused.is_error
-        pending = data(await session.call_tool(DELETE_TOOL, WRITE_ARGUMENTS))
+        pending = data(await session.call_tool(tool, WRITE_ARGUMENTS))
         assert pending["status"] == "confirmation_pending"
         resume = {**WRITE_ARGUMENTS, "confirmation_id": pending["confirmation_id"]}
-        assert (
-            data(await session.call_tool(DELETE_TOOL, resume))["status"] == "confirmation_pending"
-        )
+        assert data(await session.call_tool(tool, resume))["status"] == "confirmation_pending"
         setup.pending.answer(pending["confirmation_id"], True)
         for different in (
             {"account": "Other"},
             {"instance_id": "17401f1a-ebd4-43ae-9115-14a33da19f32"},
             {"virtual_host": "other.example"},
         ):
-            assert (await session.call_tool(DELETE_TOOL, {**resume, **different})).is_error
+            assert (await session.call_tool(tool, {**resume, **different})).is_error
+        other_tool = DELETE_TOOL if tool == PURGE_TOOL else PURGE_TOOL
+        assert (await session.call_tool(other_tool, resume)).is_error
         assert requests == []
-        result = data(await session.call_tool(DELETE_TOOL, resume))
+        result = data(await session.call_tool(tool, resume))
         assert result["status"] == "done"
         assert result["untrusted_data"] == {}
-        assert (await session.call_tool(DELETE_TOOL, resume)).is_error
+        assert (await session.call_tool(tool, resume)).is_error
     assert len(requests) == 1
 
 
@@ -284,6 +286,8 @@ async def test_deletion_requires_one_confirmation_for_the_account_and_target(
         (CREATE_TOOL, 202, {"application": "private"}, UNEXPECTED_ANSWER.singular),
         (DELETE_TOOL, 403, {"message": "private"}, PERMISSION.singular),
         (DELETE_TOOL, 200, {"message": "private"}, UNEXPECTED_ANSWER.singular),
+        (PURGE_TOOL, 403, {"message": "private"}, PERMISSION.singular),
+        (PURGE_TOOL, 200, {"message": "private"}, UNEXPECTED_ANSWER.singular),
     ],
 )
 async def test_failed_writes_keep_upstream_content_private(
@@ -298,7 +302,7 @@ async def test_failed_writes_keep_upstream_content_private(
     await accounts_tests.add(setup, "Write")
     async with hosting_client(lambda request: httpx2.Response(status, json=body)) as session:
         arguments = WRITE_ARGUMENTS
-        if tool == DELETE_TOOL:
+        if tool != CREATE_TOOL:
             pending = data(await session.call_tool(tool, arguments))
             setup.pending.answer(pending["confirmation_id"], True)
             arguments = {**arguments, "confirmation_id": pending["confirmation_id"]}

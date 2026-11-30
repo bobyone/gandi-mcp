@@ -1167,6 +1167,13 @@ msgstr "Socruithe (JSON)"
 # needs-review
 #, python-brace-format
 msgid ""
+"purge the cache of virtual host {virtual_host} on Web Hosting instance "
+"{instance_id}"
+msgstr "taisce an óstaigh fhíorúil {virtual_host} a ghlanadh ar an ásc Web Hosting {instance_id}"
+
+# needs-review
+#, python-brace-format
+msgid ""
 "delete the virtual host {virtual_host} from Web Hosting instance "
 "{instance_id}"
 msgstr "scrios an t-óstach fíorúil {virtual_host} ón ásc Web Hosting {instance_id}"

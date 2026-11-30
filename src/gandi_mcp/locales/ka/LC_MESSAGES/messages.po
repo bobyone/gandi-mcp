@@ -1095,6 +1095,13 @@ msgstr "პარამეტრები (JSON)"
 # needs-review
 #, python-brace-format
 msgid ""
+"purge the cache of virtual host {virtual_host} on Web Hosting instance "
+"{instance_id}"
+msgstr "ვირტუალური ჰოსტის {virtual_host} ქეშის გასუფთავება Web Hosting-ის ინსტანსზე {instance_id}"
+
+# needs-review
+#, python-brace-format
+msgid ""
 "delete the virtual host {virtual_host} from Web Hosting instance "
 "{instance_id}"
 msgstr "წაშალეთ ვირტუალური ჰოსტი {virtual_host} Web Hosting-ის ინსტანსიდან {instance_id}"

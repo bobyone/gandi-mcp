@@ -1091,6 +1091,13 @@ msgstr "Nastavenia (JSON)"
 # needs-review
 #, python-brace-format
 msgid ""
+"purge the cache of virtual host {virtual_host} on Web Hosting instance "
+"{instance_id}"
+msgstr "vyprázdniť vyrovnávaciu pamäť virtuálneho hostiteľa {virtual_host} v inštancii Web Hosting {instance_id}"
+
+# needs-review
+#, python-brace-format
+msgid ""
 "delete the virtual host {virtual_host} from Web Hosting instance "
 "{instance_id}"
 msgstr "odstrániť virtuálneho hostiteľa {virtual_host} z inštancie Web Hosting {instance_id}"

@@ -1225,3 +1225,9 @@ HTTP 204. The shared write runner applies the Web Hosting result adapters
 before filtering and presentation. Both operations require a writable account.
 See [ADR 31](decisions/0031-web-hosting-virtual-host-writes.md) and the
 [virtual host how-to](how-to/manage-web-hosting-virtual-hosts.md).
+
+Cache purge sends a DELETE request to the virtual host's cache resource.
+It requires a writable account and a confirmation bound to the purge
+operation, account, instance identifier and domain name. The result
+adapter requires HTTP 204 and discards response data.
+See [ADR 32](decisions/0032-web-hosting-virtual-host-cache-purge.md).
