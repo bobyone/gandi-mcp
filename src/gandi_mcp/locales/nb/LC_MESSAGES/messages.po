@@ -967,3 +967,106 @@ msgstr "frigjør kunden {target} fra forhandleren {organization}"
 # needs-review
 msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
 msgstr "Gandi avslo slettingen. Sjekk om det finnes gjenværende produkter eller forhåndsbetalte midler før du prøver igjen."
+
+# needs-review
+msgid "First name"
+msgstr "Fornavn"
+
+# needs-review
+msgid "Last name"
+msgstr "Etternavn"
+
+# needs-review
+msgid "Organization name"
+msgstr "Organisasjonsnavn"
+
+# needs-review
+msgid "Legal name"
+msgstr "Juridisk navn"
+
+# needs-review
+msgid "Email address"
+msgstr "E-postadresse"
+
+# needs-review
+msgid "Phone number (+33.123456789)"
+msgstr "Telefonnummer (+33.123456789)"
+
+# needs-review
+msgid "Fax number (+33.123456789)"
+msgstr "Faksnummer (+33.123456789)"
+
+# needs-review
+msgid "Street address"
+msgstr "Gateadresse"
+
+# needs-review
+msgid "Additional address information"
+msgstr "Tilleggsopplysninger om adresse"
+
+# needs-review
+msgid "City"
+msgstr "By"
+
+# needs-review
+msgid "Postal code"
+msgstr "Postnummer"
+
+# needs-review
+msgid "State or province code (e.g. FR-IDF)"
+msgstr "Region- eller provinskode (FR-IDF)"
+
+# needs-review
+msgid "VAT number"
+msgstr "MVA-nummer"
+
+# needs-review
+msgid "Billing reference"
+msgstr "Fakturareferanse"
+
+# needs-review
+msgid "SIREN"
+msgstr "SIREN"
+
+# needs-review
+#, python-brace-format
+msgid "create an organization ({settings})"
+msgstr "opprette en organisasjon ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update organization {organization} ({settings})"
+msgstr "oppdatere organisasjonen {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "create a customer of reseller {organization} ({settings})"
+msgstr "opprette en kunde hos forhandleren {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update customer {customer} of reseller {organization} ({settings})"
+msgstr "oppdatere kunden {customer} hos forhandleren {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of organization {organization}"
+msgstr "oppdatere organisasjonen {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of customer {customer} of reseller {organization}"
+msgstr "oppdatere kunden {customer} hos forhandleren {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "Check the format of {label}."
+msgstr "Kontroller formatet for feltet «{label}»."
+
+# needs-review
+msgid "Enter at least one detail to change."
+msgstr "Angi minst én opplysning du vil endre."
+
+# needs-review
+msgid "Enter an email address before applying it to domain owners."
+msgstr "Angi en e-postadresse før den brukes for domeneeierne."

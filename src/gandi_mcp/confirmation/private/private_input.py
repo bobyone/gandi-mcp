@@ -4,9 +4,10 @@
 
 import re
 from abc import abstractmethod
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from gandi_mcp.confirmation.confirmation_input import ConfirmationInput
+from gandi_mcp.confirmation.private.private_value import PrivateValue
 
 MAX_PRIVATE_LENGTH = 16_384
 KEY = re.compile(r"[a-z][a-z0-9_]{0,31}")
@@ -21,10 +22,12 @@ class PrivateInput(ConfirmationInput):
     Attributes:
         key: Identifier of the value among the inputs of a confirmation.
         required: Whether the user must type a value to confirm.
+        initial: Current value shown on the private page only.
     """
 
     key: str
     required: bool = True
+    initial: PrivateValue | None = field(default=None, repr=False)
 
     def __post_init__(self) -> None:
         if KEY.fullmatch(self.key) is None:

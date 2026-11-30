@@ -104,4 +104,4 @@ generated and held in server memory. Neither is sent to a recipient or logged.
 | Recipients | Gandi SAS. The LLM provider receives billing results and the minimized identity, organization and customer fields. |
 | Transfers outside the EU | Minimized tool results: depending on the LLM provider, as in P1. |
 | Retention | Fetched on demand and kept in memory for the tool call or pending confirmation. LLM retention follows P1. |
-| Security measures | An allowlist limits model results. Gandi error details are removed. Deletions and releases require confirmation through a private local page. |
+| Security measures | An allowlist limits model results. Gandi error details are removed. All organization and customer writes require private local confirmation. The local page shows only the selected current contact details and collects the new ones. The initial values expire or are discarded when the page is answered. Creation results contain only the created identifier. |

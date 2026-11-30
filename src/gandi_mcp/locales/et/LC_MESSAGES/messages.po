@@ -959,3 +959,106 @@ msgstr "vabasta klient {target} edasimüüja {organization} alt"
 # needs-review
 msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
 msgstr "Gandi keeldus kustutamisest. Enne uuesti proovimist kontrollige, kas alles on tooteid või ettemakstud raha."
+
+# needs-review
+msgid "First name"
+msgstr "Eesnimi"
+
+# needs-review
+msgid "Last name"
+msgstr "Perekonnanimi"
+
+# needs-review
+msgid "Organization name"
+msgstr "Organisatsiooni nimi"
+
+# needs-review
+msgid "Legal name"
+msgstr "Ametlik nimi"
+
+# needs-review
+msgid "Email address"
+msgstr "E-posti aadress"
+
+# needs-review
+msgid "Phone number (+33.123456789)"
+msgstr "Telefoninumber (+33.123456789)"
+
+# needs-review
+msgid "Fax number (+33.123456789)"
+msgstr "Faksinumber (+33.123456789)"
+
+# needs-review
+msgid "Street address"
+msgstr "Tänava-aadress"
+
+# needs-review
+msgid "Additional address information"
+msgstr "Täiendavad aadressiandmed"
+
+# needs-review
+msgid "City"
+msgstr "Linn"
+
+# needs-review
+msgid "Postal code"
+msgstr "Sihtnumber"
+
+# needs-review
+msgid "State or province code (e.g. FR-IDF)"
+msgstr "Piirkonna või provintsi kood (FR-IDF)"
+
+# needs-review
+msgid "VAT number"
+msgstr "Käibemaksukohustuslase number"
+
+# needs-review
+msgid "Billing reference"
+msgstr "Arve viide"
+
+# needs-review
+msgid "SIREN"
+msgstr "SIREN"
+
+# needs-review
+#, python-brace-format
+msgid "create an organization ({settings})"
+msgstr "luua organisatsioon ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update organization {organization} ({settings})"
+msgstr "uuendada organisatsiooni {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "create a customer of reseller {organization} ({settings})"
+msgstr "luua edasimüüja {organization} klient ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update customer {customer} of reseller {organization} ({settings})"
+msgstr "uuendada edasimüüja {organization} klienti {customer} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of organization {organization}"
+msgstr "uuendada organisatsiooni {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of customer {customer} of reseller {organization}"
+msgstr "uuendada edasimüüja {organization} klienti {customer}"
+
+# needs-review
+#, python-brace-format
+msgid "Check the format of {label}."
+msgstr "Kontrollige välja „{label}“ vormingut."
+
+# needs-review
+msgid "Enter at least one detail to change."
+msgstr "Sisestage vähemalt üks muudetav andmeväli."
+
+# needs-review
+msgid "Enter an email address before applying it to domain owners."
+msgstr "Sisestage e-posti aadress enne selle rakendamist domeeni omanikele."

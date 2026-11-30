@@ -62,6 +62,11 @@ class Operation(ABC):
         return ()
 
     @property
+    def needs_confirmation(self) -> bool:
+        """Whether the operation requires confirmation even without typed inputs."""
+        return self.category.needs_confirmation
+
+    @property
     def private_description(self) -> bool:
         """Whether :meth:`describe` shows private data, such as an address (ADR 22).
 

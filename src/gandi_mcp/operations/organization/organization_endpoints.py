@@ -25,6 +25,38 @@ CUSTOMERS = Endpoint(
     private_errors=True,
 )
 CUSTOMER = Endpoint("organization_customer", "GET", CUSTOMER_PATH, READ, private_errors=True)
+CREATE = Endpoint(
+    "organization_create",
+    "POST",
+    ORGANIZATIONS_PATH,
+    OperationCategory.WRITE,
+    description=N_("create an organization ({settings})"),
+    private_errors=True,
+)
+UPDATE = Endpoint(
+    "organization_update",
+    "PATCH",
+    ORGANIZATION_PATH,
+    OperationCategory.WRITE,
+    description=N_("update organization {organization} ({settings})"),
+    private_errors=True,
+)
+CUSTOMER_CREATE = Endpoint(
+    "organization_customer_create",
+    "POST",
+    CUSTOMERS_PATH,
+    OperationCategory.WRITE,
+    description=N_("create a customer of reseller {organization} ({settings})"),
+    private_errors=True,
+)
+CUSTOMER_UPDATE = Endpoint(
+    "organization_customer_update",
+    "PATCH",
+    CUSTOMER_PATH,
+    OperationCategory.WRITE,
+    description=N_("update customer {customer} of reseller {organization} ({settings})"),
+    private_errors=True,
+)
 DELETE = Endpoint(
     "organization_delete",
     "DELETE",

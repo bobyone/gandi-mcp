@@ -4,7 +4,7 @@
 
 import base64
 import hashlib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from html import escape
 
 STYLE = (
@@ -50,6 +50,7 @@ class PrivateField:
     max_length: int
     multiline: bool
     required: bool
+    initial: str | None = field(default=None, repr=False)
 
 
 @dataclass(frozen=True)
@@ -110,10 +111,12 @@ def _private_field(field: PrivateField, focused: bool) -> str:
         + (" required" if field.required else "")
         + (" autofocus" if focused else "")
     )
+    initial = escape(field.initial) if field.initial is not None else ""
+    value = f' value="{initial}"' if field.initial is not None else ""
     control = (
-        f"<textarea {attributes}></textarea>"
+        f"<textarea {attributes}>{initial}</textarea>"
         if field.multiline
-        else f'<input type="text" {attributes}>'
+        else f'<input type="text" {attributes}{value}>'
     )
     return f'<label for="{escape(field.name)}">{escape(field.label)}</label>{control}'
 

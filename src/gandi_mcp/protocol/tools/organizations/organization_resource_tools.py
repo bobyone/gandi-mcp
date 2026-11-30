@@ -12,9 +12,18 @@ from gandi_mcp.accounts.organization_id import OrganizationId
 from gandi_mcp.gandi.gandi_response import JsonValue
 from gandi_mcp.operations.endpoint.endpoint import Endpoint
 from gandi_mcp.operations.organization import organization_endpoints as endpoints
+from gandi_mcp.operations.organization.customer_change import CustomerChange
+from gandi_mcp.operations.organization.customer_creation import CustomerCreation
+from gandi_mcp.operations.organization.organization_change import OrganizationChange
+from gandi_mcp.operations.organization.organization_creation import OrganizationCreation
 from gandi_mcp.operations.organization.organization_removal import OrganizationRemoval
+from gandi_mcp.organizations.detail_field import DetailField
+from gandi_mcp.organizations.email_propagation import EmailPropagation
+from gandi_mcp.organizations.language import Language
+from gandi_mcp.organizations.organization_type import OrganizationType
 from gandi_mcp.protocol.tool_module import ToolModule
 from gandi_mcp.protocol.tools.endpoint_tool_runner import (
+    CONFIRMED_RULES,
     AccountParameter,
     ConfirmationIdParameter,
     EndpointToolRunner,
@@ -26,6 +35,16 @@ from gandi_mcp.protocol.tools.endpoint_tool_runner import (
 
 Identifier = Annotated[str, Field(min_length=36, max_length=36)]
 Sort = Literal["name", "type", "id"]
+CountryParameter = Annotated[
+    str, Field(min_length=2, max_length=2, description="ISO 3166-1 alpha-2 country code, e.g. FR.")
+]
+FieldsParameter = Annotated[
+    list[DetailField] | None,
+    Field(
+        max_length=len(DetailField),
+        description="Names of the private fields to edit. The user enters the values.",
+    ),
+]
 
 
 def _path(organization_id: str, customer_id: str | None = None) -> dict[str, str]:
@@ -42,7 +61,7 @@ def _identity(data: JsonValue) -> JsonValue:
 
 
 class OrganizationResourceTools(ToolModule):
-    """Read and remove organizations and customers through the Organization API."""
+    """Read and manage organizations and customers through the Organization API."""
 
     def __init__(self, runner: EndpointToolRunner) -> None:
         self._runner = runner
@@ -63,6 +82,108 @@ class OrganizationResourceTools(ToolModule):
             (self.organization_customer_release, endpoints.CUSTOMER_RELEASE, "Release a customer"),
         ):
             add_write_tool(server, function, endpoint, title, title + ".")
+        for edit, write_endpoint, write_title in (
+            (self.organization_create, endpoints.CREATE, "Create an organization"),
+            (self.organization_update, endpoints.UPDATE, "Update an organization"),
+            (self.organization_customer_create, endpoints.CUSTOMER_CREATE, "Create a customer"),
+            (self.organization_customer_update, endpoints.CUSTOMER_UPDATE, "Update a customer"),
+        ):
+            add_write_tool(
+                server,
+                edit,
+                write_endpoint,
+                write_title,
+                write_title
+                + ". Contact details are entered on the private page."
+                + CONFIRMED_RULES,
+            )
+
+    async def organization_create(
+        self,
+        ctx: Context[Any, Any],
+        organization_type: OrganizationType,
+        country: CountryParameter,
+        language: Language,
+        *,
+        reseller: bool = False,
+        account: AccountParameter = None,
+        confirmation_id: ConfirmationIdParameter = None,
+    ) -> dict[str, Any]:
+        return await self._runner.write_operation(
+            ctx,
+            lambda: OrganizationCreation(organization_type, country, language, reseller=reseller),
+            account,
+            confirmation_id,
+        )
+
+    async def organization_update(
+        self,
+        ctx: Context[Any, Any],
+        organization_id: Identifier,
+        *,
+        fields: FieldsParameter = None,
+        country: CountryParameter | None = None,
+        language: Language | None = None,
+        reseller: bool | None = None,
+        account: AccountParameter = None,
+        confirmation_id: ConfirmationIdParameter = None,
+    ) -> dict[str, Any]:
+        return await self._runner.write_operation(
+            ctx,
+            lambda: OrganizationChange(
+                organization_id,
+                fields or (),
+                country=country,
+                language=language,
+                reseller=reseller,
+            ),
+            account,
+            confirmation_id,
+        )
+
+    async def organization_customer_create(
+        self,
+        ctx: Context[Any, Any],
+        organization_id: Identifier,
+        organization_type: OrganizationType,
+        country: CountryParameter,
+        *,
+        account: AccountParameter = None,
+        confirmation_id: ConfirmationIdParameter = None,
+    ) -> dict[str, Any]:
+        return await self._runner.write_operation(
+            ctx,
+            lambda: CustomerCreation(organization_id, organization_type, country),
+            account,
+            confirmation_id,
+        )
+
+    async def organization_customer_update(
+        self,
+        ctx: Context[Any, Any],
+        organization_id: Identifier,
+        customer_id: Identifier,
+        *,
+        fields: FieldsParameter = None,
+        country: CountryParameter | None = None,
+        language: Language | None = None,
+        email_propagation: EmailPropagation = EmailPropagation.NEVER,
+        account: AccountParameter = None,
+        confirmation_id: ConfirmationIdParameter = None,
+    ) -> dict[str, Any]:
+        return await self._runner.write_operation(
+            ctx,
+            lambda: CustomerChange(
+                organization_id,
+                customer_id,
+                fields or (),
+                country=country,
+                language=language,
+                email_propagation=email_propagation,
+            ),
+            account,
+            confirmation_id,
+        )
 
     async def user_identity(
         self, ctx: Context[Any, Any], account: AccountParameter = None

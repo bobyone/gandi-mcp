@@ -83,6 +83,7 @@ from gandi_mcp.operations.endpoint.exceptions import InvalidEndpointArgumentsErr
 from gandi_mcp.operations.exceptions import DryRunRejectedError, PriceChangedError
 from gandi_mcp.operations.livedns.exceptions import SnapshotFailedError, TooManyRecordsError
 from gandi_mcp.operations.organization.exceptions import OrganizationDeletionConflictError
+from gandi_mcp.organizations.exceptions import InvalidOrganizationInputError
 from gandi_mcp.preferences.exceptions import PreferencesError
 from gandi_mcp.quotes.exceptions import (
     AmbiguousPriceError,
@@ -300,6 +301,7 @@ MESSAGES: Mapping[type[Exception], Message] = {
     InvalidDomainInputError: INVALID_INPUT,
     InvalidEndpointArgumentsError: INVALID_INPUT,
     InvalidBillingInputError: INVALID_INPUT,
+    InvalidOrganizationInputError: INVALID_INPUT,
     SnapshotFailedError: SNAPSHOT_FAILED,
     TooManyRecordsError: TOO_MANY_RECORDS,
     InvalidRecordError: INVALID_RECORD,

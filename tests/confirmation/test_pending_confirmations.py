@@ -324,3 +324,14 @@ def test_private_inputs_are_released_at_the_deadline_without_a_new_call() -> Non
     scheduler.calls[0][1]()
     with pytest.raises(ConfirmationMismatchError):
         registry.consume(pending.confirmation_id, "mail")
+
+
+def test_prefilled_inputs_expire_even_when_the_page_is_unanswered() -> None:
+    scheduler = ManualScheduler()
+    registry = PendingConfirmations(300, Clock(), scheduler)
+    pending = registry.create(replace(request("edit"), inputs=(replace(ADDRESS, initial=ADA),)))
+
+    assert len(scheduler.calls) == 1
+    scheduler.calls[0][1]()
+    with pytest.raises(ConfirmationMismatchError):
+        registry.get(pending.confirmation_id)

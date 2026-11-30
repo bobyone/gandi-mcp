@@ -965,3 +965,106 @@ msgstr "leysa viðskiptavininn {target} frá endursöluaðilanum {organization}"
 # needs-review
 msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
 msgstr "Gandi hafnaði eyðingunni. Athugaðu hvort vörur eða fyrirframgreiddir fjármunir séu eftir áður en þú reynir aftur."
+
+# needs-review
+msgid "First name"
+msgstr "Fornafn"
+
+# needs-review
+msgid "Last name"
+msgstr "Eftirnafn"
+
+# needs-review
+msgid "Organization name"
+msgstr "Heiti stofnunar"
+
+# needs-review
+msgid "Legal name"
+msgstr "Lögheiti"
+
+# needs-review
+msgid "Email address"
+msgstr "Netfang"
+
+# needs-review
+msgid "Phone number (+33.123456789)"
+msgstr "Símanúmer (+33.123456789)"
+
+# needs-review
+msgid "Fax number (+33.123456789)"
+msgstr "Faxnúmer (+33.123456789)"
+
+# needs-review
+msgid "Street address"
+msgstr "Götuheiti og húsnúmer"
+
+# needs-review
+msgid "Additional address information"
+msgstr "Viðbótarupplýsingar um heimilisfang"
+
+# needs-review
+msgid "City"
+msgstr "Borg"
+
+# needs-review
+msgid "Postal code"
+msgstr "Póstnúmer"
+
+# needs-review
+msgid "State or province code (e.g. FR-IDF)"
+msgstr "Kóði héraðs eða fylkis (FR-IDF)"
+
+# needs-review
+msgid "VAT number"
+msgstr "VSK-númer"
+
+# needs-review
+msgid "Billing reference"
+msgstr "Tilvísun reiknings"
+
+# needs-review
+msgid "SIREN"
+msgstr "SIREN"
+
+# needs-review
+#, python-brace-format
+msgid "create an organization ({settings})"
+msgstr "stofna stofnun ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update organization {organization} ({settings})"
+msgstr "uppfæra stofnunina {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "create a customer of reseller {organization} ({settings})"
+msgstr "stofna viðskiptavin fyrir endursöluaðilann {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update customer {customer} of reseller {organization} ({settings})"
+msgstr "uppfæra viðskiptavininn {customer} hjá endursöluaðilanum {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of organization {organization}"
+msgstr "uppfæra stofnunina {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of customer {customer} of reseller {organization}"
+msgstr "uppfæra viðskiptavininn {customer} hjá endursöluaðilanum {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "Check the format of {label}."
+msgstr "Athugaðu snið reitsins „{label}“."
+
+# needs-review
+msgid "Enter at least one detail to change."
+msgstr "Sláðu inn að minnsta kosti eina breytingu."
+
+# needs-review
+msgid "Enter an email address before applying it to domain owners."
+msgstr "Sláðu inn netfang áður en það er notað fyrir eigendur léna."

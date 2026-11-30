@@ -109,6 +109,18 @@ one. `OrganizationDirectory` is the strategy listing the organizations behind a
 token (`organizations(environment, token)`); `OrganizationId` is a UUID in its
 canonical form; `Organization` holds its identifier, name and type.
 
+`OrganizationResourceTools` runs `OrganizationCreation`, `CustomerCreation`,
+`OrganizationChange` and `CustomerChange` through the organization endpoint
+runner in `container.py`. These commands use `OrganizationWrite` for the
+private field contract, validation and minimized results. The creation
+commands require the Gandi contact fields and use the declared POST routes.
+The change commands read the selected details with the corresponding GET
+route and prefill the local page (ADR 26). A PATCH carries only edited details
+and explicitly selected settings. The optional customer email propagation
+defaults to `never`; `match` and `always` require an edited email address.
+An invalid selection raises `InvalidOrganizationInputError`. No configuration
+key is required.
+
 ### Operation: `gandi_mcp.operations.operation.Operation`
 
 A command: one Gandi call on behalf of an account (ADR 4).

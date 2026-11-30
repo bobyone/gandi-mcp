@@ -543,6 +543,47 @@ async def test_the_private_inputs_are_recorded_with_the_confirmation(pages: Page
     }
 
 
+async def test_prefill_is_escaped_and_unchanged_values_are_omitted(pages: Pages) -> None:
+    initial = 'Current "name" </textarea><script>'
+    pending, url = await pages.private_page(
+        PrivateTextInput(
+            label=Message("Name"),
+            max_length=254,
+            key="name",
+            required=False,
+            initial=PrivateValue(initial, 254),
+        ),
+        PrivateLongTextInput(
+            label=Message("Message"),
+            max_length=254,
+            key="message",
+            required=False,
+            initial=PrivateValue(initial, 254),
+        ),
+    )
+    page = await pages.http.get(url)
+    assert page.headers["cache-control"] == "no-store"
+    assert "<script>" not in page.text
+    assert 'value="Current &quot;name&quot; &lt;/textarea&gt;&lt;script&gt;"' in page.text
+    assert "Current &quot;name&quot; &lt;/textarea&gt;&lt;script&gt;</textarea>" in page.text
+
+    response = await pages.http.post(
+        url,
+        data={
+            "code": code_of(url),
+            "decision": "confirm",
+            "input_name": initial,
+            "input_message": "Updated",
+        },
+    )
+    assert response.status_code == 200
+    assert initial not in response.text
+    accepted = pages.pending.consume(pending.confirmation_id, pending.request.subject)
+    assert accepted is not None
+    assert accepted.request.private_inputs == ()
+    assert accepted.private_values == {"message": PrivateValue("Updated", 254)}
+
+
 @pytest.mark.parametrize(
     ("address", "expected"),
     [

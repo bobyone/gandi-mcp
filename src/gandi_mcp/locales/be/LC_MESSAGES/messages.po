@@ -966,3 +966,106 @@ msgstr "адвязаць кліента {target} ад пасярэдніка {or
 # needs-review
 msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
 msgstr "Gandi адхіліла выдаленне. Перад паўторнай спробай праверце, ці засталіся прадукты або перадаплачаныя сродкі."
+
+# needs-review
+msgid "First name"
+msgstr "Імя"
+
+# needs-review
+msgid "Last name"
+msgstr "Прозвішча"
+
+# needs-review
+msgid "Organization name"
+msgstr "Назва арганізацыі"
+
+# needs-review
+msgid "Legal name"
+msgstr "Юрыдычная назва"
+
+# needs-review
+msgid "Email address"
+msgstr "Адрас электроннай пошты"
+
+# needs-review
+msgid "Phone number (+33.123456789)"
+msgstr "Нумар тэлефона (+33.123456789)"
+
+# needs-review
+msgid "Fax number (+33.123456789)"
+msgstr "Нумар факса (+33.123456789)"
+
+# needs-review
+msgid "Street address"
+msgstr "Вулічны адрас"
+
+# needs-review
+msgid "Additional address information"
+msgstr "Дадатковыя звесткі пра адрас"
+
+# needs-review
+msgid "City"
+msgstr "Горад"
+
+# needs-review
+msgid "Postal code"
+msgstr "Паштовы індэкс"
+
+# needs-review
+msgid "State or province code (e.g. FR-IDF)"
+msgstr "Код вобласці ці рэгіёна (FR-IDF)"
+
+# needs-review
+msgid "VAT number"
+msgstr "Нумар ПДВ"
+
+# needs-review
+msgid "Billing reference"
+msgstr "Спасылка для рахунку"
+
+# needs-review
+msgid "SIREN"
+msgstr "SIREN"
+
+# needs-review
+#, python-brace-format
+msgid "create an organization ({settings})"
+msgstr "стварыць арганізацыю ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update organization {organization} ({settings})"
+msgstr "абнавіць арганізацыю {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "create a customer of reseller {organization} ({settings})"
+msgstr "стварыць кліента рэсэлера {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update customer {customer} of reseller {organization} ({settings})"
+msgstr "абнавіць кліента {customer} рэсэлера {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of organization {organization}"
+msgstr "абнавіць арганізацыю {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of customer {customer} of reseller {organization}"
+msgstr "абнавіць кліента {customer} рэсэлера {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "Check the format of {label}."
+msgstr "Праверце фармат поля «{label}»."
+
+# needs-review
+msgid "Enter at least one detail to change."
+msgstr "Увядзіце хаця б адну змену."
+
+# needs-review
+msgid "Enter an email address before applying it to domain owners."
+msgstr "Увядзіце адрас электроннай пошты, перш чым прымяняць яго да ўладальнікаў даменаў."

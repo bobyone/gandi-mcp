@@ -232,7 +232,11 @@ class StarletteLocalPageServer(LocalPageServer):
             del self._pages[code]
 
     def _text(self, locale: str, message: Message, **params: object) -> str:
-        return self._translator.translate(message, locale, **params)
+        translated = {
+            key: self._translator.translate(value, locale) if isinstance(value, Message) else value
+            for key, value in params.items()
+        }
+        return self._translator.translate(message, locale, **translated)
 
     def _locale(self, request: Request, page: _Page | None) -> str:
         if page is not None and page.locale:
@@ -467,7 +471,7 @@ class StarletteLocalPageServer(LocalPageServer):
                     )
             if not problems:
                 problems = [
-                    self._translator.translate(item.message, locale, **item.params)
+                    self._text(locale, item.message, **item.params)
                     for item in request.problems(secret, values)
                 ]
             if problems:
@@ -503,6 +507,8 @@ class StarletteLocalPageServer(LocalPageServer):
         for item in request.private_inputs:
             raw = form.get(PRIVATE_FIELD_PREFIX + item.key, "")
             label = self._text(locale, item.label)
+            if item.initial is not None and not item.required and raw == item.initial.reveal():
+                continue
             if not raw.strip():
                 if item.required:
                     problems.append(self._text(locale, messages.INPUT_REQUIRED, label=label))
@@ -550,6 +556,7 @@ class StarletteLocalPageServer(LocalPageServer):
                     item.max_length,
                     item.multiline,
                     item.required,
+                    item.initial.reveal() if item.initial is not None else None,
                 )
                 for item in pending.request.private_inputs
             ),

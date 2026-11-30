@@ -979,3 +979,106 @@ msgstr "shkëpute klientin {target} nga rishitësi {organization}"
 # needs-review
 msgid "Gandi refused the deletion. Check for remaining products or prepaid funds before retrying."
 msgstr "Gandi e refuzoi fshirjen. Përpara se të provoni sërish, kontrolloni nëse kanë mbetur produkte ose fonde të parapaguara."
+
+# needs-review
+msgid "First name"
+msgstr "Emri"
+
+# needs-review
+msgid "Last name"
+msgstr "Mbiemri"
+
+# needs-review
+msgid "Organization name"
+msgstr "Emri i organizatës"
+
+# needs-review
+msgid "Legal name"
+msgstr "Emri ligjor"
+
+# needs-review
+msgid "Email address"
+msgstr "Adresa e postës elektronike"
+
+# needs-review
+msgid "Phone number (+33.123456789)"
+msgstr "Numri i telefonit (+33.123456789)"
+
+# needs-review
+msgid "Fax number (+33.123456789)"
+msgstr "Numri i faksit (+33.123456789)"
+
+# needs-review
+msgid "Street address"
+msgstr "Rruga dhe numri"
+
+# needs-review
+msgid "Additional address information"
+msgstr "Të dhëna shtesë për adresën"
+
+# needs-review
+msgid "City"
+msgstr "Qyteti"
+
+# needs-review
+msgid "Postal code"
+msgstr "Kodi postar"
+
+# needs-review
+msgid "State or province code (e.g. FR-IDF)"
+msgstr "Kodi i rajonit ose provincës (FR-IDF)"
+
+# needs-review
+msgid "VAT number"
+msgstr "Numri i TVSH-së"
+
+# needs-review
+msgid "Billing reference"
+msgstr "Referenca e faturimit"
+
+# needs-review
+msgid "SIREN"
+msgstr "SIREN"
+
+# needs-review
+#, python-brace-format
+msgid "create an organization ({settings})"
+msgstr "të krijohet një organizatë ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update organization {organization} ({settings})"
+msgstr "të përditësohet organizata {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "create a customer of reseller {organization} ({settings})"
+msgstr "të krijohet një klient i rishitësit {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update customer {customer} of reseller {organization} ({settings})"
+msgstr "të përditësohet klienti {customer} i rishitësit {organization} ({settings})"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of organization {organization}"
+msgstr "të përditësohet organizata {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "update the details of customer {customer} of reseller {organization}"
+msgstr "të përditësohet klienti {customer} i rishitësit {organization}"
+
+# needs-review
+#, python-brace-format
+msgid "Check the format of {label}."
+msgstr "Kontrolloni formatin e fushës «{label}»."
+
+# needs-review
+msgid "Enter at least one detail to change."
+msgstr "Vendosni të paktën një të dhënë për ta ndryshuar."
+
+# needs-review
+msgid "Enter an email address before applying it to domain owners."
+msgstr "Vendosni një adresë poste elektronike para se ta zbatoni për pronarët e domeneve."

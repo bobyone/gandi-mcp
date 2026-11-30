@@ -33,7 +33,10 @@ responsable des données que vous traitez avec lui.
   les soldes et les tarifs, l'identifiant de partage, le nom d'utilisateur
   et la langue, ainsi que les identifiants, les noms, les types, le pays et
   les indicateurs des organisations ou clients. Le logiciel ne conserve
-  pas ces résultats. Les coordonnées restent confidentielles.
+  pas ces résultats. Pour une écriture, la page locale privée affiche les
+  coordonnées sélectionnées et transmet vos modifications à Gandi après
+  confirmation. Le logiciel garde ces coordonnées en mémoire le temps de
+  l’opération et les masque au modèle.
 - **Les réglages de vos comptes** (le nom que vous donnez à chaque compte, son
   environnement, son éventuelle lecture seule, le compte par défaut) :
   conservés dans un fichier de préférences sur votre ordinateur, sans aucun

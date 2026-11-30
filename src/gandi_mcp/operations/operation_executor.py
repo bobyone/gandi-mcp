@@ -32,9 +32,10 @@ class OperationExecutor:
 
     1. Resolve the account (named, otherwise the default one).
     2. Refuse a write operation on a read-only account.
-    3. Ask for a confirmation before a destructive or billable operation, or one
-       needing values typed by the user (ADR 11, ADR 17), bound to the operation, its parameters,
-       the account identity and its environment. On a first call, a confirmed
+    3. Ask for confirmation before a destructive or billable operation, or one
+       requiring private confirmation or values typed by the user (ADR 11, ADR 17).
+       Bind it to the operation, its parameters, the account identity and its
+       environment. On a first call, a confirmed
        operation first reads what its description needs (``prepare``), then is
        checked with a Gandi dry run when it offers one; its option, if any, is
        offered with the confirmation (ADR 14).
@@ -72,9 +73,10 @@ class OperationExecutor:
             raise ReadOnlyAccountError(f"the account {account.name} is read-only")
         inputs = operation.inputs()
         answer = None
-        if operation.category.needs_confirmation or inputs:
+        if operation.needs_confirmation or inputs:
             if confirmation_id is None:
                 await self._prepare(operation, account.environment, account.secret_key)
+                inputs = operation.inputs()
             request = ConfirmationRequest(
                 f"{operation.subject()}@{account.reference.fingerprint()}",
                 operation.category,

@@ -24,6 +24,7 @@ in the UI says "not displayed".
 | Organization details | Names and contact details associated with an organization, including tax identifiers. | `organization_details` | not displayed |
 | Reseller | An organization whose products belong to its customers. | `reseller` | not displayed |
 | Customer | An organization managed by a reseller. | `customer` | not displayed |
+| Email propagation | Whether a customer email change also updates the email of matching or all domain owners. | `email_propagation` | not displayed |
 | Release | Freeing a customer from its reseller. | `release` | not displayed |
 | Token renewal | Issuing a new Personal Access Token with the same rights and saving it in the keyring. | `token_renewal` | not displayed |
 | Gandi | The registrar and hosting provider whose public API v5 this project uses. | `gandi` | Gandi (never translated) |
