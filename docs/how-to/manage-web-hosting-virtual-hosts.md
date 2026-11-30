@@ -19,6 +19,10 @@ SPDX-License-Identifier: GPL-2.0-or-later
 4. To delete a virtual host, use `web_hosting_virtual_host_delete`. Verify
    the account, instance identifier and domain name shown in the server's
    confirmation prompt before approving the deletion.
+5. To purge the cached responses of a virtual host, use
+   `web_hosting_virtual_host_cache_purge`. Verify the account, instance
+   identifier and domain name in the confirmation prompt. The tool reports
+   completion when Gandi confirms the purge.
 
 The integration tests use simulated responses based on the
 [Gandi Web Hosting API](https://api.gandi.net/docs/simplehosting/).

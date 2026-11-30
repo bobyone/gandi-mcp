@@ -893,3 +893,9 @@ msgid ""
 "delete the virtual host {virtual_host} from Web Hosting instance "
 "{instance_id}"
 msgstr ""
+
+#, python-brace-format
+msgid ""
+"purge the cache of virtual host {virtual_host} on Web Hosting instance "
+"{instance_id}"
+msgstr ""

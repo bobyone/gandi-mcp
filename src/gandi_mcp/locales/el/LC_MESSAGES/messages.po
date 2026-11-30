@@ -1137,6 +1137,13 @@ msgstr "Ρυθμίσεις (JSON)"
 # needs-review
 #, python-brace-format
 msgid ""
+"purge the cache of virtual host {virtual_host} on Web Hosting instance "
+"{instance_id}"
+msgstr "εκκαθάριση της προσωρινής μνήμης του εικονικού κεντρικού υπολογιστή {virtual_host} στην παρουσία Web Hosting {instance_id}"
+
+# needs-review
+#, python-brace-format
+msgid ""
 "delete the virtual host {virtual_host} from Web Hosting instance "
 "{instance_id}"
 msgstr "διαγραφή του εικονικού κεντρικού υπολογιστή {virtual_host} από την παρουσία Web Hosting {instance_id}"

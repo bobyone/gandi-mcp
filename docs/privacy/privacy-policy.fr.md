@@ -106,9 +106,9 @@ responsable des données que vous traitez avec lui.
   noms et les états des instances, les noms de domaine des hôtes virtuels et
   leurs métadonnées HTTPS. Le logiciel filtre les informations de connexion
   et les paramètres des applications. Pour créer ou supprimer un hôte
-  virtuel, il transmet à Gandi l’identifiant de l’instance et le nom de
-  domaine. Il traite ces données en mémoire le temps de la demande ou de
-  la confirmation de suppression.
+  virtuel ou purger son cache, il transmet à Gandi l’identifiant de
+  l’instance et le nom de domaine. Il traite ces données en mémoire le
+  temps de la demande ou de la confirmation.
 
 ## Qui les reçoit
 

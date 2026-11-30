@@ -1089,6 +1089,13 @@ msgstr "Inställningar (JSON)"
 # needs-review
 #, python-brace-format
 msgid ""
+"purge the cache of virtual host {virtual_host} on Web Hosting instance "
+"{instance_id}"
+msgstr "rensa cachen för den virtuella värden {virtual_host} på Web Hosting-instansen {instance_id}"
+
+# needs-review
+#, python-brace-format
+msgid ""
 "delete the virtual host {virtual_host} from Web Hosting instance "
 "{instance_id}"
 msgstr "ta bort den virtuella värden {virtual_host} från Web Hosting-instansen {instance_id}"

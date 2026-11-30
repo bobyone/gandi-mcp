@@ -1093,6 +1093,13 @@ msgstr "Parametrlər (JSON)"
 # needs-review
 #, python-brace-format
 msgid ""
+"purge the cache of virtual host {virtual_host} on Web Hosting instance "
+"{instance_id}"
+msgstr "Web Hosting {instance_id} instansiyasındakı {virtual_host} virtual hostunun keşini təmizləmək"
+
+# needs-review
+#, python-brace-format
+msgid ""
 "delete the virtual host {virtual_host} from Web Hosting instance "
 "{instance_id}"
 msgstr "{instance_id} Web Hosting instansiyasından {virtual_host} virtual hostunu sil"

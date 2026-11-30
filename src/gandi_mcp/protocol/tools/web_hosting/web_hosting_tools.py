@@ -28,6 +28,7 @@ from gandi_mcp.web_hosting.web_hosting_view import (
     created_virtual_host_view,
     deleted_virtual_host_view,
     instance_view,
+    purged_virtual_host_cache_view,
     virtual_host_view,
 )
 
@@ -86,6 +87,13 @@ class WebHostingTools(ToolModule):
             endpoints.VIRTUAL_HOST_DELETE,
             "Delete a virtual host",
             "Delete a virtual host from a Web Hosting instance.",
+        )
+        add_write_tool(
+            server,
+            self.virtual_host_cache_purge,
+            endpoints.VIRTUAL_HOST_CACHE_PURGE,
+            "Purge a virtual host cache",
+            "Purge cached responses for one virtual host on a Web Hosting instance.",
         )
 
     async def instance_list(
@@ -192,4 +200,25 @@ class WebHostingTools(ToolModule):
             },
             confirmation_id=confirmation_id,
             adapt=deleted_virtual_host_view,
+        )
+
+    async def virtual_host_cache_purge(
+        self,
+        ctx: Context[Any, Any],
+        instance_id: InstanceParameter,
+        virtual_host: VirtualHostParameter,
+        *,
+        account: AccountParameter = None,
+        confirmation_id: ConfirmationIdParameter = None,
+    ) -> dict[str, Any]:
+        return await self._runner.write(
+            ctx,
+            endpoints.VIRTUAL_HOST_CACHE_PURGE,
+            account,
+            lambda: {
+                "instance_id": str(instance_id),
+                "virtual_host": DomainName(virtual_host).value,
+            },
+            confirmation_id=confirmation_id,
+            adapt=purged_virtual_host_cache_view,
         )

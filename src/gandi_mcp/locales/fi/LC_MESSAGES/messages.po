@@ -1109,6 +1109,13 @@ msgstr "Asetukset (JSON)"
 # needs-review
 #, python-brace-format
 msgid ""
+"purge the cache of virtual host {virtual_host} on Web Hosting instance "
+"{instance_id}"
+msgstr "tyhjentää virtuaalisen isännän {virtual_host} välimuisti Web Hosting -instanssissa {instance_id}"
+
+# needs-review
+#, python-brace-format
+msgid ""
 "delete the virtual host {virtual_host} from Web Hosting instance "
 "{instance_id}"
 msgstr "poista virtuaalipalvelin {virtual_host} Web Hosting -instanssista {instance_id}"
