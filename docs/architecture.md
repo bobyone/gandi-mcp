@@ -1201,3 +1201,18 @@ states to the public dispatch summary. `TemplateAppTools` adds the private
 read and form writes using the App runner. The container registers both
 modules. See [ADR 29](decisions/0029-configuration-templates.md) and the
 [how-to](how-to/manage-configuration-templates.md).
+
+### Web Hosting
+
+`WebHostingTools` uses the injected `EndpointToolRunner` and the Web Hosting
+endpoint catalogue. Each read uses the selected account, or the default
+account when omitted. A Web Hosting instance takes a UUID `instance_id`.
+A virtual host additionally takes its domain name as `virtual_host`, which
+`DomainName` validates and converts to ASCII for the request. The two list
+tools accept `page` (default 1) and `per_page` (default 25, up to 100).
+
+`instance_view` and `virtual_host_view` keep the validated identifier and
+allowlisted scalar metadata. They reject unexpected result shapes. The runner
+then applies the shared result filters and untrusted-data framing. The endpoints
+suppress Gandi error details. See [ADR 30](decisions/0030-web-hosting-read-tools.md)
+and the [how-to](how-to/read-web-hosting.md).

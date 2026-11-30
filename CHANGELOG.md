@@ -13,6 +13,9 @@ All notable changes are documented here. The format follows
 
 ### Added
 
+- List and inspect Gandi Web Hosting instances and virtual hosts through
+  read-only MCP tools with filtered operational metadata. (#32)
+
 - Manage Gandi configuration templates, confirm their application to domains,
   and follow dispatches in MCP and the Templates screen. (#27)
 - Read billing summaries, price catalogues, user identity, organizations and reseller

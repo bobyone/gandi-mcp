@@ -98,6 +98,7 @@ from gandi_mcp.protocol.tools.organizations.organization_resource_tools import (
     OrganizationResourceTools,
 )
 from gandi_mcp.protocol.tools.templates.template_tools import TemplateTools
+from gandi_mcp.protocol.tools.web_hosting.web_hosting_tools import WebHostingTools
 from gandi_mcp.quotes.composite.composite_quote_provider import CompositeQuoteProvider
 from gandi_mcp.secrets.keyring.keyring_secret_store import KeyringSecretStore
 from gandi_mcp.token_entry.token_entry_service import TokenEntryService
@@ -296,6 +297,7 @@ class ApplicationContainer(containers.DeclarativeContainer):
         providers.Singleton(BillingTools, endpoint_tool_runner),
         providers.Singleton(OrganizationResourceTools, organization_tool_runner),
         providers.Singleton(TemplateTools, template_tool_runner),
+        providers.Singleton(WebHostingTools, endpoint_tool_runner),
         providers.Singleton(AvailabilityTools, endpoint_tool_runner),
         providers.Singleton(DomainsTools, endpoint_tool_runner),
         providers.Singleton(NameserverTools, endpoint_tool_runner),

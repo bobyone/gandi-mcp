@@ -6,7 +6,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 # Privacy policy (draft)
 
 > Draft to be validated by a legal professional; not legal advice. Version
-> 1.1, 2026-11-30. **The [French version](privacy-policy.fr.md) is
+> 1.2, 2026-11-30. **The [French version](privacy-policy.fr.md) is
 > authoritative**; this English text and the other languages are
 > translations. It will be made accessible from the MCP App UI.
 >
@@ -88,6 +88,11 @@ organization) remain responsible for the data you process with it.
   only; your private keys are never read. The certificates you download are
   written to the work directory and kept until you delete them; the model only
   learns their file names.
+
+- **Your Web Hosting resources**: the assistant receives instance identifiers,
+  names and status, virtual host domain names and HTTPS metadata. The software
+  filters out connection information and application settings. It reads the
+  data on request and does not store it locally.
 
 ## Who receives it
 

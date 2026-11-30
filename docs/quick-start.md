@@ -5,7 +5,7 @@ SPDX-License-Identifier: GPL-2.0-or-later
 
 # Quick-start
 
-> Pre-alpha: only the account management is available yet.
+> Pre-alpha. See the [README](../README.md) for the available Gandi features.
 
 ## 1. Install the prerequisites
 
