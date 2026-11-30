@@ -85,7 +85,11 @@ export function DetailsForm(props: DetailsFormProps) {
         !isValidDetail(field, values[field] ?? "", country),
     ),
   );
-  const countryInvalid = show.country && !COUNTRY_PATTERN.test(country);
+  /** A country is required on creation; on update, only when the user changes it. */
+  const countryInvalid =
+    show.country &&
+    (mode === "create" || country !== initial.country) &&
+    !COUNTRY_PATTERN.test(country);
   const settingsChanged =
     (show.country && country !== initial.country) ||
     (show.language && settings.language !== initial.language) ||
@@ -169,7 +173,7 @@ export function DetailsForm(props: DetailsFormProps) {
                   <Form.Control
                     value={settings.country}
                     maxLength={2}
-                    required
+                    required={mode === "create"}
                     autoComplete="country"
                     isInvalid={checked && countryInvalid}
                     aria-describedby={`${id}-country-help`}

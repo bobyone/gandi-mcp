@@ -206,6 +206,32 @@ describe("OrganizationsScreen", () => {
     expect(await screen.findByText("The organization Ada SARL is updated.")).toBeInTheDocument();
   });
 
+  it("updates an organization without a country, unless the user types an invalid one", async () => {
+    const organizations = fakeOrganizations();
+    organizations.organization.mockResolvedValue({ ...RESELLER, country: null });
+    const user = show(organizations);
+
+    const panel = await openDetails(user);
+    await user.click(await within(panel).findByRole("button", { name: "Edit" }));
+    const dialog = screen.getByRole("dialog", { name: "Edit Ada SARL" });
+    const country = within(dialog).getByLabelText("Country");
+    expect(country).toHaveValue("");
+    await user.type(country, "F");
+    await user.type(within(dialog).getByLabelText("Phone number"), "+33.123456789");
+    await user.click(within(dialog).getByRole("button", { name: "Save" }));
+    expect(organizations.updateOrganization).not.toHaveBeenCalled();
+    expect(within(dialog).getByText("Enter a two-letter country code.")).toBeVisible();
+
+    await user.clear(country);
+    await user.click(within(dialog).getByRole("button", { name: "Save" }));
+
+    await waitFor(() => {
+      expect(organizations.updateOrganization).toHaveBeenCalledWith("Perso", "org-1", {
+        details: { phone: "+33.123456789" },
+      });
+    });
+  });
+
   it("deletes an organization after both confirmations", async () => {
     const organizations = fakeOrganizations();
     organizations.deleteOrganization
@@ -266,6 +292,8 @@ describe("OrganizationsScreen", () => {
     const email = within(dialog).getByLabelText("Email address");
     await user.clear(email);
     await user.type(email, "bob@example.net");
+    await user.type(within(dialog).getByLabelText("SIREN"), "123456789");
+    await user.type(within(dialog).getByLabelText("VAT number"), "BE0123456789");
     await user.selectOptions(
       within(dialog).getByLabelText("Email propagation"),
       "Update the domain owners with the same email address",
@@ -274,7 +302,7 @@ describe("OrganizationsScreen", () => {
     await waitFor(() => {
       expect(organizations.updateCustomer).toHaveBeenCalledWith("Perso", "org-1", "c-1", {
         emailPropagation: "match",
-        details: { email: "bob@example.net" },
+        details: { email: "bob@example.net", siren: "123456789", vat_number: "BE0123456789" },
       });
     });
 

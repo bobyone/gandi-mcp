@@ -255,7 +255,11 @@ async def test_updates_send_only_the_changed_values(setup: Setup) -> None:
                 {
                     "organization_id": ORGANIZATION,
                     "customer_id": CUSTOMER,
-                    "details": {"email": "new@example.org"},
+                    "details": {
+                        "email": "new@example.org",
+                        "siren": "123456789",
+                        "vat_number": "FR12345678901",
+                    },
                     "email_propagation": "match",
                 },
             )
@@ -267,7 +271,12 @@ async def test_updates_send_only_the_changed_values(setup: Setup) -> None:
         (
             "PATCH",
             ("organization", "organizations", ORGANIZATION, "customers", CUSTOMER),
-            {"sync_contact_email": "match", "email": "new@example.org"},
+            {
+                "sync_contact_email": "match",
+                "email": "new@example.org",
+                "siren": "123456789",
+                "vat_number": "FR12345678901",
+            },
         ),
     ]
 
@@ -278,6 +287,8 @@ async def test_updates_send_only_the_changed_values(setup: Setup) -> None:
         (WRITES[0][0], {**WRITES[0][1], "details": {**CREATE_DETAILS, "email": "bad-address"}}),
         (WRITES[0][0], {**WRITES[0][1], "details": CREATE_DETAILS}),
         (WRITES[0][0], {**WRITES[0][1], "details": {**CREATE_DETAILS, "siren": "12"}}),
+        (WRITES[0][0], {**WRITES[0][1], "details": {**CREATE_DETAILS, "reference": "a\u0000b"}}),
+        (WRITES[1][0], {"organization_id": ORGANIZATION, "details": {"streetaddr": "1 St\nX"}}),
         (WRITES[1][0], {"organization_id": ORGANIZATION, "details": {}}),
         (WRITES[1][0], {"organization_id": ORGANIZATION, "details": {"orgname": "New"}}),
         (WRITES[2][0], {**WRITES[2][1], "details": {**CREATE_DETAILS, "name": "Not accepted"}}),

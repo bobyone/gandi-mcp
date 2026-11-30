@@ -50,9 +50,18 @@ export const ORGANIZATION_CREATE_TYPES: readonly OrganizationType[] = [
 
 export const CUSTOMER_FIELDS: readonly DetailField[] = ["orgname", ...CONTACT, "reference"];
 
-/** Neither the names of a customer nor, for an individual, its personal names change. */
+/**
+ * Neither the names of a customer nor, for an individual, its personal names change;
+ * its tax identifiers, which Gandi asks for on update only, do.
+ */
 export function customerUpdateFields(type: string): readonly DetailField[] {
-  return CUSTOMER_FIELDS.filter(
+  const fields: readonly DetailField[] = [
+    ...CUSTOMER_FIELDS.filter((field) => field !== "reference"),
+    "siren",
+    "vat_number",
+    "reference",
+  ];
+  return fields.filter(
     (field) =>
       field !== "orgname" &&
       (type !== "individual" || (field !== "firstname" && field !== "lastname")),

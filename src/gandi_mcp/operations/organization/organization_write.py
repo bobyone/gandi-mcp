@@ -78,7 +78,7 @@ class OrganizationWrite(EndpointOperation):
         if not set(preset) <= set(self._fields):
             raise InvalidOrganizationInputError("the details include a field that cannot be set")
         invalid = sorted(
-            field.value for field, value in preset.items() if not self._valid(field, value)
+            field.value for field, value in preset.items() if not self._acceptable(field, value)
         )
         if invalid:
             raise InvalidOrganizationInputError(f"invalid details: {', '.join(invalid)}")
@@ -147,6 +147,14 @@ class OrganizationWrite(EndpointOperation):
         if not any(field in private_values for field in self._fields) and not self._settings:
             problems.append(LocalizedText(N_("Enter at least one detail to change.")))
         return problems
+
+    def _acceptable(self, field: DetailField, raw: str) -> bool:
+        """Check a given detail as the local confirmation page does, then its format."""
+        try:
+            PrivateValue(raw, LIMITS.get(field, 150))
+        except InvalidPrivateValueError:
+            return False
+        return self._valid(field, raw)
 
     def _valid(self, field: DetailField, raw: str) -> bool:
         text = raw.strip()
