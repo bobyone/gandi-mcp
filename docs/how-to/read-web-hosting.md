@@ -6,6 +6,17 @@ SPDX-License-Identifier: GPL-2.0-or-later
 
 # Read your Web Hosting resources
 
+## MCP App
+
+1. Open the **Web Hosting** tab and choose a configured account. A read-only
+   account with access to the resources is sufficient.
+2. Select an instance to see its identifier and status and browse its virtual
+   hosts. Use the pagination controls under each list to browse more results.
+3. Select a virtual host to inspect its status and HTTPS strategy. Use
+   **Retry** if a read fails.
+
+## Pure MCP
+
 1. [Add a Gandi account](add-a-gandi-account.md) with a Personal Access Token
    that can read the Web Hosting resources. A read-only account can use every
    tool in this guide.

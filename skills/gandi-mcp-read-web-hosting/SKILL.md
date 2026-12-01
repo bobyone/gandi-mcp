@@ -5,6 +5,9 @@ description: Read Gandi Web Hosting instances and virtual hosts. Use when a user
 
 # Read Web Hosting
 
+For an MCP App client, guide the user to the **Web Hosting** tab to select
+an account, an instance and a virtual host. For pure MCP use the tools below.
+
 1. Use the requested Gandi account, or omit the account argument for the
    default account. A read-only account is sufficient.
 2. Call `web_hosting_instance_list` to get the instance identifier. Use

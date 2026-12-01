@@ -49,4 +49,15 @@ describe("GandiApp", () => {
       expect(screen.queryByRole("heading", { name: "Gandi accounts" })).not.toBeInTheDocument();
     });
   });
+
+  it("opens the Web Hosting tab with the language of the host", async () => {
+    render(<GandiApp app={fakeApp("fr", "light")} error={null} />);
+    const user = userEvent.setup();
+
+    await user.click(await screen.findByRole("tab", { name: "Hébergement Web" }));
+
+    expect(await screen.findByRole("tabpanel", { name: "Hébergement Web" })).toHaveTextContent(
+      /compte Gandi/u,
+    );
+  });
 });
