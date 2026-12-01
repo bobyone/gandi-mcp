@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 bobyone
+// SPDX-FileContributor: bobyone
 // SPDX-License-Identifier: GPL-2.0-or-later
 import { useCallback, useEffect, useState } from "react";
 import Badge from "react-bootstrap/Badge";
@@ -234,14 +235,16 @@ export function AccountsScreen({ api, billing }: AccountsScreenProps) {
                       {t(`environment.${account.environment}`)}
                     </Badge>
                   </td>
-                  <td className="d-flex flex-wrap gap-1">
-                    {account.isDefault && <Badge bg="primary">{t("status.default")}</Badge>}
-                    {account.readOnly && <Badge bg="secondary">{t("status.readOnly")}</Badge>}
-                    {account.removalPending && (
-                      <Badge bg="warning" text="dark">
-                        {t("status.removalPending")}
-                      </Badge>
-                    )}
+                  <td>
+                    <div className="d-flex flex-wrap gap-1">
+                      {account.isDefault && <Badge bg="primary">{t("status.default")}</Badge>}
+                      {account.readOnly && <Badge bg="secondary">{t("status.readOnly")}</Badge>}
+                      {account.removalPending && (
+                        <Badge bg="warning" text="dark">
+                          {t("status.removalPending")}
+                        </Badge>
+                      )}
+                    </div>
                   </td>
                   <td className="text-end">
                     <Dropdown align="end">

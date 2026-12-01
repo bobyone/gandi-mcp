@@ -13,6 +13,7 @@ All notable changes are documented here. The format follows
 
 ### Added
 
+- Document how to connect to the Gandi MCP App in local hosts. (#42)
 - Browse Web Hosting instances and virtual hosts in the MCP App. (#40)
 - Change the HTTPS strategy of a Web Hosting virtual host through MCP with user confirmation. (#38)
 - Purge a Web Hosting virtual host cache through MCP with user confirmation. (#36)
@@ -176,5 +177,10 @@ All notable changes are documented here. The format follows
 
 ### Fixed
 
+- Align the status badges and action menu with their account row in the MCP App. (#42)
 - Token and confirmation pages: form submissions from browsers were refused
   (`Origin: null` caused by `Referrer-Policy: no-referrer`). (#10)
+
+### Security
+
+- Update the UI lockfile to use `cross-spawn` 7.1.2. (#42)

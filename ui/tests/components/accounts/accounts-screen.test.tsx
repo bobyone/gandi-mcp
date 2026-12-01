@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 bobyone
+// SPDX-FileContributor: bobyone
 // SPDX-License-Identifier: GPL-2.0-or-later
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -94,6 +95,24 @@ describe("AccountsScreen", () => {
     expect(within(rows[2]!).getByText("Production")).toBeInTheDocument();
     expect(within(rows[2]!).getByText("Read-only")).toBeInTheDocument();
     expect(screen.getByText("2 accounts")).toBeInTheDocument();
+  });
+
+  it("keeps wrapping status badges inside the account's table cell", async () => {
+    show(
+      fakeApi([
+        { ...PRO, readOnly: false },
+        { ...PERSO, readOnly: true },
+      ]),
+    );
+
+    const account = await screen.findByRole("row", { name: /Perso/ });
+    const status = within(account).getByRole("cell", { name: /Default account/ });
+
+    expect(status).not.toHaveClass("d-flex");
+    const badge = within(status).getByText("Default account");
+    expect(badge.parentElement).toHaveClass("d-flex", "flex-wrap");
+    expect(badge.parentElement).toContainElement(within(status).getByText("Read-only"));
+    expect(within(account).getByRole("button", { name: "Actions for Perso" })).toBeVisible();
   });
 
   it("marks an account whose removal is not finished", async () => {

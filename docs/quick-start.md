@@ -11,12 +11,14 @@ SPDX-License-Identifier: GPL-2.0-or-later
 
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) (it installs
   Python when needed).
-- An MCP client: Claude Desktop, Claude Code or Codex.
+- A local MCP client. See [Connect and open the Gandi MCP App](how-to/open-the-gandi-app.md)
+  to choose a client surface that renders the App.
 
 ## 2. Register the server in your client
 
-The plugin of this repository declares the server and its skills, and follows
-the `main` branch.
+For the App, follow the [connection guide for your host](how-to/open-the-gandi-app.md),
+then ask “Open the Gandi app”. The Claude Code and Codex plugins declare the
+server and its skills for use in conversation and follow the `main` branch.
 
 - **Claude Code**:
 
@@ -38,7 +40,7 @@ the `main` branch.
   `codex mcp list` then shows the `gandi` server. Update with
   `codex plugin marketplace upgrade`.
 
-- **Any other MCP client**: run the server with
+- **Any other local MCP client**: register this server launch command in the client:
 
   ```text
   uvx --from git+https://github.com/bobyone/gandi-mcp gandi-mcp
