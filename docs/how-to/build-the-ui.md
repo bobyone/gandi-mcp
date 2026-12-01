@@ -65,6 +65,7 @@ if the build changed, the hook fails; add the rebuilt files and commit again.
 
 ## Try it in a client
 
-Run the server from your clone (`uv run gandi-mcp`, see the
-[quick-start](../quick-start.md)) in a client that renders MCP Apps, then ask
-"open the Gandi app". Use a [sandbox](use-the-sandbox.md) account.
+Follow [Connect and open the Gandi MCP App](open-the-gandi-app.md) for your
+host. To test the App from a clone, register `uv run --directory <clone> gandi-mcp`
+as the launch command, then ask “Open the Gandi app”. Use a
+[sandbox](use-the-sandbox.md) account.

@@ -1,9 +1,18 @@
 ---
 name: gandi-mcp-troubleshoot
-description: Diagnose gandi-mcp problems (server not starting or not connected, configuration errors, missing tools, keyring unavailable, token refused or expired, token or confirmation page not opening or expired) and read its logs. Use when gandi-mcp fails, disconnects, or behaves unexpectedly.
+description: Diagnose gandi-mcp problems (server not starting or not connected, configuration errors, missing tools, MCP App does not show, keyring unavailable, token refused or expired, token or confirmation page not opening or expired) and read its logs. Use when gandi-mcp fails, disconnects, or behaves unexpectedly.
 ---
 
+<!-- SPDX-FileContributor: bobyone -->
+
 # Troubleshoot gandi-mcp
+
+If the MCP App does not show, use the
+[host connection guide](../../docs/how-to/open-the-gandi-app.md) to check the
+client surface and registration. In Claude Desktop Chat, use the local
+server registration. In a compatible host, ask “Open the Gandi app”. If
+the client only exposes tools in conversation, ask for the operation directly.
+If tools are also missing, check the server connection as follows.
 
 1. Check the version:
    `uvx --from git+https://github.com/bobyone/gandi-mcp gandi-mcp --version`.

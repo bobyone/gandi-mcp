@@ -8,10 +8,11 @@ SPDX-License-Identifier: GPL-2.0-or-later
 Manage your [Gandi](https://www.gandi.net) domains, DNS, email, certificates,
 hosting and billing from your AI assistant.
 
-`gandi-mcp` is a local MCP server (personal mode, `stdio`) with an MCP App UI,
-for Claude Desktop, Claude Code and Codex, on Windows, macOS and Linux. It
-covers the Gandi public API v5. Your Personal Access Token stays in your
-operating system keyring and never reaches the model.
+`gandi-mcp` is a local MCP server (personal mode, `stdio`) for Windows, macOS
+and Linux. Use its tools from conversation or
+[open the MCP App in a compatible host](docs/how-to/open-the-gandi-app.md).
+The server covers the Gandi public API v5. Your Personal Access Token stays
+in your operating system keyring and never reaches the model.
 
 > **Status: pre-alpha.** Manage accounts, domains, DNS, mail, certificates,
 > organizations and configuration templates, and consult billing and Web
